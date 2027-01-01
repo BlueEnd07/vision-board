@@ -14,7 +14,7 @@ import org.json.*;
 
 /** Gets new versions from the project's GitHub releases. Nothing about the user is sent; it only downloads two files. */
 public final class Updater extends BroadcastReceiver {
-    private static final String BASE = "https://github.com/BlueEnd07/vision-board/releases/latest/download/";
+    private static final String BASE = "https://github.com/BlueEnd07/vision-board/releases/";
     private static final int MAX = 50_000_000;
     private static Consumer<JSONObject> screen; // the open page, told how things are going
     private static boolean busy;
@@ -46,7 +46,7 @@ public final class Updater extends BroadcastReceiver {
         new Thread(() -> {
             try {
                 ByteArrayOutputStream b = new ByteArrayOutputStream();
-                fetch("latest.json", b, 100_000, n -> {});
+                fetch("latest/download/latest.json", b, 100_000, n -> {});
                 JSONObject o = new JSONObject(new String(b.toByteArray(), StandardCharsets.UTF_8));
                 p.edit().putLong("at", now).putLong("found", o.getLong("version")).putString("notes", o.optString("notes")).apply();
                 if (o.getLong("version") > version(c)) say("ready", "version", o.getLong("version"), "notes", o.optString("notes"));
@@ -84,11 +84,13 @@ public final class Updater extends BroadcastReceiver {
         say("loading", "pct", 0);
         new Thread(() -> {
             File f = new File(c.getCacheDir(), "update.apk");
+            // The exact version offered: just after a release, "latest" can still give the one before.
+            long want = c.getSharedPreferences("update", Context.MODE_PRIVATE).getLong("found", 0);
             try {
                 int[] last = {0};
-                try (OutputStream o = new FileOutputStream(f)) { fetch("vision-board.apk", o, MAX, pct -> { if (pct >= last[0] + 5) { last[0] = pct; say("loading", "pct", pct); } }); }
+                try (OutputStream o = new FileOutputStream(f)) { fetch("download/v" + want + "/vision-board.apk", o, MAX, pct -> { if (pct >= last[0] + 5) { last[0] = pct; say("loading", "pct", pct); } }); }
                 PackageInfo got = c.getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
-                if (got == null || !c.getPackageName().equals(got.packageName) || code(got) <= version(c)) throw new IOException("not a newer version of this app");
+                if (got == null || !c.getPackageName().equals(got.packageName) || code(got) != want || want <= version(c)) throw new IOException("not a newer version of this app");
                 PackageInstaller pi = c.getPackageManager().getPackageInstaller();
                 PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
                 params.setAppPackageName(c.getPackageName());
