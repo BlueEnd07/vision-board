@@ -37,17 +37,18 @@ public final class Updater extends BroadcastReceiver {
 
     private static synchronized boolean begin() { if (busy) return false; busy = true; return true; }
 
-    /** quiet: the once-a-day look when the app opens, which says nothing unless there is a new version. */
+    /** quiet: the look every few hours when the app opens, which says nothing unless there is a new version. */
     static void check(Context c, boolean quiet) {
         SharedPreferences p = c.getSharedPreferences("update", Context.MODE_PRIVATE);
         long now = System.currentTimeMillis(), since = now - p.getLong("at", 0);
-        if (quiet && since >= 0 && since < 20 * 3600_000L || !begin()) return;
+        if (quiet && p.getLong("found", 0) > version(c)) say("ready", "version", p.getLong("found", 0), "notes", p.getString("notes", "")); // found earlier, not installed yet
+        if (quiet && since >= 0 && since < 6 * 3600_000L || !begin()) return;
         new Thread(() -> {
             try {
                 ByteArrayOutputStream b = new ByteArrayOutputStream();
                 fetch("latest.json", b, 100_000, n -> {});
                 JSONObject o = new JSONObject(new String(b.toByteArray(), StandardCharsets.UTF_8));
-                p.edit().putLong("at", now).apply();
+                p.edit().putLong("at", now).putLong("found", o.getLong("version")).putString("notes", o.optString("notes")).apply();
                 if (o.getLong("version") > version(c)) say("ready", "version", o.getLong("version"), "notes", o.optString("notes"));
                 else if (!quiet) say("latest");
             } catch (IOException | JSONException e) { if (!quiet) say("failed", "why", "Could not reach GitHub. Check your internet and try again."); }
