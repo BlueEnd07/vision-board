@@ -98,7 +98,11 @@ public class MainActivity extends Activity {
     /** Stops the moving pictures while the app is out of sight, to save battery. */
     @Override protected void onPause() { super.onPause(); js("window.flush && flush()"); web.postDelayed(() -> { if (!hasWindowFocus()) web.onPause(); }, 400); }
 
-    private void pullSteps() { if (Health.isOn(this)) Health.sync(this, () -> js("window.healthIn && healthIn()")); }
+    private void pullSteps() {
+        if (!Health.isOn(this)) return;
+        if (StepService.isOn(this)) StepService.turnOff(this);
+        Health.sync(this, () -> js("window.healthIn && healthIn()"));
+    }
 
     private void openHealth() {
         for (String action : new String[]{"android.health.connect.action.MANAGE_HEALTH_PERMISSIONS", "android.health.connect.action.HEALTH_HOME_SETTINGS"})
@@ -213,6 +217,12 @@ public class MainActivity extends Activity {
 
         /** "none" on phones without Health Connect built in, otherwise "on" or "off". */
         @JavascriptInterface public String health() { return !Health.supported(MainActivity.this) ? "none" : Health.isOn(MainActivity.this) ? "on" : "off"; }
+        @JavascriptInterface public String healthState() {
+            try {
+                return new org.json.JSONObject().put("source", Health.source(MainActivity.this)).put("problem", Health.problem(MainActivity.this))
+                    .put("at", Health.checked(MainActivity.this)).put("seen", new org.json.JSONObject(Health.seen(MainActivity.this))).toString();
+            } catch (org.json.JSONException e) { return "{}"; }
+        }
         @JavascriptInterface public String healthSource() { return Health.source(MainActivity.this); }
         @JavascriptInterface public void pullHealth() { runOnUiThread(MainActivity.this::pullSteps); }
         @JavascriptInterface public void disconnectHealth() { Health.set(MainActivity.this, false); }

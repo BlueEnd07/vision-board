@@ -359,6 +359,7 @@ nav [aria-current] svg{animation:tap .4s cubic-bezier(.3,1.8,.5,1)}@keyframes ta
 .key .p::before{background:var(--p)}.key .e::before{border:2.5px dashed var(--p)}.key .f::before{background:var(--f)}
 .small{font-size:.92rem;color:var(--soft);margin:12px 0 0!important}
 .lineset{padding:8px 0}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px}.prow .ghost{flex:none}
 .lineset small{display:block;color:var(--soft)}
 .cyc{display:flex;width:100%;align-items:center;gap:14px;min-height:64px}
 .cyc svg{width:38px;display:block}.cyc>span{flex:none;animation:hop2 1.4s ease-in-out infinite alternate;animation-delay:var(--now)}
@@ -426,7 +427,7 @@ function cleanDays(d){
     if(Object.keys(o).length)out[k]=o}
   return out;
 }
-const cleanCycle=c=>({on:!!(c&&c.on),len:int(c&&c.len,20,45,28),dur:int(c&&c.dur,1,10,5),next:''});
+const cleanCycle=c=>({on:!!(c&&c.on),len:int(c&&c.len,15,60,28),dur:int(c&&c.dur,1,10,5),own:!!(c&&c.own),next:''});
 let S={goals:[],rem:{freq:'weekly',day:1,time:'09:00'},days:{},look:'autumn',cover:''};
 try{const r=JSON.parse((N?N.load():ls.get('vb2'))||'null');if(r&&Array.isArray(r.goals))S=Object.assign(S,r)}catch(e){}
 S.alarms=cleanAlarms(S.alarms);S.targets=cleanTargets(S.targets);if(S.v!==4){if(S.look==='cats')S.look='autumn';S.v=4} // the new design shows once; Cats is still in Settings
@@ -672,9 +673,18 @@ function flush(){clearTimeout(jt);if(jdraft){const[k,v]=jdraft;jdraft=null;put(k
 function paintSteps(){
   const e=$('stepnum');if(!e)return;const n=stepsOn(cur()),t=S.targets.s;
   const p=Math.min(1,n/t);e.textContent=num(n);glide($('stepbar'),'bar','transform',`scaleX(${p})`,'scaleX(0)');glide($('walker'),'walker','transform',`translateX(${p*100}%)`,'none');
-  if($('climb'))paintWall($('climb'),cur());const f=$('from');if(f)f.textContent=n?'From '+(N.healthSource()||'Health Connect'):'Connected. No steps have arrived yet.';$('stepgoal').textContent=n>=t?'Goal reached':num(t-n)+' to go';
+  if($('climb'))paintWall($('climb'),cur());const f=$('from');if(f)f.textContent=stepsFrom(n);$('stepgoal').textContent=n>=t?'Goal reached':num(t-n)+' to go';
 }
 const alarmLine=kind=>h('button',{class:'alarmline',text:alarmText(kind),onclick:()=>{openTab('Settings');$('alarms').scrollIntoView()}});
+const hstate=()=>{try{return JSON.parse(N.healthState())}catch(e){return{}}};
+function stepsFrom(n){
+  const s=hstate(),t=s.at?new Date(s.at):null,when=t?` Checked at ${clock(p2(t.getHours())+':'+p2(t.getMinutes()))}.`:'';
+  if(s.problem)return'Health Connect could not be read: '+s.problem;
+  if(!t)return'Reading Health Connect.';
+  return(health[cur()]?'From '+(cur()===dkey()&&s.source||'Health Connect')+'.':'Connected, but Health Connect has no steps for this day.')+when;
+}
+function stepsSeen(){const s=hstate().seen||{},k=Object.keys(s);return k.length?'Today it sees '+k.map(x=>`${x}: ${num(s[x])}`).join(', ')+'.':'It sees no steps from any app today.'}
+const refreshSteps=()=>{N.pullHealth();toast('Checking your steps')};
 const stepHelp=()=>h('div',{class:'warn'},h('p',{text:'In Samsung Health, open Settings, then Health Connect, and allow Steps. Then come back here.'}),h('button',{class:'ghost',text:'Open Health Connect',onclick:()=>N.openHealthSettings()}));
 function today(){
   const k=cur(),d=D(k),isToday=k===dkey(),T=S.targets,ml=d.ml||0,link=hc();
@@ -694,7 +704,7 @@ function today(){
       alarmLine('water')),
     h('section',{class:'panel'},h('div',{class:'cardhead'},h('h2',{text:'Steps'}),h('span',{id:'stepgoal'})),
       h('div',{class:'big',id:'stepnum'}),h('div',{class:'walk'},(()=>{const w=svg(WALKER,'walker');w.id='walker';return w})(),h('div',{class:'track'},h('i',{id:'stepbar'}))),
-      link==='on'?[h('span',{class:'from',id:'from'}),stepsOn(k)||!isToday?null:stepHelp()]:
+      link==='on'?[h('span',{class:'from',id:'from'}),h('button',{class:'ghost wide',style:'margin-bottom:12px',text:'Refresh steps',onclick:refreshSteps}),stepsOn(k)||!isToday?null:stepHelp()]:
         [link==='off'?h('button',{class:'solid wide',style:'margin-bottom:12px',text:'Connect Samsung Health',onclick:()=>N.connectHealth()}):null,
         link!=='on'&&N&&N.hasStepSensor()&&!N.stepsOn()?h('button',{class:'ghost wide',style:'margin-bottom:12px',text:'Or count with this phone',onclick:()=>N.startSteps()}):null,
         h('div',{class:'row',style:'margin:0'},add,h('button',{class:'ghost',style:'color:inherit',text:'Add',onclick:addSteps}))],alarmLine('steps')),
@@ -764,7 +774,7 @@ function cycle(){
   const P=periods(),last=P[P.length-1],mean=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
   const lens=P.slice(1).map((p,i)=>gap(P[i].from,p.from)).filter(n=>n>=15&&n<=60).slice(-6);
   const runs=P.filter(p=>gap(p.to,dkey())>3).map(p=>gap(p.from,p.to)+1).slice(-6);
-  const len=lens.length?mean(lens):S.cycle.len,dur=runs.length?Math.min(10,mean(runs)):S.cycle.dur;
+  const own=S.cycle.own,len=lens.length&&!own?mean(lens):S.cycle.len,dur=runs.length&&!own?Math.min(10,mean(runs)):S.cycle.dur;
   return{P,last,len,dur,lens,next:last?shift(last.from,len):'',spread:lens.length>1?Math.max(...lens)-Math.min(...lens):0};
 }
 function refreshCycle(){S.cycle.next=S.cycle.on?cycle().next:''} // the alarm reads this date
@@ -797,6 +807,31 @@ function ring(c){
   e.append(h('div',{class:'mid'},h('b',{text:say[0]}),h('span',{text:say[1]})));return e;
 }
 let cday='',cmon='',setup=null;
+/* change, add or remove one period by its first and last day */
+function periodForm(p){
+  const today=dkey(),v={from:p?p.from:'',to:p?p.to:''};
+  const pick=(key,label)=>h('fieldset',null,h('label',null,h('span',{class:'lab',text:label}),h('input',{class:'field',type:'date',max:today,value:v[key],onchange:e=>{v[key]=e.target.value}})));
+  const write=(days,msg)=>{
+    const before=JSON.stringify(S.days),old=[];
+    if(p)for(let k=p.from;k<=p.to;k=shift(k,1)){old.push(D(k).p);const d=Object.assign({},D(k));delete d.p;if(Object.keys(d).length)S.days[k]=d;else delete S.days[k]}
+    days.forEach((k,i)=>S.days[k]=Object.assign({},D(k),{p:D(k).p||old[i]||2}));
+    save();cday='';close();toast(msg,'Undo',()=>{S.days=JSON.parse(before);save();draw()});
+  };
+  const submit=()=>{
+    const ok=x=>/^\d{4}-\d\d-\d\d$/.test(x);
+    if(!ok(v.from)||!ok(v.to))return toast('Choose the first and the last day.');
+    if(v.to<v.from)return toast('The last day is before the first day.');
+    if(v.to>today)return toast('The last day cannot be after today.');
+    if(gap(v.from,v.to)>14)return toast('That is longer than 15 days. Check the dates.');
+    const near=periods().find(q=>!(p&&q.from===p.from)&&gap(q.to,v.from)<=3&&gap(v.to,q.from)<=3);
+    if(near)return toast(`Too close to the period from ${niceShort(near.from)}. Change that one instead.`);
+    write(Array.from({length:gap(v.from,v.to)+1},(_,i)=>shift(v.from,i)),'Dates saved');
+  };
+  open({type:'period',id:p?p.from:'new'},h('div',{class:'topbar'},h('button',{text:'Cancel',onclick:close}),h('button',{class:'solid',text:'Save',onclick:submit})),
+    h('div',{class:'inner',style:'padding-top:20px'},h('h2',{style:'font-size:1.6rem;margin-bottom:18px',text:p?'Change period dates':'Add a past period'}),
+      pick('from','First day'),pick('to','Last day'),h('p',{style:'color:var(--soft)',text:p&&p.to===today?'Still bleeding? Leave the last day as today and log each new day as it comes.':'To change how heavy one day was, tap it on the calendar.'}),
+      p?h('button',{class:'quiet',style:'margin-top:22px',text:'Remove this period',onclick:()=>write([],'Period removed')}):null));
+}
 function logDay(k,keep){
   const d=D(k);
   return[h('div',{class:'lab',text:'Bleeding'}),choices('four plainopts',[[0,'None'],...FLOW],d.p||0,v=>{put(k,{p:v});keep()}),
@@ -816,10 +851,13 @@ function cycleTab(){
   }
   const c=cycle(),k=cday||dkey(),now=dkey().slice(0,7),m=cmon||now,all=dates(m),offs=(toDate(all[0]).getDay()+6)%7,t=D(dkey()).p;
   const go=n=>{const x=new Date(+m.slice(0,4),+m.slice(5,7)-1+n,1);cmon=dkey(x).slice(0,7);keep()};
+  const cs=(key,label,unit,lo,hi,now)=>{const set=n=>{S.cycle.len=Math.min(60,c.len);S.cycle.dur=c.dur;S.cycle[key]=Math.max(lo,Math.min(hi,now+n));S.cycle.own=true;save();keep()};
+    return h('div',{class:'lineset'},h('div',null,h('b',{text:label}),h('small',{text:unit})),h('div',{class:'step'},h('button',{text:'−','aria-label':'Fewer days, '+label.toLowerCase(),onclick:()=>set(-1)}),h('output',{text:now}),h('button',{text:'+','aria-label':'More days, '+label.toLowerCase(),onclick:()=>set(1)})))};
   const name={p:'period',e:'period expected',f:'fertile, estimate'};
   const past=c.P.map((p,i)=>({p,len:c.P[i+1]?gap(p.from,c.P[i+1].from):0})).reverse().slice(0,8);
   return[head,h('section',{class:'panel tie'},c.last?[ring(c),h('div',{class:'key',style:'justify-content:center;margin-top:0'},h('span',{class:'p',text:'Period'}),h('span',{class:'f',text:'Fertile days'}))]:h('p',{text:'Tap a day on the calendar below to log your last period.'}),
       t?null:h('button',{class:'solid wide',text:'My period started today',onclick:()=>{put(dkey(),{p:2});cday='';keep();toast('Logged. Change how heavy it is below.')}}),
+      c.last?h('button',{class:'alarmline',text:`Last period started ${niceShort(c.last.from)}. Change dates`,onclick:()=>periodForm(c.last)}):null,
       c.spread>7?h('p',{class:'small',text:`Your cycles vary by ${c.spread} days, so these dates can be well off.`}):null),
     h('section',{class:'panel',id:'clog'},h('h2',{style:'margin-bottom:14px',text:k===dkey()?'Today':niceDay(k)}),logDay(k,keep)),
     h('section',{class:'panel'},h('div',{class:'daynav',style:'margin:-6px 0 8px;justify-content:space-between'},h('button',{class:'prev','aria-label':'Month before',onclick:()=>go(-1)}),h('h2',{text:monthName(m)+' '+m.slice(0,4)}),h('button',{class:'next','aria-label':'Month after',disabled:gap(dkey(),all[0])>150,onclick:()=>go(1)})),
@@ -827,8 +865,11 @@ function cycleTab(){
       h('div',{class:'key'},h('span',{class:'p',text:'Period'}),h('span',{class:'e',text:'Expected'}),h('span',{class:'f',text:'Fertile days'})),
       h('p',{class:'small',text:'Expected and fertile days are estimates from your dates. Do not use them as birth control.'})),
     h('section',{class:'panel'},h('h2',{style:'margin-bottom:10px',text:'Your cycles'}),
-      h('div',{class:'figs',style:'margin-bottom:14px'},h('div',null,h('b',{text:c.len+' days'}),h('span',{text:c.lens.length?'average cycle':'cycle you entered'})),h('div',null,h('b',{text:c.dur+' days'}),h('span',{text:'usual period'}))),
-      past.map(({p,len})=>h('div',{class:'entry'},h('b',{text:niceShort(p.from)}),h('span',{text:p.to===dkey()?'Happening now':pl(gap(p.from,p.to)+1,'day')+' of bleeding'+(len?`, next one came after ${len} days`:'')}))))];
+      h('p',{class:'small',style:'margin:0 0 6px!important',text:S.cycle.own?'Predictions use the numbers you set here.':c.lens.length?'These are averages from your dates. Change them if they look wrong.':'Predictions use these until you have logged two periods.'}),
+      cs('len','Cycle','days from one period to the next',15,60,c.len),cs('dur','Period','days it usually lasts',1,10,c.dur),
+      S.cycle.own&&c.lens.length?h('button',{class:'alarmline',style:'margin:0 0 8px',text:'Use my averages again',onclick:()=>{S.cycle.own=false;save();keep()}}):null,
+      h('button',{class:'ghost wide',style:'margin:8px 0 16px',text:'Add a past period',onclick:()=>periodForm()}),
+      past.map(({p,len})=>h('div',{class:'entry prow'},h('div',null,h('b',{text:niceShort(p.from)+(p.to!==p.from?' to '+niceShort(p.to):'')}),h('span',{text:p.to===dkey()?'Happening now':pl(gap(p.from,p.to)+1,'day')+' of bleeding'+(len?`, next one came after ${len} days`:'')})),h('button',{class:'ghost',text:'Change','aria-label':'Change the period from '+niceShort(p.from),onclick:()=>periodForm(p)}))))];
 }
 
 /* ---------- settings ---------- */
@@ -882,7 +923,7 @@ function settings(){
     N?h('section',{class:'panel'},h('h2',{style:'margin-bottom:8px',text:'Where steps come from'}),
       link==='none'?h('p',{text:'Connecting Samsung Health needs Android 14 or newer. This phone can count steps itself.'}):
         h('div',{class:'lineset'},h('div',null,h('b',{text:'Samsung Health'}),h('small',{text:'Also Google Fit, Fitbit and others, through Health Connect. The app only reads your steps.'})),sw(link==='on','Samsung Health',()=>{if(link==='on'){N.disconnectHealth();keep()}else N.connectHealth()})),
-      link==='on'?h('button',{class:'ghost',style:'margin-bottom:12px',text:'Open Health Connect',onclick:()=>N.openHealthSettings()}):null,
+      link==='on'?[h('p',{text:hstate().problem?stepsFrom(0):stepsSeen()}),h('div',{class:'btns',style:'margin-bottom:12px'},h('button',{class:'ghost',text:'Refresh steps',onclick:refreshSteps}),h('button',{class:'ghost',text:'Open Health Connect',onclick:()=>N.openHealthSettings()}))]:null,
       N.hasStepSensor()&&link!=='on'?h('div',{class:'lineset'},h('div',null,h('b',{text:'This phone'}),h('small',{text:'Keep it with you. A small notification stays while it counts.'})),sw(N.stepsOn(),'Count with this phone',()=>{if(N.stepsOn()){N.stopSteps();keep()}else N.startSteps()})):null):null,
     h('section',{class:'panel',id:'alarms'},h('h2',{style:'margin-bottom:12px',text:'Alarms'}),
       !N?h('p',{text:'Alarms work in the installed phone app.'}):null,
@@ -1027,7 +1068,7 @@ window.goBack=()=>{
   if(tab!=='Today'){openTab('Today');return true}
   return false;
 };
-window.healthIn=()=>{const old=JSON.stringify(health);readSteps();if(tab==='Today')paintSteps();if(JSON.stringify(health)!==old&&!view&&tab!=='Settings'&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
+window.healthIn=()=>{const old=JSON.stringify(health);readSteps();if(tab==='Today')paintSteps();if((JSON.stringify(health)!==old||tab==='Settings')&&!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
 window.resumed=()=>{takeWater();readSteps();if(!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 setInterval(()=>{if(tab==='Today'&&!view&&!document.hidden&&N){readSteps();paintSteps()}},5000);
