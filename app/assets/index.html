@@ -213,7 +213,7 @@ th:first-child,td:first-child{text-align:left}
 .looks button{text-align:center;font-weight:600;border:2px solid var(--rule);border-radius:12px;overflow:hidden;padding-bottom:8px}
 .looks [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .looks i{display:grid;place-items:center;height:84px;margin-bottom:8px}
-.looks svg{width:64px;height:54px}
+.looks svg{width:64px;height:54px}.looks .four4{display:flex}.four4 b{flex:1;height:100%;display:grid;place-items:center}.four4 svg{width:42px;height:42px}
 .alarm{border-top:1px solid var(--rule);padding:6px 0}
 .alarm .top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
 .alarm .top div{flex:1}
@@ -235,6 +235,19 @@ th:first-child,td:first-child{text-align:left}
 :root[data-look=fruit]{--felt:#c9dfec;--deep:#7ba6c2;--on:#1f2c47;--onsoft:#3a4a6b;--ink:#1f2c47;--soft:#505d79;--paper:#fffdf8;--rule:#dfe3e6;--accent:#cf2f3c;
   --nav:#fffdf8;--chip:#fffdf8;--chipon:#3a4a85;--chiptext:#fff;--edge:none;--round:24px;--fab:#c42a38;--btn:#3a4a85;--pin:#b3202d;
   --Travel:#ffc458;--Learn:#b9c6ee;--Fitness:#cfdc86;--Personal:#f9b3ac}
+:root[data-look=winter]{--felt:#34507f;--deep:#22345c;--on:#fff;--onsoft:#d3dff2;--ink:#1b2947;--soft:#50607f;--paper:#fff;--rule:#d5deec;--accent:#ffc94a;
+  --nav:#f7faff;--chip:#f7faff;--chipon:#c8324f;--chiptext:#fff;--edge:none;--round:16px;--fab:#c8324f;--btn:#c8324f;--pin:#b3203f;
+  --Travel:#ffd979;--Learn:#b5d3f5;--Fitness:#c3e6dd;--Personal:#f7bccb}
+:root[data-look=spring]{--felt:#cfe6b0;--deep:#8db85f;--on:#2c3a1c;--onsoft:#45562f;--ink:#33263a;--soft:#66586c;--paper:#fffdf7;--rule:#e9e3da;--accent:#b02b62;
+  --nav:#fffdf7;--chip:#fffdf7;--chipon:#b02b62;--chiptext:#fff;--edge:none;--round:26px;--fab:#b02b62;--btn:#b02b62;--pin:#a31f4f;
+  --Travel:#ffe08a;--Learn:#cbe3f5;--Fitness:#c6e29a;--Personal:#f9bfd1}
+:root[data-look=summer]{--felt:#7fd3d0;--deep:#2f8f97;--on:#123a42;--onsoft:#1c4c54;--ink:#123a42;--soft:#47636a;--paper:#fffbea;--rule:#e6e3cc;--accent:#a83216;
+  --nav:#fffbea;--chip:#fffbea;--chipon:#14606c;--chiptext:#fff;--edge:3px solid #123a42;--round:14px;--fab:#14606c;--btn:#14606c;--pin:#b3321a;
+  --Travel:#ffd23f;--Learn:#a9dcf5;--Fitness:#b9e38a;--Personal:#ffb3a0}
+:root[data-look=monsoon]{--felt:#8fb5b9;--deep:#3f6f78;--on:#102d35;--onsoft:#1c414a;--ink:#132f37;--soft:#4a636a;--paper:#f5faf7;--rule:#d3dfdd;--accent:#8c1f3c;
+  --nav:#f5faf7;--chip:#f5faf7;--chipon:#2c6b3a;--chiptext:#fff;--edge:none;--round:12px;--fab:#2c6b3a;--btn:#2c6b3a;--pin:#a31f3f;
+  --Travel:#ffe07a;--Learn:#b3d9e8;--Fitness:#b5d9a0;--Personal:#f5b8c4}
+[data-look=winter] .chips [aria-pressed=false]{color:var(--ink)}[data-look=winter] nav button,[data-look=winter] nav [aria-current]{color:var(--ink)}[data-look=winter] nav [aria-current]{border-color:#c8324f}
 #main{position:relative;z-index:1}
 #sky,#sky2{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}#sky2{z-index:2}
 #sky>span,#sky2>span{position:absolute;top:-60px;will-change:transform;animation:fall linear infinite}
@@ -309,16 +322,36 @@ th:first-child,td:first-child{text-align:left}
 .pour button{min-height:54px;padding:0 4px;border-radius:27px}.pour :disabled{opacity:.4}
 .pour button:active,.solid:active,.ghost:active{transform:scale(.95)}
 
-/* steps: a cat walks along the bar */
-.walk{position:relative;padding-top:38px;margin-top:-6px}
-.walk .walker{position:absolute;top:0;left:0;width:calc(100% - 58px);pointer-events:none;transition:transform 1.3s cubic-bezier(.3,.1,.2,1)}
-.walker>svg{position:relative;width:58px;height:40px;display:block}
-.walker>span,.walker{line-height:0}
-.leg{top:26px;width:6px;height:15px;border-radius:3px;background:#2b1a12}
-.leg,.tailw{animation:leg .5s ease-in-out infinite alternate;transform-origin:50% 0}.leg.other{animation-direction:alternate-reverse}.tailw{transform-origin:90% 90%;animation-duration:.9s}
-@keyframes leg{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+/* steps: the girl walks along the bar */
+.walk{position:relative;padding-top:88px;margin-top:-4px}
+.walk .walker{position:absolute;top:0;left:0;width:calc(100% - 64px);pointer-events:none;transition:transform 1.3s cubic-bezier(.3,.1,.2,1);line-height:0}
+.gait{position:relative;display:block;width:64px;height:95px;animation:gait .38s ease-in-out infinite alternate;animation-delay:var(--now)}
+@keyframes gait{to{transform:translateY(-2.5px)}}
+.lega,.legb,.swa,.swb,.braid2,.brolly,.braid{animation:stride .76s ease-in-out infinite alternate;animation-delay:var(--now)}
+.lega,.legb{transform-origin:48% 76%;--a:24deg;--b:-24deg}.legb{--a:-24deg;--b:24deg}
+.swa,.swb{transform-origin:48% 57%;--a:-18deg;--b:34deg}.swb{--a:20deg;--b:-32deg}
+.braid2{transform-origin:33% 40%;--a:-5deg;--b:9deg}.brolly{transform-origin:60% 62%;--a:-3deg;--b:3deg}
+.braid{transform-origin:50% 40%;--a:-7deg;--b:7deg;animation-duration:1.1s}
+@keyframes stride{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.pour2{animation:pour2 linear infinite;animation-delay:calc(var(--now) + var(--o))}@keyframes pour2{from{transform:translate(0,-20px)}to{transform:translate(-10px,160px)}}
+.sea{animation:sea 5s linear infinite;animation-delay:var(--now)}@keyframes sea{to{transform:translateX(100px)}}
+.flame{animation:flame .5s ease-in-out infinite alternate;animation-delay:var(--now);transform-origin:50% 100%}@keyframes flame{from{transform:scale(1,.9) rotate(-3deg)}to{transform:scale(.92,1.060) rotate(3deg)}}
 .track i{width:100%;transform-origin:0 50%;transition:transform 1.3s cubic-bezier(.3,.1,.2,1);border-radius:0!important}
 .from{display:block;margin-bottom:12px;color:var(--soft);font-size:.95rem}
+
+/* food and body */
+:root{--k:#b0492f;--b:#1f7a8c}
+.big small{font-size:1.1rem;font-weight:600;font-stretch:100%}.track.food i{background:var(--k)}
+.meal b{display:flex;justify-content:space-between;gap:12px}.meal>span{color:var(--soft)}
+.ptitle{font-size:2.5rem;margin:8px 0 16px}
+.frow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule)}
+.fadd{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.fadd b,.fadd small{display:block}.fadd small{color:var(--soft);font-size:.92rem}
+.fadd i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.4rem;font-weight:700;line-height:1;background:var(--btn,var(--ink));color:#fff}
+.forget{min-height:48px;padding:0 6px;color:var(--soft);text-decoration:underline;font-size:.92rem}
+.lwrap{position:relative;padding-right:52px}.lines{touch-action:pan-y}.lines svg{display:block;width:100%;overflow:visible}
+.lwrap span{position:absolute;right:0;font-size:.82rem;color:var(--soft)}.lwrap .hi{top:-8px}.lwrap .lo{bottom:-8px}
+.lx{display:flex;justify-content:space-between;margin:12px 52px 0 0;font-size:.85rem;color:var(--soft)}
 
 /* board, moods, charts, tabs */
 .note{transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--now) + var(--o,0s))}
@@ -387,7 +420,11 @@ const CATS=['Travel','Learn','Fitness','Personal'];
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const YEAR=2027;
-const LOOKS={autumn:{name:'Cosy',bg:0xfff2a33a,nav:0xfffff6e4,light:true},fruit:{name:'Fruit',bg:0xffc9dfec,nav:0xfffffdf8,light:true},cats:{name:'Cats',bg:0xfffff8e3,nav:0xfffffdf6,light:true},bows:{name:'Pink bows',bg:0xfffbdde6,nav:0xfffff7f9,light:true},felt:{name:'Green',bg:0xff1f5c55,nav:0xff174842,light:false}};
+const LOOKS={winter:{name:'Winter',bg:0xff34507f,nav:0xfff7faff,light:false},spring:{name:'Spring',bg:0xffcfe6b0,nav:0xfffffdf7,light:true},summer:{name:'Summer',bg:0xff7fd3d0,nav:0xfffffbea,light:true},monsoon:{name:'Monsoon',bg:0xff8fb5b9,nav:0xfff5faf7,light:true},
+  autumn:{name:'Autumn',bg:0xfff2a33a,nav:0xfffff6e4,light:true},fruit:{name:'Fruit',bg:0xffc9dfec,nav:0xfffffdf8,light:true},cats:{name:'Cats',bg:0xfffff8e3,nav:0xfffffdf6,light:true},bows:{name:'Pink bows',bg:0xfffbdde6,nav:0xfffff7f9,light:true},felt:{name:'Green',bg:0xff1f5c55,nav:0xff174842,light:false}};
+/* India's seasons, January to December */
+const YEARROUND=['winter','spring','spring','summer','summer','summer','monsoon','monsoon','monsoon','autumn','autumn','winter'];
+const seasonNow=()=>YEARROUND[new Date().getMonth()],look=()=>S.look==='season'?seasonNow():S.look;
 const MOODS=[['great','Great'],['good','Good'],['tired','Tired'],['sad','Low']];
 const IDEAS=[
   {t:'Visit a new place',k:'Travel',steps:['Choose where to go','Set a budget','Book travel and a place to stay']},
@@ -417,21 +454,30 @@ function cleanAlarms(a){
     if(k==='gym'&&Array.isArray(i.days)){const d=i.days.filter(x=>int(x,1,7,0));if(d.length)o.days=d}}
   return out;
 }
-const cleanTargets=t=>({ml:int(t&&t.ml,500,6000,int(t&&t.w,2,16,8)*250),s:int(t&&t.s,1000,50000,8000),g:int(t&&t.g,1,7,3)});
+const MEALS=['Breakfast','Lunch','Snack','Dinner'];
+/* body: kg weight, wa waist, ch chest, hi hips (cm); height is kept once */
+const SIZES={kg:['Weight','kg',20,350],wa:['Waist','cm',30,250],ch:['Chest','cm',30,250],hi:['Hips','cm',30,250]};
+const tenth=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?Math.round(v*10)/10:0;
+const cleanBody=b=>({h:tenth(b&&b.h,80,250),ft:!!(b&&b.ft)});
+const cleanFood=f=>f&&typeof f.n==='string'&&f.n.trim()&&int(f.c,1,5000,0)?{n:f.n.trim().slice(0,60),p:typeof f.p==='string'?f.p.slice(0,40):'',c:f.c}:null;
+const cleanFoods=a=>(Array.isArray(a)?a:[]).map(cleanFood).filter(Boolean).slice(0,300);
+const cleanTargets=t=>({c:int(t&&t.c,1200,5000,2000),ml:int(t&&t.ml,500,6000,int(t&&t.w,2,16,8)*250),s:int(t&&t.s,1000,50000,8000),g:int(t&&t.g,1,7,3)});
 function cleanDays(d){
   const out={};if(d&&typeof d==='object')for(const k of Object.keys(d))if(/^20\d\d-\d\d-\d\d$/.test(k)&&d[k]&&typeof d[k]==='object'){
     const x=d[k],o={};const ml=int(x.ml,1,15000,0)+int(x.w,1,50,0)*250;if(ml)o.ml=ml; // older versions counted 250 ml glasses
     if(int(x.p,1,3,0))o.p=x.p;if(Array.isArray(x.sy)){const y=x.sy.filter(q=>typeof q==='string'&&Object.prototype.hasOwnProperty.call(SIGNS,q));if(y.length)o.sy=y}
     if(int(x.s,1,300000,0))o.s=x.s;if(x.g===true)o.g=true;
     if(typeof x.j==='string'&&x.j)o.j=x.j.slice(0,5000);if(MOODS.some(m=>m[0]===x.m))o.m=x.m;
+    if(Array.isArray(x.f)){const f=x.f.map(q=>{const y=cleanFood(q);return y&&Object.assign(y,{q:int(q.q,1,50,1),m:int(q.m,0,3,0)})}).filter(Boolean).slice(0,100);if(f.length)o.f=f}
+    for(const b in SIZES){const v=tenth(x[b],SIZES[b][2],SIZES[b][3]);if(v)o[b]=v}
     if(Object.keys(o).length)out[k]=o}
   return out;
 }
 const cleanCycle=c=>({on:!!(c&&c.on),len:int(c&&c.len,15,60,28),dur:int(c&&c.dur,1,10,5),own:!!(c&&c.own),next:''});
-let S={goals:[],rem:{freq:'weekly',day:1,time:'09:00'},days:{},look:'autumn',cover:''};
+let S={goals:[],rem:{freq:'weekly',day:1,time:'09:00'},days:{},look:'season',cover:''};
 try{const r=JSON.parse((N?N.load():ls.get('vb2'))||'null');if(r&&Array.isArray(r.goals))S=Object.assign(S,r)}catch(e){}
-S.alarms=cleanAlarms(S.alarms);S.targets=cleanTargets(S.targets);if(S.v!==4){if(S.look==='cats')S.look='autumn';S.v=4} // the new design shows once; Cats is still in Settings
-if(!LOOKS[S.look])S.look='autumn';
+S.alarms=cleanAlarms(S.alarms);S.targets=cleanTargets(S.targets);S.body=cleanBody(S.body);S.foods=cleanFoods(S.foods);if(S.v!==5){S.look='season';S.v=5} // the seasons show once; every other design is still in Settings
+if(S.look!=='season'&&!LOOKS[S.look])S.look='season';
 
 if(!N&&!S.goals.length)try{S.goals=(JSON.parse(ls.get('vb'))||[]).map(clean).filter(Boolean)}catch(e){}
 const mem={};
@@ -453,7 +499,7 @@ const nowKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMont
 const monthName=d=>MONTHS[+d.slice(5,7)-1];
 const nextStep=g=>g.steps.find(s=>!s.x);
 
-/* ---------- daily log: ml water, s steps typed in, g gym, j journal, m mood, p period, sy symptoms ---------- */
+/* ---------- daily log: ml water, s steps typed in, g gym, j journal, m mood, p period, sy symptoms, f food, kg wa ch hi body ---------- */
 const p2=n=>String(n).padStart(2,'0');
 const dkey=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const toDate=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10),12);
@@ -488,10 +534,11 @@ const uri=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`;
 const TILE={felt:'none',autumn:'none',fruit:'none',
   cats:uri('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="260" fill="none"><g stroke="#b9ab97" stroke-width="1.500"><circle cx="34" cy="150" r="5"/><circle cx="178" cy="120" r="4"/><circle cx="92" cy="214" r="5"/></g><g fill="#f08d7d"><path d="M150 232c-3-5-9-1-5 4l5 5 5-5c4-5-2-9-5-4z"/><path d="M26 206c-3-5-9-1-5 4l5 5 5-5c4-5-2-9-5-4z"/><circle cx="196" cy="226" r="2.500"/><circle cx="84" cy="106" r="2.500"/></g></svg>'),
   bows:uri(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" fill="none" stroke="#f3c3d1" stroke-width="1">${[[60,60],[180,180]].map(([x,y])=>Array.from({length:12},(_,i)=>`<ellipse cx="${x}" cy="${y}" rx="52" ry="20" transform="rotate(${i*15} ${x} ${y})"/>`).join('')).join('')}</svg>`)};
+let dressed='';
 function dress(){
-  const e=document.documentElement;e.dataset.look=S.look;
-  CATSVG.forEach((c,i)=>e.style.setProperty('--cat'+i,uri(c)));e.style.setProperty('--bow',uri(BOW));e.style.setProperty('--tile',TILE[S.look]);
-  const l=LOOKS[S.look];if(N)N.look(l.bg|0,l.nav|0,l.light);
+  const e=document.documentElement;e.dataset.look=dressed=look();e.dataset.month=new Date().getMonth()+1;
+  CATSVG.forEach((c,i)=>e.style.setProperty('--cat'+i,uri(c)));e.style.setProperty('--bow',uri(BOW));e.style.setProperty('--tile',TILE[look()]||'none');
+  const l=LOOKS[look()];if(N)N.look(l.bg|0,l.nav|0,l.light);
   e.toggleAttribute('data-still',!!S.still);sky();
 }
 /* ---------- moving pictures ---------- */
@@ -504,42 +551,92 @@ const SHAPES={
   mango:()=>'<svg viewBox="0 0 46 40"><path d="M5 22C5 8 22 2 34 7s10 22-2 28S5 36 5 22z" fill="#ffb52b" stroke="#1f2c47" stroke-width="1.8"/><path d="M12 12l20 22M21 7l18 20M7 20l16 17M34 8L12 32M41 15L22 36M25 5L6 26" stroke="#e08a12" stroke-width="1.8"/></svg>',
   avo:()=>'<svg viewBox="0 0 40 48"><path d="M20 3c8 0 9 11 12 18 5 11 0 24-12 24S3 32 8 21c3-7 4-18 12-18z" fill="#4f6b2b" stroke="#1f2c47" stroke-width="1.8"/><path d="M20 8c5 0 6 9 8 15 4 9 0 18-8 18s-12-9-8-18c2-6 3-15 8-15z" fill="#dfe48f"/><circle cx="20" cy="30" r="7" fill="#8a5a33" stroke="#1f2c47" stroke-width="1.5"/></svg>',
   heart:c=>`<svg viewBox="0 0 40 38"><path d="M20 35C4 24 2 14 6 8s12-4 14 3c2-7 10-9 14-3s2 16-14 27z" fill="${c}"/></svg>`,
+  flake:()=>'<svg viewBox="-20 -20 40 40"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none">'+[0,60,120,180,240,300].map(a=>`<path d="M0 0V-17M0-10l-5-5M0-10l5-5" transform="rotate(${a})"/>`).join('')+'</g></svg>',
+  snow:()=>'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#fff"/></svg>',
+  drop:c=>`<svg viewBox="0 0 40 46"><path d="M20 3c8 12 12 18 12 26a12 12 0 0 1-24 0c0-8 4-14 12-26z" fill="${c}"/><path d="M14 29q0 7 6 8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/></svg>`,
+  blossom:c=>'<svg viewBox="-20 -20 40 40">'+[0,72,144,216,288].map(a=>`<path d="M0 0C-10-6-8-18 0-16 8-18 10-6 0 0z" fill="${c}" stroke="#a8486c" stroke-width="1.4" transform="rotate(${a})"/>`).join('')+'<circle r="4" fill="#ffd15c" stroke="#a8486c" stroke-width="1.2"/></svg>',
+  lemon:()=>'<svg viewBox="-20 -20 40 40"><circle r="17" fill="#ffd23f" stroke="#1d3f4a" stroke-width="1.8"/><circle r="13" fill="#fff6c4"/>'+[0,60,120,180,240,300].map(a=>`<path d="M0-2L-4.500-10.500Q0-13 4.500-10.500z" fill="#ffdb57" transform="rotate(${a})"/>`).join('')+'</svg>',
   petal:c=>`<svg viewBox="0 0 40 40"><path d="M20 4c12 6 16 20 4 32C6 32 4 14 20 4z" fill="${c}"/><path d="M21 10q3 12 1 20" stroke="#fff" stroke-width="1.5" fill="none" opacity=".7"/></svg>`,
   paw:c=>`<svg viewBox="0 0 40 40"><g fill="${c}"><ellipse cx="20" cy="27" rx="10" ry="8"/><circle cx="8" cy="18" r="4.5"/><circle cx="15" cy="10" r="4.5"/><circle cx="25" cy="10" r="4.5"/><circle cx="32" cy="18" r="4.5"/></g></svg>`,
   dot:c=>`<svg viewBox="0 0 40 40"><path d="M6 10l26-4-4 26-22 2z" fill="${c}"/></svg>`};
 const FALL={
+  winter:[['flake'],['snow'],['snow'],['flake'],['snow']],
+  spring:[['blossom','#f9b6cb'],['petal','#f28fb0'],['leaf','#8fbf5a'],['petal','#f9b6cb'],['blossom','#fff']],
+  summer:[['lemon'],['blossom','#ff7f6b'],['leaf','#3f9e7a'],['lemon'],['blossom','#fff']],
+  monsoon:[['drop','#3f7f9c'],['drop','#d9eef2'],['drop','#3f7f9c'],['drop','#d9eef2'],['leaf','#4f8f4a']],
   autumn:[['maple','#b5402a'],['leaf','#ffe08a'],['leaf','#5d6b2c'],['maple','#ffd257'],['leaf','#a3341f']],
   fruit:[['berry'],['straw'],['mango'],['berry'],['avo']],
   cats:[['heart','#f08d7d'],['paw','#e6c9a0'],['heart','#fbcb3c'],['paw','#a5d6cb'],['heart','#f8a869']],
   bows:[['petal','#eb94b2'],['heart','#e77aa0'],['petal','#f6b9cb'],['petal','#d9769a'],['heart','#f4a9c0']],
   felt:[['dot','#ffd84d'],['dot','#a9d8ff'],['dot','#ffb3c4'],['dot','#c4ee9b'],['heart','#ffb3c4']]};
 function sky(){ // things drifting down the screen, mostly behind the cards, two in front along the edges
-  const back=$('sky'),front=$('sky2'),set=FALL[S.look];back.replaceChildren();front.replaceChildren();if(S.still)return;
+  const back=$('sky'),front=$('sky2'),set=FALL[look()],rain=look()==='monsoon';back.replaceChildren();front.replaceChildren();if(S.still)return;
   for(let i=0;i<13;i++){
-    const near=i>10,[s,c]=set[i%set.length],size=near?20:22+(i*7)%20,dur=near?17+i:13+(i*5)%11,left=!near&&i%4===0,x=near?(i%2?-1:95):left?(i*9+4)%50:58+(i*23)%38; // headings sit on the left, so few pass there, and faintly
+    const near=i>10,[s,c]=set[i%set.length],size=rain&&s==='drop'?12+(i*7)%9:near?20:22+(i*7)%20,dur=rain&&s==='drop'?3+(i*5)%4:near?17+i:13+(i*5)%11,left=!near&&i%4===0,x=near?(i%2?-1:95):left?(i*9+4)%50:58+(i*23)%38; // headings sit on the left, so few pass there, and faintly
     const e=svg('<b>'+SHAPES[s](c)+'</b>',''); // the sway sits on a plain element: the graphics chip moves those, but not a bare svg
    e.style.cssText=`opacity:${left?.3:1};left:${x}%;width:${size}px;animation-duration:${dur}s;animation-delay:${-(i*3.7)%dur}s;--sw:${near?6:14+(i*11)%26}px;--spin:${3+(i%4)}s`;
+    if(rain&&s==='drop')e.firstChild.style.animation='none'; // rain falls straight
     (near?front:back).append(e);
   }
 }
 /* Every moving part is its own layer, so the phone's graphics chip moves it and the page itself stays idle. */
 const layer=(s,x,y,w,hh,cls,o)=>`<b class="o ${cls||''}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;--o:${o||0}s">${s}</b>`;
-/* the orange tabby, seen from behind, going up the wall */
-function climber(still){
-  const o='#f6a63c',d='#cf7420',l=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`,limb=(a,b)=>`<path d="${a}" fill="${o}" ${l}/><path d="${b}" fill="#fff" ${l}/>`;
-  const parts=[['wag',`<path d="M72 168C40 186 14 168 20 142c3-14 20-13 20 0" fill="none" stroke="${INK}" stroke-width="24" stroke-linecap="round"/><path d="M72 168C40 186 14 168 20 142c3-14 20-13 20 0" fill="none" stroke="${o}" stroke-width="16" stroke-linecap="round"/><path d="M30 166l-9 9M50 171l-2 11M19 148l-8-2" stroke="${d}" stroke-width="6" stroke-linecap="round"/>`],
-    ['kickl',limb('M66 168q-26 6-28 24 2 14 17 10 20-6 30-20z','M39 192q2 13 16 9 5-10-3-15-10-2-13 6z')],['kickr',limb('M132 168q24 8 24 28-4 14-18 9-16-8-24-22z','M155 196q-4 13-17 9-5-11 4-16 10-2 13 7z')],
-    ['armr',limb('M128 84q10-34 26-48 15-6 18 8-4 28-28 58z','M154 36q15-6 18 8-2 9-10 10-12-6-8-18z')],['arml',limb('M72 84Q62 50 46 36q-15-6-18 8 4 28 28 58z','M46 36q-15-6-18 8 2 9 10 10 12-6 8-18z')],
-    ['',`<path d="M100 92c34 0 54 32 54 62 0 28-24 42-54 42s-54-14-54-42c0-30 20-62 54-62z" fill="${o}" ${l}/><path d="M72 62L68 32l20 12q12-3 24 0l20-12-4 30q10 12 10 26c0 20-18 30-38 30S62 108 62 88q0-14 10-26z" fill="${o}" ${l}/><path d="M100 50v16M88 52v11M112 52v11M78 122q22 9 44 0M66 142q34 13 68 0M62 162q38 14 76 0M72 181q28 9 56 0M66 92l10 3M134 92l-10 3" fill="none" stroke="${d}" stroke-width="8" stroke-linecap="round"/>`]];
+/* The girl. She dresses for the season in every design. hat: drawn round a head of radius 20 at 0,0 */
+const SKIN='#d9a077',HAIR='#3d241a';
+const WEAR={winter:{top:'#c8324f',trim:'#fff',leg:'#3b4a73',shoe:'#7a4a2c',hat:'beanie',hc:'#ffc94a'},spring:{top:'#f48fb1',trim:'#fff',leg:SKIN,shoe:'#fff',hat:'flowers',hc:'#fff'},
+  summer:{top:'#ffc933',trim:'#fff',leg:SKIN,shoe:'#e9632f',hat:'sunhat',hc:'#f3dca0'},monsoon:{top:'#ffd23f',trim:'#e9a91c',leg:'#3b5c73',shoe:'#d8323f',hat:'rain',hc:'#ffd23f'},autumn:{top:'#b5402a',trim:'#ffd15c',leg:'#4b3a5c',shoe:'#5a3220',hat:'beret',hc:'#5d6b2c'}};
+const wear=()=>WEAR[seasonNow()],LN=`stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
+const hat=w=>({beanie:`<path d="M-21-6Q-20-29 0-29T21-6z" fill="${w.hc}" ${LN}/><rect x="-23" y="-12" width="46" height="10" rx="5" fill="#fff" ${LN}/><circle cy="-31" r="6" fill="#fff" ${LN}/>`,
+  flowers:[[-18,-10],[-10,-18],[0,-21],[10,-18],[18,-10]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5.500" fill="${i%2?'#fff':'#ffd15c'}" ${LN}/><circle cx="${x}" cy="${y}" r="1.800" fill="#c2477f"/>`).join(''),
+  sunhat:`<ellipse cy="-9" rx="36" ry="7.500" fill="${w.hc}" ${LN}/><path d="M-19-10Q-19-30 0-30T19-10Q0-5-19-10z" fill="${w.hc}" ${LN}/><path d="M-19-13Q0-8 19-13" stroke="#e9632f" stroke-width="5" fill="none"/>`,
+  rain:`<path d="M-17-12Q-16-29 0-29T17-12L28-1Q0-10-28-1z" fill="${w.hc}" ${LN}/><path d="M-17-12Q0-17 17-12" fill="none" ${LN}/>`,
+  beret:`<path d="M-22-10Q-29-26-6-29 20-31 22-12 0-17-22-10z" fill="${w.hc}" ${LN}/><path d="M-4-29l-2-5" ${LN}/>`}[w.hat]);
+/* from behind, going up the wall */
+function climber(still,w=wear()){
+  const l=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`,line=(d,c,t)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${t+8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const shoe=(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="11" transform="rotate(${a} ${x} ${y})" fill="${w.shoe}" ${l}/>`,hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="${SKIN}" ${l}/>`;
+  const parts=[['kickl',line('M84 160Q58 166 58 196',w.leg,14)+shoe(56,204,-12)],['kickr',line('M116 160Q140 160 142 182',w.leg,14)+shoe(145,190,14)],
+    ['armr',line('M124 104Q150 84 152 44',w.top,14)+hand(152,32)],['arml',line('M76 104Q50 84 48 44',w.top,14)+hand(48,32)],
+    ['',`<path d="M78 98q22-10 44 0l6 34 16 40q-44 16-88 0l16-40z" fill="${w.top}" ${l}/><path d="M60 164q40 14 80 0" fill="none" stroke="${w.trim}" stroke-width="7" stroke-linecap="round"/><path d="M73 132q27 8 54 0" fill="none" stroke="${w.trim}" stroke-width="6"/><circle cx="100" cy="64" r="34" fill="${HAIR}" ${l}/><path d="M100 34v22" stroke="#6b4433" stroke-width="3" stroke-linecap="round"/><g transform="translate(100 66) scale(1.650)">${hat(w)}</g>`],
+    ['braid',`<path d="M92 88q-6 10 0 18-7 9 0 18-4 9 4 16h8q8-7 4-16 7-9 0-18 6-8 0-18z" fill="${HAIR}" ${l}/><path d="M93 106q8 5 15 0M93 124q8 5 15 0" fill="none" stroke="#6b4433" stroke-width="3"/><path d="M100 142l-11 15h22z" fill="${HAIR}" ${l}/><path d="M100 141l-13-7v14zM100 141l13-7v14z" fill="${w.hc}" ${l}/>`]];
   const box=x=>`<svg viewBox="0 0 200 224" aria-hidden="true">${x}</svg>`;
   return still?box(parts.map(p=>p[1]).join('')):parts.map(([c,x])=>`<b class="part ${c}">${box(x)}</b>`).join('');
+}
+const FACE=`<circle r="20" fill="${SKIN}" ${LN}/><path d="M-20 3Q-24-22 0-22T20 3Q15-7 5-11-6-3-20 3z" fill="${HAIR}" ${LN}/><path d="M-10 3q3-4 6 0M4 3q3-4 6 0" fill="none" ${LN}/><path d="M-5 8q5 8 10 0z" fill="#c8324f" stroke="${INK}" stroke-width="1.600" stroke-linejoin="round"/><g fill="#e8735f" opacity=".55"><circle cx="-13" cy="9" r="3.500"/><circle cx="13" cy="9" r="3.500"/></g>`;
+/* everything done: she cheers from the top */
+function cheer(w=wear()){
+  const limb=(d,c,t)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${t+4.8}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${t}" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 136 109" aria-hidden="true">${limb('M60 84v16',w.leg,6)}${limb('M76 84v16',w.leg,6)}<ellipse cx="57" cy="103" rx="8" ry="5" fill="${w.shoe}" ${LN}/><ellipse cx="79" cy="103" rx="8" ry="5" fill="${w.shoe}" ${LN}/><path d="M50 30q-10 16-4 30M86 30q10 16 4 30" fill="none" stroke="${HAIR}" stroke-width="9" stroke-linecap="round"/>${limb('M58 62Q42 54 36 34',w.top,7)}${limb('M78 62Q94 54 100 34',w.top,7)}<circle cx="35" cy="29" r="5" fill="${SKIN}" ${LN}/><circle cx="101" cy="29" r="5" fill="${SKIN}" ${LN}/><path d="M57 56q11-4 22 0l3 14 9 18q-23 7-46 0l9-18z" fill="${w.top}" ${LN}/><path d="M48 84q20 6 40 0M54 70q14 4 28 0" fill="none" stroke="${w.trim}" stroke-width="3.500"/><g transform="translate(68 38)">${FACE}${hat(w)}</g></svg>`;
 }
 const pic=(bg,back,...moving)=>`<div class="stage"><svg viewBox="0 0 160 120" aria-hidden="true"><rect x="-60" y="-40" width="280" height="200" fill="${bg}"/>${back}</svg>${moving.join('')}</div>`;
 const steam=(x,y)=>[0,1,2].map(i=>layer('<svg viewBox="0 0 16 40"><path d="M8 38q-7-9 0-17t0-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',x+i*13-8,y-38,16,40,'steam',-i*1.1)).join('');
 const cup=(c,line,drink)=>`<ellipse cx="78" cy="104" rx="46" ry="7" fill="${c}" stroke="${line}" stroke-width="3"/><path d="M112 66q24-4 20 14-4 14-26 12" fill="none" stroke="${line}" stroke-width="10"/><path d="M112 66q24-4 20 14-4 14-26 12" fill="none" stroke="${c}" stroke-width="4.5"/><path d="M42 58h74q0 42-37 44-37-2-37-44z" fill="${c}" stroke="${line}" stroke-width="3"/><ellipse cx="79" cy="58" rx="37" ry="9" fill="${drink}" stroke="${line}" stroke-width="3"/>`;
 const BOWL='<svg viewBox="0 0 160 62" aria-hidden="true"><path d="M8 4h144q-6 52-72 54Q14 56 8 4z" fill="#fff" stroke="#1f2c47" stroke-width="3"/><path d="M16 20q16 14 32 0t32 0 32 0 32 0" fill="none" stroke="#3f6fa8" stroke-width="4"/><g fill="#d8323f"><circle cx="48" cy="40" r="3.5"/><circle cx="80" cy="40" r="3.5"/><circle cx="112" cy="40" r="3.5"/></g></svg>';
 const fruits=()=>layer(SHAPES.mango(),46,6,56,50,'bob')+layer(SHAPES.straw(),14,20,40,46,'bob',-1.1)+layer(SHAPES.avo(),102,6,44,52,'bob',-2.2)+layer(SHAPES.berry(),84,40,24,24,'bob',-.6)+layer(SHAPES.berry(),42,42,22,22,'bob',-3)+layer(BOWL,0,58,160,62);
+const boat='<svg viewBox="0 0 90 60"><path d="M45 4L68 34H22z" fill="#fff" stroke="#1d3a44" stroke-width="3" stroke-linejoin="round"/><path d="M45 4v30" stroke="#1d3a44" stroke-width="2.5"/><path d="M4 30l20 4h42l20-4-16 24H20z" fill="#ffe08a" stroke="#1d3a44" stroke-width="3" stroke-linejoin="round"/></svg>';
+const CLOUD=c=>`<svg viewBox="0 0 90 46"><path d="M18 42a15 15 0 0 1 2-30 20 20 0 0 1 36-4 17 17 0 0 1 20 16 10 10 0 0 1-2 18z" fill="${c}" stroke="#1d3a44" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
+const fall=(shape,n,w,hh,dur)=>Array.from({length:n},(_,i)=>`<b class="o pour2" style="left:${(i*47)%150}px;top:-14px;width:${w}px;height:${hh}px;--o:${-(i*.37)%dur}s;animation-duration:${dur}s">${shape}</b>`).join('');
+const sunny='<svg viewBox="-40 -40 80 80"><g stroke="#f08a24" stroke-width="5" stroke-linecap="round">'+Array.from({length:12},(_,i)=>`<path d="M0-29v-7" transform="rotate(${i*30})"/>`).join('')+'</g><circle r="22" fill="#ffc933" stroke="#1d3f4a" stroke-width="2.6"/></svg>';
+const fly2=c=>`<svg viewBox="0 0 40 32"><g stroke="#3b2a3a" stroke-width="1.8"><path d="M20 15C14 0 0 2 3 11s12 8 17 4zM20 15C26 0 40 2 37 11s-12 8-17 4z" fill="${c}"/><path d="M20 15c-8 1-14 8-9 13s9-5 9-13zM20 15c8 1 14 8 9 13s-9-5-9-13z" fill="#fff"/></g><path d="M20 9v16" stroke="#3b2a3a" stroke-width="3" stroke-linecap="round"/></svg>`;
+/* the second picture changes every month */
+const MONTHPIC=[
+  ()=>pic('#9fc4ea','<path d="M-60 106h280v60H-60z" fill="#e8f1fb"/>',layer('<svg viewBox="0 0 90 110"><path d="M45 4L84 44 45 84 6 44z" fill="#e0446b" stroke="#22345c" stroke-width="3" stroke-linejoin="round"/><path d="M45 4L84 44H6z" fill="#ffc94a" stroke="#22345c" stroke-width="3" stroke-linejoin="round"/><path d="M45 4v80" stroke="#22345c" stroke-width="2.5"/><path d="M45 84q-14 10 0 20" fill="none" stroke="#22345c" stroke-width="2.5"/><path d="M38 90l-9-4v9zM38 90l8-5v9z" fill="#ffc94a" stroke="#22345c" stroke-width="2"/></svg>',34,2,90,110,'fly')), // January: kites
+  ()=>pic('#ffdbe4','',layer('<svg viewBox="0 0 60 104"><path d="M30 46v54M30 76q-20 2-22-14 18-2 22 14zM30 88q18 0 20-14-16 0-20 14z" fill="#6fa348" stroke="#3b2a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 20Q12 48 30 50 48 48 52 20 42 26 40 12 30 2 20 12 18 26 8 20z" fill="#d8324f" stroke="#3b2a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 14q10 8 20 0M18 26q12 16 24 0" fill="none" stroke="#3b2a3a" stroke-width="2.4"/></svg>',50,10,60,104,'flutter'),layer(SHAPES.heart('#e77aa0'),14,28,26,26,'bob'),layer(SHAPES.heart('#d8324f'),122,54,22,22,'bob',-1.5)), // February: a rose
+  ()=>pic('#fffdf7','',...[['#e0446b',10,10,54],['#ffc933',88,4,58],['#3fa7c9',46,42,64],['#7fbf4a',4,68,46],['#8f5bc7',108,70,46]].map(([c,x,y,z],i)=>layer(`<svg viewBox="0 0 60 60"><path d="M30 4l7 11 13-5-2 14 10 8-11 7 3 13-13-3-7 9-8-9-13 4 3-14L2 31l11-8-3-13 13 4z" fill="${c}"/><circle cx="54" cy="8" r="4" fill="${c}"/><circle cx="6" cy="52" r="3" fill="${c}"/></svg>`,x,y,z,z,'breathe',-i*.7))), // March: Holi colours
+  ()=>pic('#bfe6a8','<path d="M-60-14h280" stroke="#6b4426" stroke-width="9"/>',...[[22,8,0],[92,2,-1.2]].map(([x,y,o])=>layer(`<svg viewBox="0 0 60 92"><path d="M30 0v26" stroke="#4f6b2b" stroke-width="4"/><path d="M30 20Q52 6 58 22 42 32 30 20z" fill="#4f8f3a" stroke="#1d3f4a" stroke-width="2.4"/><path d="M30 24C50 24 58 52 46 76 34 94 10 88 6 66 4 44 14 24 30 24z" fill="#ffb52b" stroke="#1d3f4a" stroke-width="2.8"/><path d="M14 48q3-12 11-15" stroke="#ffe7a8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,x,y,52,82,'flutter',o))), // April: mangoes
+  ()=>pic('#ffd0d8','',layer('<svg viewBox="0 0 64 106"><path d="M14 44l18 58 18-58z" fill="#e3a256" stroke="#1d3f4a" stroke-width="2.8" stroke-linejoin="round"/><path d="M19 58l22 18M44 60L25 78M26 46l20 14" stroke="#b9762e" stroke-width="2.4"/><circle cx="20" cy="34" r="15" fill="#8fd6b0" stroke="#1d3f4a" stroke-width="2.8"/><circle cx="44" cy="34" r="15" fill="#fff3d6" stroke="#1d3f4a" stroke-width="2.8"/><circle cx="32" cy="18" r="15" fill="#f2798d" stroke="#1d3f4a" stroke-width="2.8"/><circle cx="36" cy="3" r="4.5" fill="#c8324f" stroke="#1d3f4a" stroke-width="2"/></svg>',48,8,64,106,'flutter')), // May: ice cream
+  ()=>pic('#ffe08a','',layer('<svg viewBox="0 0 110 104"><path d="M55 30q6-18 22-22M55 30q-4-20-20-20M55 30q18-10 32 2M55 30q-18-8-32 4" fill="none" stroke="#3f8f4a" stroke-width="7" stroke-linecap="round"/><path d="M20 50q0 46 35 50 35-4 35-50z" fill="#7a4d2c" stroke="#1d3f4a" stroke-width="3"/><ellipse cx="55" cy="50" rx="35" ry="11" fill="#fffdf4" stroke="#1d3f4a" stroke-width="3"/><path d="M62 52L78 14" stroke="#e0446b" stroke-width="5" stroke-linecap="round"/></svg>',25,8,110,104,'breathe')), // June: coconut water
+  ()=>pic('#5f8a97','',fall(SHAPES.drop('#d9eef2'),9,10,12,1.5),layer('<svg viewBox="0 0 110 104"><path d="M55 14v76q0 10-9 10t-9-9" fill="none" stroke="#1d3a44" stroke-width="5" stroke-linecap="round"/><path d="M5 54Q8 12 55 10q47 2 50 44-8-9-17 0-8-9-16 0-9-9-17 0-8-9-17 0-8-9-16 0-9-9-17 0z" fill="#e0446b" stroke="#1d3a44" stroke-width="3" stroke-linejoin="round"/><path d="M38 54Q38 20 55 10q17 10 17 44" fill="none" stroke="#1d3a44" stroke-width="2.5"/></svg>',25,12,110,104,'flutter')), // July: umbrella
+  ()=>pic('#5f9fb0','',...[[44,92,0],[112,98,-1.6]].map(([x,y,o])=>layer('',x-38,y-15,76,30,'ripple',o)),layer(boat,34,26,94,62,'bob')), // August: paper boat
+  ()=>pic('#a9d3bf','<path d="M-60 92h280v70H-60z" fill="#3f8794"/><ellipse cx="80" cy="98" rx="62" ry="11" fill="#4f8f4a" stroke="#1d3a44" stroke-width="2.6"/>',layer('<svg viewBox="0 0 110 76"><g fill="#f48fb1" stroke="#1d3a44" stroke-width="2.6" stroke-linejoin="round"><path d="M55 72Q8 70 4 38q30 2 51 34zM55 72q47-2 51-34-30 2-51 34z"/><path d="M55 72Q18 52 24 18q26 16 31 54zM55 72q37-20 31-54-26 16-31 54z" fill="#f9b6cb"/><path d="M55 72Q34 36 55 4q21 32 0 68z" fill="#ffe0ea"/></g></svg>',25,24,110,76,'breathe')), // September: lotus
+  ()=>pic('#3a2250','',layer('<svg viewBox="0 0 30 46"><path d="M15 2c9 13 13 20 13 28a13 13 0 0 1-26 0C2 22 6 15 15 2z" fill="#ff9a2e"/><path d="M15 16c5 7 7 11 7 16a7 7 0 0 1-14 0c0-5 2-9 7-16z" fill="#ffe89a"/></svg>',65,30,30,46,'flame'),layer('<svg viewBox="0 0 120 50"><path d="M4 10q56 20 112 0-8 36-56 38Q12 46 4 10z" fill="#d9622b" stroke="#1c0f2a" stroke-width="3" stroke-linejoin="round"/><path d="M20 27q6 7 13 0t13 0 13 0 13 0 13 0 13 0" fill="none" stroke="#ffd15c" stroke-width="4" stroke-linecap="round"/></svg>',20,56,120,50),...[[20,20,0],[132,30,-1.2],[112,4,-2]].map(([x,y,o])=>layer('<svg viewBox="-10 -10 20 20"><path d="M0-9L2-2 9 0 2 2 0 9-2 2-9 0-2-2z" fill="#ffd15c"/></svg>',x,y,16,16,'breathe',o))), // October: a diya
+  0, // November: leaves on the pond, set below
+  ()=>pic('#22345c','<path d="M-60 104h280v60H-60z" fill="#eaf2fb"/>',layer('<svg viewBox="0 0 90 112"><path d="M38 90h14v18H38z" fill="#7a4a2c" stroke="#101c38" stroke-width="2.6"/><path d="M45 8L68 40H56L76 66H62L84 94H6L28 66H14L34 40H22z" fill="#3f8f5a" stroke="#101c38" stroke-width="3" stroke-linejoin="round"/><path d="M45 0l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd15c" stroke="#101c38" stroke-width="1.8" stroke-linejoin="round"/><g stroke="#101c38" stroke-width="1.6"><circle cx="38" cy="46" r="5" fill="#e0446b"/><circle cx="56" cy="60" r="5" fill="#ffc94a"/><circle cx="32" cy="78" r="5" fill="#8fd0f0"/><circle cx="60" cy="84" r="5" fill="#e0446b"/></g></svg>',35,-2,90,112,'breathe'),fall(SHAPES.snow(),8,14,14,4))]; // December: a tree
 const SCENES={
+  winter:[()=>pic('#6f93c9','<path d="M-60 92Q20 74 90 92t130-4v80H-60z" fill="#f2f7fd"/>',layer('<svg viewBox="0 0 90 108"><g stroke="#22345c" stroke-width="2.8"><circle cx="45" cy="78" r="28" fill="#fff"/><circle cx="45" cy="36" r="20" fill="#fff"/><path d="M29 52q16 9 32 0l2 7q-18 10-36 0zM54 58l10 18 8-4-9-17z" fill="#e0446b" stroke-linejoin="round"/><path d="M45 38l18 4-18 4z" fill="#f08a24" stroke-width="2"/><path d="M30 20h30M34 20V4h22v16z" fill="#22345c" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 72L2 58M73 72l15-12" stroke-linecap="round"/></g><g fill="#22345c"><circle cx="38" cy="33" r="2.5"/><circle cx="52" cy="33" r="2.5"/><circle cx="45" cy="74" r="2.5"/><circle cx="45" cy="86" r="2.5"/></g></svg>',36,4,90,108,'breathe'),fall(SHAPES.snow(),10,14,14,4.4)),0],
+  spring:[()=>pic('#bfe3f5','<path d="M-60-6Q40 6 90 34t130 26" fill="none" stroke="#7a4f3a" stroke-width="8" stroke-linecap="round"/><path d="M60 20q4 30 30 46" fill="none" stroke="#7a4f3a" stroke-width="5" stroke-linecap="round"/>',...[[6,-8,0],[44,2,-.9],[78,22,-1.7],[116,34,-.4],[70,56,-2.2],[30,-22,-1.3]].map(([x,y,o],i)=>layer(SHAPES.blossom(i%2?'#fff':'#f9b6cb'),x,y,34,34,'breathe',o)),layer(fly2('#ffc933'),18,66,40,32,'fly'),layer(fly2('#b48be0'),104,80,34,27,'fly',-1.7)),0],
+  summer:[()=>pic('#bdeaf2','<path d="M-60 104h280v60H-60z" fill="#f6dc9a"/>',`<b class="o turn" style="left:84px;top:-8px;width:72px;height:72px">${sunny}</b>`,`<b class="o sea" style="left:-120px;top:66px;width:400px;height:20px"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10q50-12 100 0t100 0 100 0 100 0V20H0z" fill="#2f9fb5"/></svg></b>`,layer('<svg viewBox="0 0 280 26"><path d="M0 0h280v22q-35 8-70 0t-70 0-70 0-70 0z" fill="#2f9fb5"/></svg>',-60,84,280,26),layer(boat.replace('#ffe08a','#e9632f'),14,34,62,42,'bob')),0],
+  monsoon:[()=>pic('#a7c3c4','<path d="M-60 92Q0 62 60 88t160-16v90H-60z" fill="#4f8f4a"/><path d="M-60 110Q40 84 110 106t110-6v60H-60z" fill="#37713c"/>',fall(SHAPES.drop('#2f6d8a'),12,10,12,1.3),layer(CLOUD('#5c7480'),4,-4,92,48,'cloud'),layer(CLOUD('#e6eff0'),72,8,84,44,'cloud',-3)),0],
   autumn:[()=>pic('#8f3d26',`<path d="M-60 30h280M-60 62h280M-60 94h280M-10-40v200M26-40v200M62-40v200M98-40v200M134-40v200M170-40v200" stroke="#d9a184" stroke-width="2"/>${cup('#fdf1d8',INK,'#b4561e')}`,
       '<b class="o flat" style="left:57px;top:35px;width:44px;height:44px"><b class="o turn" style="inset:0"><svg viewBox="-22 -22 44 44"><circle r="19" fill="#ffb648" stroke="#fff0cc" stroke-width="4"/><path d="M0-17V17M-15-8L15 8M-15 8L15-8" stroke="#fff0cc" stroke-width="3"/></svg></b></b>',steam(66,46)),
     ()=>pic('#56636b','',...[[44,40,0],[112,76,-1.3],[64,96,-2.4]].map(([x,y,o])=>layer('',x-38,y-17,76,34,'ripple',o)),layer(SHAPES.maple('#f2b32f'),18,14,42,48,'bob'),layer(SHAPES.leaf('#c6491f'),90,8,36,42,'bob',-1.5),layer(SHAPES.leaf('#ffd777'),106,60,38,44,'bob',-2.6),layer(SHAPES.maple('#b5402a'),42,66,38,44,'bob',-3.3))],
@@ -551,6 +648,9 @@ const SCENES={
   felt:[()=>pic('#a9d8ff','',layer('<svg viewBox="0 0 60 20"><ellipse cx="30" cy="10" rx="28" ry="9" fill="#fff"/></svg>',12,18,60,20,'cloud'),layer('<svg viewBox="0 0 60 20"><ellipse cx="30" cy="10" rx="28" ry="9" fill="#fff"/></svg>',84,88,60,20,'cloud',-4),
       layer('<svg viewBox="26 26 102 70"><path d="M30 66L124 30 92 92 74 72z" fill="#fff" stroke="#17302e" stroke-width="3" stroke-linejoin="round"/><path d="M74 72l50-42-58 34-2 22z" fill="#d5e6e2" stroke="#17302e" stroke-width="3" stroke-linejoin="round"/></svg>',28,26,102,70,'fly')),
     ()=>pic('#ffd84d','',layer('<svg viewBox="0 0 72 84"><path d="M4 8h64v72H4z" fill="#fff" stroke="#17302e" stroke-width="3"/><path d="M16 28h40M16 42h40M16 56h24" stroke="#17302e" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="8" r="7" fill="#e0446b"/></svg>',44,16,72,84,'flutter'))]};
+MONTHPIC[10]=SCENES.autumn[1];
+const SEASONPIC={winter:0,spring:1,summer:4,monsoon:7};
+const pics=()=>{const l=look(),s=SCENES[l],m=S.look==='season'?MONTHPIC[new Date().getMonth()]:s[1]||MONTHPIC[SEASONPIC[l]];return[s[0],m]};
 const NAPPER=`<svg viewBox="0 0 110 62" aria-hidden="true"><g transform="translate(0 2)"><path d="M88 44Q104 30 92 16" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M88 44Q104 30 92 16" fill="none" stroke="#f6a63c" stroke-width="8" stroke-linecap="round"/><path d="M8 46C4 20 30 8 54 10s42 18 38 36q-42 10-84 0z" fill="#f6a63c" stroke="${INK}" stroke-width="2.8"/><path d="M52 11v9M63 13v9M74 19l-2 8" stroke="#cf7420" stroke-width="5" stroke-linecap="round"/><path d="M4 32L3 16l11 6q8-3 15 0l10-6-1 16q6 16-17 17T4 32z" fill="#f6a63c" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M10 34q3 3 6 0M26 34q3 3 6 0M19 39l2 2 2-2" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/></g></svg>`;
 /* moves something from where it was last drawn to where it is now */
 const was={};
@@ -567,10 +667,10 @@ function paintWall(box,k){
   const t=tasks(k),p=t.reduce((a,x)=>a+x[1],0)/t.length,done=t.filter(x=>x[1]>=1).length,top=done===t.length,sign=JSON.stringify([top,done,t.length]);
   if(box.dataset.sign!==sign){box.dataset.sign=sign;box.classList.toggle('won',top);
     box.replaceChildren(h('p',{class:'say'},h('b',{text:top?'I did it!':'I can do it!'}),h('span',{text:`${done} of ${t.length} done`+(k===dkey()?' today':'')})),h('div',{class:'ledge'}),
-      svg('<b>'+(top?cat('#f6a63c',{face:'great'}):climber())+'</b>','kitty'+(top?' top':'')));}
+      svg('<b>'+(top?cheer():climber())+'</b>','kitty'+(top?' top':'')));}
   if(!top)glide(box.querySelector('.kitty'),'climb','transform',`translateY(${Math.round((1-p)*92)}px)`,'translateY(120px)');
 }
-const scene=k=>{const s=SCENES[S.look];return h('div',{class:'comic'},wall(k),svg(s[0](),'cell'),svg(s[1](),'cell'))};
+const scene=k=>{const s=pics();return h('div',{class:'comic'},wall(k),svg(s[0](),'cell'),svg(s[1](),'cell'))};
 const WAVE=(c,cls)=>`<b class="${cls}"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10q50-12 100 0t100 0 100 0 100 0V20H0z" fill="${c}"/></svg></b>`;
 function tank(ml,goal){
   const e=h('div',{class:'tank',role:'img','aria-label':`${litres(ml)} of ${litres(goal)}`}),f=h('div',{class:'fill'});
@@ -578,13 +678,22 @@ function tank(ml,goal){
   glide(f,'tank','transform',`translateY(${100-Math.min(1,ml/goal)*86}%)`,'translateY(100%)');
   e.append(f,h('div',{class:'amount'},h('b',{text:litres(ml)}),h('span',{text:ml>=goal?'Goal reached':litres(goal-ml)+' to go'})));return e;
 }
-const WALKER=`<b class="o tailw" style="left:0;top:0;width:16px;height:22px"><svg viewBox="0 0 16 22"><path d="M12 20Q0 16 4 4" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></svg></b>${[15,39,22,33].map((x,i)=>`<b class="o leg${i>1?' other':''}" style="left:${x}px"></b>`).join('')}<svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="${INK}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18q16-6 32 0v10q-16 6-32 0z" fill="#f6a63c"/><path d="M38 8l2-6 6 4h6l6-4 1 8q3 6-2 11-8 5-16 0-5-5-3-13z" fill="#f6a63c"/><path d="M20 17v7M28 16v8" stroke="#cf7420" stroke-width="3.5"/><circle cx="46" cy="13" r="1" fill="${INK}"/><circle cx="54" cy="13" r="1" fill="${INK}"/></g></svg>`;
+/* from the side, walking along the steps bar: each leg, arm and the braid swing on their own layer */
+function walker(w=wear()){
+  const limb=(d,c,t)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${t+4.8}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${t}" stroke-linecap="round"/>`;
+  const part=(cls,x)=>`<b class="part ${cls}"><svg viewBox="0 -24 90 134" aria-hidden="true">${x}</svg></b>`,boot=w.leg===SKIN?0:1;
+  const leg=x=>limb(`M${x} 78v20`,w.leg,7)+(boot?limb(`M${x} 93v7`,w.shoe,7):'')+`<path d="M${x-5} 99h9q8 1 8 7h-17z" fill="${w.shoe}" ${LN}/>`;
+  const wet=w.hat==='rain';
+  return part('lega',leg(43))+(wet?'':part('swb',limb('M44 53L52 70',w.top,6)+`<circle cx="53" cy="73" r="4" fill="${SKIN}" ${LN}/>`))+part('braid2',`<path d="M28 28q-12 8-10 20-4 8-2 15l8-1q6-7 3-15 8-6 9-14z" fill="${HAIR}" ${LN}/><path d="M13 62l10 4M12 67l10-7" stroke="${w.trim==='#fff'?w.top:w.trim}" stroke-width="5" stroke-linecap="round"/>`)+part('legb',leg(43))+
+    part('',`<path d="M35 46q9-4 18 0l3 14 7 21q-20 6-40 0l8-21z" fill="${w.top}" ${LN}/><path d="M25 77q19 5 36 0" fill="none" stroke="${w.trim}" stroke-width="3.500"/><g transform="translate(44 26)"><circle r="20" fill="${SKIN}" ${LN}/><path d="M-4 19Q-24 16-21-5-16-24 4-21 18-20 20-5 10-7 5-12 4 0-6 4-9 12-4 19z" fill="${HAIR}" ${LN}/><circle cx="11" cy="1" r="2.200" fill="${INK}"/><path d="M8 9q4 4 8 0" fill="none" ${LN}/><circle cx="5" cy="7" r="3.200" fill="#e8735f" opacity=".55"/>${hat(w)}</g>${w.hat==='beanie'?`<path d="M33 47q11 6 22 0" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M33 47q11 6 22 0" fill="none" stroke="${w.hc}" stroke-width="6" stroke-linecap="round"/>`:''}`)+
+    (wet?part('brolly',`<path d="M64 62V-4" stroke="${INK}" stroke-width="3.500"/><path d="M22 2Q26-22 60-22T98 2q-7-6-13 0-6-6-12 0-7-6-13 0-6-6-12 0-7-6-13 0-6-6-13 0z" fill="#e0446b" ${LN}/>${limb('M43 54Q52 66 63 58',w.top,6)}<circle cx="64" cy="57" r="4" fill="${SKIN}" ${LN}/>`):part('swa',limb('M43 53L38 71',w.top,6)+`<circle cx="37" cy="74" r="4" fill="${SKIN}" ${LN}/>`));
+}
 const ICONS={Today:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/>',
   Board:'<path d="M4 5h7v8H4zM14 8h6v11h-6zM5 16h6v4H5z"/>',Cycle:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
   Month:'<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>',Settings:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>'};
 
 const svg=(markup,cls)=>{const e=h('span',{class:cls});e.innerHTML=markup;return e}; // only ever given the fixed drawings above
-const art=()=>svg('<b class="breathe">'+({cats:STACKCATS,bows:MONEY,fruit:SHAPES.avo().replace('<svg ','<svg width="86" ')}[S.look]||cat('#fff',{face:'great',patch:'#6b707b'}))+'</b>','art');
+const art=()=>svg('<b class="breathe">'+({cats:STACKCATS,bows:MONEY,fruit:SHAPES.avo().replace('<svg ','<svg width="86" ')}[look()]||cheer().replace('<svg ','<svg width="130" '))+'</b>','art');
 const cover=()=>S.cover?h('img',{class:'cover',src:photoUrl(S.cover),alt:''}):null;
 
 /* ---------- dom helpers ---------- */
@@ -703,14 +812,16 @@ function today(){
       h('div',{class:'pour'},h('button',{class:'ghost',text:'−','aria-label':'Take away 250 ml',disabled:!ml,onclick:()=>pour(-250)}),[[250,'250 ml'],[500,'500 ml'],[1000,'1 L']].map(([n,t])=>h('button',{class:'solid',text:t,'aria-label':'Add '+t,onclick:()=>pour(n)}))),
       alarmLine('water')),
     h('section',{class:'panel'},h('div',{class:'cardhead'},h('h2',{text:'Steps'}),h('span',{id:'stepgoal'})),
-      h('div',{class:'big',id:'stepnum'}),h('div',{class:'walk'},(()=>{const w=svg(WALKER,'walker');w.id='walker';return w})(),h('div',{class:'track'},h('i',{id:'stepbar'}))),
+      h('div',{class:'big',id:'stepnum'}),h('div',{class:'walk'},(()=>{const w=svg('<b class="gait">'+walker()+'</b>','walker');w.id='walker';return w})(),h('div',{class:'track'},h('i',{id:'stepbar'}))),
       link==='on'?[h('span',{class:'from',id:'from'}),h('button',{class:'ghost wide',style:'margin-bottom:12px',text:'Refresh steps',onclick:refreshSteps}),stepsOn(k)||!isToday?null:stepHelp()]:
         [link==='off'?h('button',{class:'solid wide',style:'margin-bottom:12px',text:'Connect Samsung Health',onclick:()=>N.connectHealth()}):null,
         link!=='on'&&N&&N.hasStepSensor()&&!N.stepsOn()?h('button',{class:'ghost wide',style:'margin-bottom:12px',text:'Or count with this phone',onclick:()=>N.startSteps()}):null,
         h('div',{class:'row',style:'margin:0'},add,h('button',{class:'ghost',style:'color:inherit',text:'Add',onclick:addSteps}))],alarmLine('steps')),
+    foodCard(k,d),
     h('section',{class:'panel'},h('div',{class:'cardhead'},h('h2',{text:'Gym'}),h('span',{text:`${visits} of ${T.g} visits this week`})),
       h('div',{class:'week'},week.map(x=>h('button',{class:x===k?'cur':'',text:DAYS[toDate(x).getDay()].slice(0,2),'aria-label':niceDay(x),'aria-pressed':String(!!D(x).g),disabled:x>dkey(),onclick:()=>{flush();put(x,{g:!D(x).g});keep()}}))),
       h('button',{class:(d.g?'ghost':'solid')+' wide',text:d.g?'Undo gym visit':'I went to the gym',onclick:()=>{flush();put(k,{g:!d.g});keep()}}),alarmLine('gym')),
+    bodyCard(k),
     h('section',{class:'panel'},h('div',{class:'cardhead'},h('h2',{text:'Journal'})),
       h('div',{class:'moods'},MOODS.map(([m,t],i)=>{const b=h('button',{'aria-pressed':String(d.m===m),onclick:()=>{flush();put(k,{m:d.m===m?'':m});keep()}},svg(cat(['#fbcb3c','#fff','#a9b0bb','#9cc7e0'][i],{face:m}),'mood'),h('span',{text:t}));return b})),
       ta,alarmLine('journal')),
@@ -718,14 +829,192 @@ function today(){
     (setTimeout(paintSteps),null)];
 }
 
+/* ---------- food ---------- */
+/* name, amount, about how many calories */
+const FOODS=`Roti or chapati|1|110
+Roti with ghee|1|150
+Plain paratha|1|200
+Aloo paratha|1|290
+Puri|1|100
+Naan|1|270
+Rice, cooked|1 cup|205
+Jeera rice|1 cup|260
+Lemon rice|1 cup|270
+Curd rice|1 bowl|270
+Veg biryani|1 plate|450
+Chicken biryani|1 plate|600
+Khichdi|1 bowl|220
+Idli|1|60
+Plain dosa|1|135
+Masala dosa|1|330
+Uttapam|1|210
+Medu vada|1|140
+Upma|1 bowl|250
+Poha|1 bowl|250
+Pongal|1 bowl|300
+Sambar|1 bowl|130
+Rasam|1 bowl|50
+Coconut chutney|2 spoons|80
+Dal|1 bowl|180
+Dal makhani|1 bowl|280
+Rajma|1 bowl|220
+Chole|1 bowl|270
+Paneer butter masala|1 bowl|380
+Palak paneer|1 bowl|280
+Paneer|100 g|290
+Mixed veg curry|1 bowl|150
+Aloo gobi|1 bowl|160
+Boiled egg|1|78
+Omelette|2 eggs|190
+Egg curry|1 bowl|220
+Chicken curry|1 bowl|300
+Butter chicken|1 bowl|430
+Tandoori chicken|2 pieces|260
+Grilled chicken|100 g|165
+Fish curry|1 bowl|250
+Fried fish|1 piece|200
+Curd|1 cup|150
+Milk|1 glass|155
+Tea with milk and sugar|1 cup|90
+Coffee with milk and sugar|1 cup|90
+Black coffee|1 cup|5
+Green tea|1 cup|2
+Sweet lassi|1 glass|220
+Buttermilk|1 glass|40
+Coconut water|1 glass|45
+Fruit juice|1 glass|115
+Cola|330 ml can|140
+Banana|1|105
+Apple|1|95
+Mango|1|200
+Orange|1|62
+Papaya|1 cup|60
+Watermelon|1 cup|46
+Grapes|1 cup|104
+Guava|1|65
+Pomegranate|half|115
+Bread|1 slice|75
+Butter|1 teaspoon|35
+Ghee|1 teaspoon|42
+Peanut butter|1 tablespoon|95
+Sugar|1 teaspoon|16
+Oats|1 bowl|160
+Cornflakes with milk|1 bowl|230
+Cheese|1 slice|65
+Samosa|1|260
+Pakora|4 pieces|200
+Vada pav|1|290
+Pav bhaji|1 plate|400
+Pani puri|6 pieces|180
+Bhel puri|1 plate|200
+Veg momos|6 pieces|210
+Instant noodles|1 packet|310
+Veg fried rice|1 plate|420
+Pizza|1 slice|270
+Veg burger|1|350
+Chicken burger|1|430
+French fries|medium|320
+Veg sandwich|1|250
+Salad|1 bowl|50
+Sprouts|1 bowl|100
+Almonds|10|70
+Peanuts|1 handful|170
+Biscuits|2|90
+Chips|small packet|160
+Chocolate|small bar|210
+Gulab jamun|1|150
+Jalebi|1 piece|150
+Ladoo|1|185
+Kheer|1 bowl|235
+Ice cream|1 scoop|140
+Whey protein|1 scoop|120`.split('\n').map(x=>{const[n,p,c]=x.split('|');return{n,p:p==='1'?'1 piece':p,c:+c}});
+const eaten=k=>(D(k).f||[]).reduce((a,f)=>a+f.c*f.q,0),kcal=n=>num(n)+' kcal';
+const mealNow=()=>{const t=new Date().getHours();return t<11?0:t<16?1:t<19?2:3};
+let fmeal=0,fq='';
+function foodCard(k,d){
+  const n=eaten(k),T=S.targets.c,f=d.f||[];
+  return h('section',{class:'panel',id:'food'},h('div',{class:'cardhead'},h('h2',{text:'Food'}),h('span',{text:n>T?num(n-T)+' over your goal':num(T-n)+' kcal left'})),
+    h('div',{class:'big'},num(n),h('small',{text:' kcal'})),h('div',{class:'track food'},glide(h('i'),'food','transform',`scaleX(${Math.min(1,n/T)})`,'scaleX(0)')),
+    MEALS.map((m,i)=>{const x=f.filter(y=>y.m===i);return x.length?h('button',{class:'entry meal',onclick:()=>{fmeal=i;fq='';foodPage(k)}},h('b',null,h('span',{text:m}),h('span',{text:kcal(x.reduce((a,y)=>a+y.c*y.q,0))})),h('span',{text:x.map(y=>y.n+(y.q>1?' × '+y.q:'')).join(', ')})):null}),
+    h('button',{class:'solid wide',style:'margin-top:6px',text:'Add food',onclick:()=>{flush();fmeal=mealNow();fq='';foodPage(k)}}));
+}
+function foodPage(k){
+  const list=()=>D(k).f||[],set=f=>{put(k,{f:f.length?f:null});foodPage(k)};
+  const add=x=>{const f=list().map(y=>Object.assign({},y)),was=f.find(y=>y.n===x.n&&y.p===x.p&&y.c===x.c&&y.m===fmeal);
+    if(was)was.q=Math.min(50,was.q+1);else if(f.length<100)f.push({n:x.n,p:x.p,c:x.c,q:1,m:fmeal});set(f);toast(`${x.n} added to ${MEALS[fmeal].toLowerCase()}`)};
+  const mine=new Set(S.foods),rows=h('div'),now=list().filter(f=>f.m===fmeal);
+  const paint=()=>{const q=fq.trim().toLowerCase(),used={};if(!q)for(const d in S.days)for(const f of S.days[d].f||[])used[f.n]=(used[f.n]||0)+1;
+    const all=[...S.foods,...FOODS].filter(x=>!q||x.n.toLowerCase().includes(q));if(!q)all.sort((a,b)=>(used[b.n]||0)-(used[a.n]||0));
+    rows.replaceChildren(...all.slice(0,q?40:12).map(x=>h('div',{class:'frow'},h('button',{class:'fadd','aria-label':`Add ${x.n}, ${x.p}, ${x.c} calories`,onclick:()=>add(x)},h('span',null,h('b',{text:x.n}),h('small',{text:(x.p?x.p+', ':'')+'about '+kcal(x.c)})),h('i',{text:'+'})),
+      mine.has(x)?h('button',{class:'forget',text:'Forget',onclick:()=>{const i=S.foods.indexOf(x);S.foods.splice(i,1);save();foodPage(k);toast(x.n+' forgotten','Undo',()=>{S.foods.splice(i,0,x);save();if(view&&view.type==='food')foodPage(k)})}}):null)),
+      all.length?'':h('p',{text:'Not in the list. Add it below with its calories.'}));if(q){nm.value=fq.trim()}};
+  const nm=h('input',{class:'field',maxlength:60,'aria-label':'Food name',placeholder:'Name'}),cal=h('input',{class:'field',type:'number',inputmode:'numeric',min:1,max:5000,'aria-label':'Calories',placeholder:'Calories'});
+  const own=()=>{const x=cleanFood({n:nm.value,c:Math.round(+cal.value),p:''});if(!x){(nm.value.trim()?cal:nm).focus();toast(nm.value.trim()?'Type the calories, from 1 to 5,000.':'Type what you ate.');return}
+    S.foods=[x,...S.foods.filter(y=>y.n.toLowerCase()!==x.n.toLowerCase())].slice(0,300);fq='';add(x)};
+  const find=h('input',{class:'field',type:'search',value:fq,placeholder:'Search, like dosa or banana','aria-label':'Search foods',oninput:e=>{fq=e.target.value;paint()}});
+  const qty=(f,n)=>()=>set(list().map(y=>y===f?Object.assign({},y,{q:y.q+n}):y).filter(y=>y.q>0));
+  paint();
+  open({type:'food',id:k},h('div',{class:'topbar'},h('button',{text:'Back',onclick:close}),h('b',{text:`${kcal(eaten(k))} ${k===dkey()?'today':'that day'}`})),
+    h('div',{class:'inner'},h('h1',{class:'ptitle',text:'Food'}),h('div',{style:'margin-bottom:18px'},choices('two plainopts',MEALS.map((m,i)=>[i,m]),fmeal,v=>{fmeal=v;foodPage(k)})),
+      now.length?h('div',{style:'margin-bottom:22px'},now.map(f=>h('div',{class:'lineset'},h('div',null,h('b',{text:f.n}),h('small',{text:(f.p?f.p+(f.q>1?' × '+f.q:'')+', ':'')+kcal(f.c*f.q)})),h('div',{class:'step'},h('button',{text:'−','aria-label':'Less '+f.n,onclick:qty(f,-1)}),h('output',{text:f.q,style:'min-width:28px'}),h('button',{text:'+','aria-label':'More '+f.n,disabled:f.q>=50,onclick:qty(f,1)}))))):null,
+      find,rows,h('h2',{style:'margin:26px 0 10px',text:'Add your own'}),h('div',{class:'pair',style:'grid-template-columns:1.6fr 1fr;margin-bottom:10px'},nm,cal),h('button',{class:'ghost wide',text:'Add and remember it',onclick:own}),
+      h('p',{class:'small',text:'Calories in the list are rough guides for a usual serving. Home cooking and restaurants differ, so use the number on the packet when there is one.'})));
+}
+
+/* ---------- body ---------- */
+const sized=b=>Object.keys(S.days).filter(k=>D(k)[b]).sort();
+const tall2=()=>{const c=S.body.h;if(!c)return'';if(!S.body.ft)return c+' cm';const i=Math.round(c/2.54);return Math.floor(i/12)+' ft '+i%12+' in'};
+const bmi=kg=>S.body.h&&kg?kg/(S.body.h/100)**2:0;
+function bodyCard(k){
+  const w=sized('kg').filter(x=>x<=k),last=w[w.length-1],prev=w[w.length-2],kg=last&&D(last).kg,df=prev?Math.round((kg-D(prev).kg)*10)/10:0,b=bmi(kg);
+  return h('section',{class:'panel',id:'body'},h('div',{class:'cardhead'},h('h2',{text:'Weight and height'}),last?h('span',{text:last===dkey()?'Today':niceShort(last)}):null),
+    last||S.body.h?h('div',{class:'figs',style:'margin-bottom:16px'},h('div',null,h('b',{text:kg?kg+' kg':'Not added'}),h('span',{text:prev?(df?Math.abs(df)+' kg '+(df>0?'more':'less')+' than ':'same as ')+niceShort(prev):'weight'})),
+      h('div',null,h('b',{text:tall2()||'Not added'}),h('span',{text:b?`height. BMI ${b.toFixed(1)}`:'height'}))):h('p',{text:'Add your weight and height to see them change over the months.'}),
+    h('button',{class:'solid wide',text:last===k?'Change or add measurements':'Add measurements',onclick:()=>{flush();bodyPage(k)}}));
+}
+/* one line through the days that have a number; the scale fits the numbers, so it says its top and bottom */
+function lineChart(b,keys,color){
+  const u=SIZES[b][1],v=keys.map(k=>D(k)[b]),lo=Math.floor(Math.min(...v)-1),hi=Math.ceil(Math.max(...v)+1),t=keys.map(k=>+toDate(k)),span=t[t.length-1]-t[0]||1,W=300,H=120;
+  const x=i=>keys.length<2?W/2:8+(t[i]-t[0])/span*(W-16),y=n=>H-(n-lo)/(hi-lo)*H,read=h('p',{class:'read',role:'status',text:keys.length<2?'Add another day to see a line.':'Tap the line to see a day.'});
+  const g=document.createElement('div');g.className='lines';g.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${SIZES[b][0]} over time"><path d="M0 .5H${W}M0 ${H-.5}H${W}" stroke="var(--rule)"/><path d="${v.map((n,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(n).toFixed(1)).join('')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${v.map((n,i)=>keys.length<32||i===v.length-1?`<circle cx="${x(i).toFixed(1)}" cy="${y(n).toFixed(1)}" r="4" fill="${color}" stroke="var(--paper)" stroke-width="2"/>`:'').join('')}<circle class="at" r="7" fill="none" stroke="var(--ink)" stroke-width="2.5" visibility="hidden"/></svg>`;
+  const pick=e=>{const q=g.firstChild.getBoundingClientRect(),px=(e.clientX-q.left)/q.width*W;let i=0;keys.forEach((_,j)=>{if(Math.abs(x(j)-px)<Math.abs(x(i)-px))i=j});
+    const a=g.querySelector('.at');a.setAttribute('cx',x(i));a.setAttribute('cy',y(v[i]));a.setAttribute('visibility','visible');read.textContent=`${niceShort(keys[i])} ${keys[i].slice(0,4)}: ${v[i]} ${u}`};
+  g.onpointerdown=pick;g.onpointermove=pick;
+  return h('div',null,read,h('div',{class:'lwrap'},g,h('span',{class:'hi',text:hi+' '+u}),h('span',{class:'lo',text:lo+' '+u})),h('div',{class:'lx'},h('span',{text:niceShort(keys[0])}),keys.length>1?h('span',{text:niceShort(keys[keys.length-1])}):null));
+}
+let bshow='kg';
+function bodyPage(k){
+  const box={},d=D(k),f=(b,ph)=>box[b]=h('input',{class:'field',type:'number',inputmode:'decimal',step:'.1',value:d[b]||'',placeholder:ph||''});
+  const lab=(t,i)=>h('label',null,h('span',{class:'lab',text:t}),i),c=S.body.h,inch=c?Math.round(c/2.54):0;
+  const last=b=>{const x=sized(b).filter(y=>y<k).pop();return x?'Last '+D(x)[b]:''};
+  const cm=h('input',{class:'field',type:'number',inputmode:'decimal',step:'.1',value:c||''}),ft=h('input',{class:'field',type:'number',inputmode:'numeric',value:c?Math.floor(inch/12):''}),inn=h('input',{class:'field',type:'number',inputmode:'numeric',value:c?inch%12:''});
+  const ok=()=>{
+    const o={};for(const b in SIZES){const t=box[b].value.trim(),[name,u,lo,hi]=SIZES[b];if(box[b].validity.badInput||t&&!tenth(+t,lo,hi)){box[b].focus();toast(`${name} should be from ${lo} to ${hi} ${u}.`);return}o[b]=t?tenth(+t,lo,hi):0}
+    let ht=0;if(S.body.ft){if(ft.value||inn.value){ht=(ft.value*12+ +inn.value)===inch?c:tenth((ft.value*12+ +inn.value)*2.54,80,250);if(!ht||+inn.value>11||inn.value<0){ft.focus();toast('Check your height, like 5 ft 4 in.');return}}}
+    else if(cm.value||cm.validity.badInput){ht=tenth(+cm.value,80,250);if(!ht){cm.focus();toast('Height should be from 80 to 250 cm.');return}}
+    S.body.h=ht;put(k,o);close();toast('Saved')};
+  const kinds=Object.keys(SIZES).filter(b=>sized(b).length);if(!kinds.includes(bshow))bshow=kinds[0]||'kg';
+  const b=bmi(D(sized('kg').pop()||'').kg);
+  open({type:'body',id:k},h('div',{class:'topbar'},h('button',{text:'Back',onclick:close}),h('button',{class:'solid',text:'Save',onclick:ok})),
+    h('div',{class:'inner'},h('h1',{class:'ptitle',text:'Weight and height'}),h('p',{style:'margin-bottom:18px',text:'For '+niceDay(k)+'. Fill in only what you want to keep.'}),
+      lab('Weight in kg',f('kg',last('kg'))),
+      h('div',{style:'margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:12px'},h('b',{text:'Height'}),h('div',{style:'width:170px'},choices('two plainopts',[[false,'cm'],[true,'ft, in']],S.body.ft,v=>{if(v===S.body.ft)return;const keep={};for(const q in box)keep[q]=box[q].value;
+        const typed=S.body.ft?(ft.value||inn.value?(ft.value*12+ +inn.value===inch?c:tenth((ft.value*12+ +inn.value)*2.54,80,250)):0):tenth(+cm.value,80,250);if(typed)S.body.h=typed;S.body.ft=v;save();bodyPage(k,keep);for(const q in keep)document.querySelector(`[data-size=${q}]`).value=keep[q]}))),
+      S.body.ft?h('div',{class:'pair'},lab('Feet',ft),lab('Inches',inn)):h('div',null,(cm.setAttribute('aria-label','Height in cm'),cm)),
+      h('h2',{style:'margin:24px 0 10px',text:'Other measurements, in cm'}),h('div',{class:'pair',style:'grid-template-columns:repeat(3,1fr)'},['wa','ch','hi'].map(q=>lab(SIZES[q][0],f(q,last(q))))),
+      (Object.entries(box).forEach(([q,e])=>e.dataset.size=q),null),
+      b?h('p',{style:'margin-top:22px',text:`Your BMI is ${b.toFixed(1)}. For adults, 18.5 to 24.9 is the usual healthy range. It is a rough guide that does not know about muscle, age or pregnancy.`}):null,
+      kinds.length?h('div',{style:'margin-top:26px'},h('h2',{style:'margin-bottom:10px',text:'Over time'}),kinds.length>1?choices('four plainopts',kinds.map(q=>[q,SIZES[q][0]]),bshow,v=>{bshow=v;bodyPage(k)}):null,h('div',{style:'margin-top:10px'},lineChart(bshow,sized(bshow).slice(-120),'var(--b)'))):null));
+}
+
 /* ---------- month ---------- */
 let mon='',metric='water';
-const METRICS={water:['Water','var(--w)','days you drank enough water'],steps:['Steps','var(--s)','days you reached your steps'],gym:['Gym','var(--g)','gym visits'],journal:['Journal','var(--j)','days you wrote or chose a mood'],goals:['Goals','var(--v)','goals finished']};
+const METRICS={water:['Water','var(--w)','days you drank enough water'],steps:['Steps','var(--s)','days you reached your steps'],gym:['Gym','var(--g)','gym visits'],food:['Food','var(--k)','days you logged food'],journal:['Journal','var(--j)','days you wrote or chose a mood'],goals:['Goals','var(--v)','goals finished']};
 const daysIn=m=>new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
 const dates=m=>Array.from({length:daysIn(m)},(_,i)=>m+'-'+p2(i+1));
 function count(m,k){
   if(k==='goals')return S.goals.filter(g=>g.done&&(g.doneAt||'').startsWith(m)).length;
-  return dates(m).filter(x=>({water:(D(x).ml||0)>=S.targets.ml,steps:stepsOn(x)>=S.targets.s,gym:!!D(x).g,journal:!!(D(x).j||D(x).m)})[k]).length;
+  return dates(m).filter(x=>({water:(D(x).ml||0)>=S.targets.ml,steps:stepsOn(x)>=S.targets.s,gym:!!D(x).g,food:eaten(x)>0,journal:!!(D(x).j||D(x).m)})[k]).length;
 }
 /* bars: [{v,x,say}]; tap or hover a bar to read it */
 function chart(bars,{color,goal,goalText,labels,hint}){
@@ -740,6 +1029,7 @@ function month(){
   const now=dkey().slice(0,7),m=mon||now,name=monthName(m),all=dates(m),past=all.filter(x=>x<=dkey()),T=S.targets,dn=x=>+x.slice(8)+' '+name.slice(0,3);
   const first=Object.keys(S.days).concat(Object.keys(auto),Object.keys(health)).sort()[0]||now,go=n=>{const d=new Date(+m.slice(0,4),+m.slice(5,7)-1+n,1);mon=dkey(d).slice(0,7);if(mon===now)mon='';draw()};
   const avg=past.length?Math.round(past.reduce((a,x)=>a+stepsOn(x),0)/past.length):0;
+  const ate=past.filter(x=>eaten(x)),kgs=past.filter(x=>D(x).kg);
   const fig=(v,t)=>h('div',null,h('b',{text:v}),h('span',{text:t}));
   const every=x=>[1,8,15,22,29].includes(+x.slice(8))?String(+x.slice(8)):'';
   const notes=past.filter(x=>D(x).j||D(x).m).reverse();
@@ -749,16 +1039,18 @@ function month(){
     h('div',{class:'daynav'},h('button',{class:'prev','aria-label':'Month before',disabled:m<=first.slice(0,7),onclick:()=>go(-1)}),h('span',{text:name+' '+yr}),h('button',{class:'next','aria-label':'Month after',disabled:m>=now,onclick:()=>go(1)})),
     h('section',{class:'panel tie'},h('h2',{style:'margin-bottom:14px',text:'What you did'}),h('div',{class:'figs'},
       fig(`${count(m,'water')} of ${past.length}`,'days with enough water'),fig(num(avg),'steps a day on average'),
-      fig(count(m,'gym'),'gym visits'),fig(notes.length,'days in your journal'),fig(count(m,'goals'),'board goals finished'),fig(count(m,'steps'),'days you reached your steps'))),
+      fig(count(m,'gym'),'gym visits'),fig(notes.length,'days in your journal'),fig(count(m,'goals'),'board goals finished'),fig(count(m,'steps'),'days you reached your steps'),ate.length?fig(num(Math.round(ate.reduce((a,x)=>a+eaten(x),0)/ate.length)),'kcal a day, on days you logged food'):null,kgs.length?fig(D(kgs[kgs.length-1]).kg+' kg','latest weight this month'):null)),
     h('section',{class:'panel'},h('h2',{text:'Water each day'}),chart(all.map(x=>({v:D(x).ml||0,x:every(x),say:`${dn(x)}: ${litres(D(x).ml||0)}`})),{color:'var(--w)',goal:T.ml,goalText:'Goal '+litres(T.ml),hint:'Tap a day to see the number.'})),
     h('section',{class:'panel'},h('h2',{text:'Steps each day'}),chart(all.map(x=>({v:stepsOn(x),x:every(x),say:`${dn(x)}: ${num(stepsOn(x))} steps`})),{color:'var(--s)',goal:T.s,goalText:'Goal '+num(T.s),hint:'Tap a day to see the number.'})),
+    h('section',{class:'panel'},h('h2',{text:'Calories each day'}),chart(all.map(x=>({v:eaten(x),x:every(x),say:`${dn(x)}: ${kcal(eaten(x))}`})),{color:'var(--k)',goal:T.c,goalText:'Goal '+num(T.c),hint:ate.length?'Tap a day to see the number.':'Add food on Today to fill this in.'})),
+    kgs.length?h('section',{class:'panel'},h('h2',{text:'Weight'}),lineChart('kg',kgs,'var(--b)')):null,
     h('section',{class:'panel'},h('h2',{style:'margin-bottom:10px',text:'Gym days'}),h('div',{class:'cal'},[1,2,3,4,5,6,0].map(i=>h('span',{class:'dow',text:DAYS[i].slice(0,2)})),Array.from({length:offs},()=>h('span')),all.map(x=>h('span',{class:D(x).g?'hit':'','aria-label':D(x).g?dn(x)+', gym':dn(x),text:+x.slice(8)})))),
     h('section',{class:'panel'},h('h2',{text:'Month by month'}),
       h('div',{style:'margin:12px 0'},choices('three plainopts',Object.entries(METRICS).map(([k,v])=>[k,v[0]]),metric,v=>{const y=scrollY;metric=v;draw();scrollTo(0,y)})),
       chart(bars,{color:METRICS[metric][1],labels:true,hint:'Showing '+METRICS[metric][2]+' in each month.'})),
     h('section',{class:'panel'},h('h2',{style:'margin-bottom:10px',text:'Journal'}),
       notes.length?notes.map(x=>h('button',{class:'entry',onclick:()=>{tab='Today';day=x===dkey()?'':x;draw();scrollTo(0,0)}},h('b',{text:niceDay(x)+(D(x).m?'. '+MOODS.find(q=>q[0]===D(x).m)[1]:'')}),D(x).j?h('span',{text:D(x).j}):null)):h('p',{text:'Nothing written this month yet. Your journal is at the bottom of Today.'})),
-    h('section',{class:'panel'},h('details',null,h('summary',{text:'See the month as a table'}),h('table',null,h('tr',null,['Day','Water','Steps','Gym'].map(t=>h('th',{text:t}))),past.map(x=>h('tr',null,[dn(x),litres(D(x).ml||0),num(stepsOn(x)),D(x).g?'Yes':''].map(t=>h('td',{text:t}))))))) ];
+    h('section',{class:'panel'},h('details',null,h('summary',{text:'See the month as a table'}),h('table',null,h('tr',null,['Day','Water','Steps','Food','Gym'].map(t=>h('th',{text:t}))),past.map(x=>h('tr',null,[dn(x),litres(D(x).ml||0),num(stepsOn(x)),eaten(x)?num(eaten(x)):'',D(x).g?'Yes':''].map(t=>h('td',{text:t}))))))) ];
 }
 
 /* ---------- cycle ---------- */
@@ -910,15 +1202,17 @@ function settings(){
   const link=hc(),A=S.alarms,r=S.rem,flip=k=>()=>A[k].on=!A[k].on;
   const step=(k,by,lo,hi,label,unit,show=num)=>h('div',{class:'lineset'},h('div',null,h('b',{text:label}),h('small',{style:'display:block;color:var(--soft)',text:unit})),h('div',{class:'step'},
     h('button',{text:'−','aria-label':'Less '+label.toLowerCase(),onclick:()=>ch(()=>S.targets[k]=Math.max(lo,S.targets[k]-by))}),h('output',{text:show(S.targets[k])}),h('button',{text:'+','aria-label':'More '+label.toLowerCase(),onclick:()=>ch(()=>S.targets[k]=Math.min(hi,S.targets[k]+by))})));
-  const swatch={autumn:['#f2a33a',climber(1)],fruit:['#c9dfec',SHAPES.straw()],cats:['#fff8e3',cat('#f39a4e',{face:'great'})],bows:['#fbdde6',BOW],felt:['#1f5c55','<svg viewBox="0 0 64 54"><path d="M12 12h38v36H12z" fill="#ffd84d" transform="rotate(-4 32 30)"/><circle cx="31" cy="11" r="5" fill="#e0446b"/></svg>']};
+  const swatch={winter:['#34507f',SHAPES.flake()],spring:['#cfe6b0',SHAPES.blossom('#f9b6cb')],summer:['#7fd3d0',sunny],monsoon:['#8fb5b9',CLOUD('#e6eff0')],autumn:['#f2a33a',SHAPES.maple('#b5402a')],fruit:['#c9dfec',SHAPES.straw()],cats:['#fff8e3',cat('#f39a4e',{face:'great'})],bows:['#fbdde6',BOW],felt:['#1f5c55','<svg viewBox="0 0 64 54"><path d="M12 12h38v36H12z" fill="#ffd84d" transform="rotate(-4 32 30)"/><circle cx="31" cy="11" r="5" fill="#e0446b"/></svg>']};
   return[h('div',{class:'head'},h('h1',{text:'Settings'}),art()),
     h('section',{class:'panel tie'},h('h2',{style:'margin-bottom:12px',text:'Design'}),
+      (()=>{const i=h('i',{class:'four4'});i.innerHTML=['winter','spring','summer','monsoon','autumn'].map(k=>`<b style="background:${swatch[k][0]}">${swatch[k][1]}</b>`).join('');
+        return h('div',{class:'looks',style:'grid-template-columns:1fr;margin-bottom:10px'},h('button',{'aria-pressed':String(S.look==='season'),onclick:()=>{S.look='season';save();dress();keep()}},i,`Seasons, changes by itself. Now: ${LOOKS[seasonNow()].name}`))})(),
       h('div',{class:'looks'},Object.entries(LOOKS).map(([k,l])=>{const i=h('i',{style:'background:'+swatch[k][0]});i.innerHTML=swatch[k][1];return h('button',{'aria-pressed':String(k===S.look),onclick:()=>{S.look=k;save();dress();keep()}},i,l.name)})),
       h('div',{class:'lineset',style:'margin-bottom:14px'},h('div',null,h('b',{text:'Moving pictures'}),h('small',{text:'Turn off for a still, calmer app'})),sw(!S.still,'Moving pictures',()=>{S.still=!S.still;save();dress();keep()})),
       h('p',{text:'Add any picture you love. It sits at the top of Today and your board.'}),
       h('div',{class:'btns'},h('button',{class:'ghost',text:S.cover?'Change picture':'Add your own picture',onclick:()=>{pickCover=true;$('pick').click()}}),S.cover?h('button',{class:'ghost',text:'Remove picture',onclick:()=>{S.cover='';save();keep()}}):null)),
     h('section',{class:'panel'},h('h2',{style:'margin-bottom:12px',text:'Your targets'}),
-      step('ml',250,500,6000,'Water','a day',litres),step('s',500,1000,50000,'Steps','a day'),step('g',1,1,7,'Gym','visits a week'),
+      step('ml',250,500,6000,'Water','a day',litres),step('s',500,1000,50000,'Steps','a day'),step('c',50,1200,5000,'Food','kcal a day'),step('g',1,1,7,'Gym','visits a week'),
       null),
     N?h('section',{class:'panel'},h('h2',{style:'margin-bottom:8px',text:'Where steps come from'}),
       link==='none'?h('p',{text:'Connecting Samsung Health needs Android 14 or newer. This phone can count steps itself.'}):
@@ -1034,7 +1328,7 @@ function backup(){
   flush();readSteps();const photos={},days=cleanDays(S.days);
   for(const k in Object.assign({},auto,health))if(stepsOn(k))days[k]=Object.assign(days[k]||{},{s:stepsOn(k)});
   for(const n of[S.cover,...S.goals.map(g=>g.photo)])if(n){const b=N?N.readPhoto(n):'';const d=N?(b&&'data:image/jpeg;base64,'+b):photoUrl(n);if(d)photos[n]=d}
-  const text=JSON.stringify({app:'vision-board',goals:S.goals,rem:S.rem,days,alarms:S.alarms,targets:S.targets,look:S.look,still:!!S.still,cycle:S.cycle,cover:S.cover,photos}),name='vision-board-backup.json';
+  const text=JSON.stringify({app:'vision-board',goals:S.goals,rem:S.rem,days,alarms:S.alarms,targets:S.targets,look:S.look,still:!!S.still,cycle:S.cycle,body:S.body,foods:S.foods,cover:S.cover,photos}),name='vision-board-backup.json';
   if(N)return N.export(name,text);
   const a=h('a',{href:URL.createObjectURL(new Blob([text],{type:'application/json'})),download:name});a.click();
 }
@@ -1051,9 +1345,10 @@ $('restore').onchange=async e=>{
     if(okPhoto(p))g.photo=putPhoto(p);
     S.goals.push(g);have.add(key(g));n++;
   }
+  const names=new Set(S.foods.map(x=>x.n));S.foods=cleanFoods([...S.foods,...cleanFoods(d.foods).filter(x=>!names.has(x.n))]);
   const days=cleanDays(d.days);let m=0;for(const k in days)if(!S.days[k]){S.days[k]=days[k];m++}
   if(empty&&!Array.isArray(d)){ // a fresh phone also takes over the settings
-    S.alarms=cleanAlarms(d.alarms);S.targets=cleanTargets(d.targets);if(LOOKS[d.look])S.look=d.look;S.still=!!d.still;S.cycle=cleanCycle(d.cycle);
+    S.alarms=cleanAlarms(d.alarms);S.targets=cleanTargets(d.targets);if(d.look==='season'||LOOKS[d.look])S.look=d.look;S.still=!!d.still;S.cycle=cleanCycle(d.cycle);S.body=cleanBody(d.body);
     if(d.rem&&['daily','weekly','monthly','off'].includes(d.rem.freq)&&TIME.test(d.rem.time))S.rem={freq:d.rem.freq,day:int(d.rem.day,1,7,1),time:d.rem.time};
     const c=d.photos&&d.photos[d.cover];if(okPhoto(c))S.cover=putPhoto(c);
   }
@@ -1069,7 +1364,7 @@ window.goBack=()=>{
   return false;
 };
 window.healthIn=()=>{const old=JSON.stringify(health);readSteps();if(tab==='Today')paintSteps();if((JSON.stringify(health)!==old||tab==='Settings')&&!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
-window.resumed=()=>{takeWater();readSteps();if(!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
+window.resumed=()=>{if(dressed!==look()||$('sky')&&document.documentElement.dataset.month!=new Date().getMonth()+1)dress();takeWater();readSteps();if(!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 setInterval(()=>{if(tab==='Today'&&!view&&!document.hidden&&N){readSteps();paintSteps()}},5000);
 setInterval(()=>{if(!document.hidden&&hc()==='on')N.pullHealth()},60000);

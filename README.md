@@ -1,8 +1,10 @@
 # Vision board
 
-An Android app for the year's goals, with daily water, steps, gym, a journal, a cycle tracker, monthly charts and alarms.
+An Android app for the year's goals, with daily water, steps, food, weight and height, gym, a journal, a cycle tracker, monthly charts and alarms.
 
-![Cosy design](screenshots/app.png)
+The design follows India's seasons and changes by itself through the year.
+
+![The winter, spring, summer, monsoon and autumn designs](screenshots/app.png)
 ![Fruit and Pink bows designs](screenshots/designs.png)
 
 ## Install
