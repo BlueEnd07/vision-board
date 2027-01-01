@@ -1,0 +1,173 @@
+Roti or chapati|1 piece|110|roti, chapati flatbread
+Roti with ghee|1 piece|150|
+Plain paratha|1 piece|200|plain paratha, flaky layered flatbread
+Aloo paratha|1 piece|290|aloo paratha, potato stuffed flatbread
+Puri|1 piece|100|puri, deep fried puffed bread
+Naan|1 piece|270|butter naan bread
+Rice, cooked|1 cup|205|plain white rice
+Jeera rice|1 cup|260|jeera rice with cumin
+Lemon rice|1 cup|270|yellow lemon rice
+Curd rice|1 bowl|270|curd rice, yogurt rice
+Veg biryani|1 plate|450|vegetable biryani
+Chicken biryani|1 plate|600|chicken biryani
+Khichdi|1 bowl|220|khichdi, rice and lentil porridge
+Idli|1 piece|60|idli, white steamed rice cakes
+Plain dosa|1 piece|135|plain dosa, thin crisp crepe
+Masala dosa|1 piece|330|masala dosa with chutney and sambar
+Uttapam|1 piece|210|uttapam
+Medu vada|1 piece|140|medu vada, savory fried lentil donuts
+Upma|1 bowl|250|upma, semolina porridge
+Poha|1 bowl|250|poha, yellow flattened rice
+Pongal|1 bowl|300|ven pongal
+Sambar|1 bowl|130|sambar
+Rasam|1 bowl|50|rasam soup
+Coconut chutney|2 spoons|80|coconut chutney
+Dal|1 bowl|180|dal tadka, yellow lentil curry
+Dal makhani|1 bowl|280|dal makhani, creamy black lentils
+Rajma|1 bowl|220|rajma, red kidney bean curry
+Chole|1 bowl|270|chole, chickpea curry
+Paneer butter masala|1 bowl|380|paneer butter masala
+Palak paneer|1 bowl|280|palak paneer
+Paneer|100 g|290|paneer cubes, white cheese
+Mixed veg curry|1 bowl|150|mixed vegetable curry
+Aloo gobi|1 bowl|160|aloo gobi, potato and cauliflower
+Boiled egg|1 piece|78|boiled egg
+Omelette|2 eggs|190|omelette
+Egg curry|1 bowl|220|egg curry
+Chicken curry|1 bowl|300|chicken curry
+Butter chicken|1 bowl|430|butter chicken
+Tandoori chicken|2 pieces|260|tandoori chicken
+Grilled chicken|100 g|165|grilled chicken
+Fish curry|1 bowl|250|fish curry
+Fried fish|1 piece|200|fried fish
+Curd|1 cup|150|a bowl of plain yogurt
+Milk|1 glass|155|a glass of milk
+Tea with milk and sugar|1 cup|90|chai, milk tea
+Coffee with milk and sugar|1 cup|90|a cup of coffee with milk
+Black coffee|1 cup|5|black coffee
+Green tea|1 cup|2|green tea
+Sweet lassi|1 glass|220|lassi, yogurt drink
+Buttermilk|1 glass|40|
+Coconut water|1 glass|45|a green coconut with a straw
+Fruit juice|1 glass|115|fruit juice
+Cola|330 ml can|140|a glass or can of cola
+Banana|1 piece|105|banana
+Apple|1 piece|95|apple
+Mango|1 piece|200|mango
+Orange|1 piece|62|orange
+Papaya|1 cup|60|papaya
+Watermelon|1 cup|46|watermelon
+Grapes|1 cup|104|grapes
+Guava|1 piece|65|guava
+Pomegranate|half|115|pomegranate
+Bread|1 slice|75|bread
+Butter|1 teaspoon|35|a stick of butter
+Ghee|1 teaspoon|42|
+Peanut butter|1 tablespoon|95|peanut butter
+Sugar|1 teaspoon|16|
+Oats|1 bowl|160|a bowl of oatmeal
+Cornflakes with milk|1 bowl|230|cornflakes cereal with milk
+Cheese|1 slice|65|cheese slices
+Samosa|1 piece|260|samosa
+Pakora|4 pieces|200|pakora, fried fritters
+Vada pav|1 piece|290|vada pav, potato fritter in a bun
+Pav bhaji|1 plate|400|pav bhaji, mashed vegetable curry with buns
+Pani puri|6 pieces|180|pani puri, golgappa
+Bhel puri|1 plate|200|bhel puri, puffed rice snack
+Veg momos|6 pieces|210|momos, steamed dumplings
+Instant noodles|1 packet|310|instant noodles
+Veg fried rice|1 plate|420|vegetable fried rice
+Pizza|1 slice|270|pizza
+Veg burger|1 piece|350|
+Chicken burger|1 piece|430|a burger
+French fries|medium|320|french fries
+Veg sandwich|1 piece|250|veg sandwich
+Salad|1 bowl|50|green salad
+Sprouts|1 bowl|100|sprouted moong beans
+Almonds|10|70|almonds
+Peanuts|1 handful|170|peanuts
+Biscuits|2|90|biscuits
+Chips|small packet|160|potato chips
+Chocolate|small bar|210|a chocolate bar
+Gulab jamun|1 piece|150|gulab jamun, brown syrup balls
+Jalebi|1 piece|150|jalebi, orange spiral sweet
+Ladoo|1 piece|185|laddu, round yellow sweet balls
+Kheer|1 bowl|235|kheer, rice pudding
+Ice cream|1 scoop|140|ice cream
+Whey protein|1 scoop|120|
+Chole bhature|1 plate|450|chole bhature, puffed fried bread with chickpea curry
+Kadai paneer|1 bowl|340|kadai paneer with peppers
+Paneer tikka|6 pieces|260|paneer tikka on skewers
+Veg pulao|1 cup|250|vegetable pulao rice
+Bisi bele bath|1 bowl|330|bisi bele bath
+Indian thali|1 plate|750|an Indian thali, steel plate with many small bowls
+Thepla|1 piece|120|thepla, spiced flatbread
+Dhokla|3 pieces|160|dhokla, yellow spongy steamed squares
+Kathi roll|1 piece|350|kathi roll, wrap with filling
+Appam|1 piece|120|appam, lacy rice pancake
+Puttu|1 piece|250|puttu, steamed rice cylinder
+Bonda|2 pieces|200|bonda, round fried balls
+Bhindi fry|1 bowl|140|bhindi, fried okra
+Baingan bharta|1 bowl|150|baingan bharta, mashed eggplant
+Kadhi|1 bowl|170|kadhi, yellow yogurt curry
+Papad|1 piece|45|papad, thin crisp disc
+Raita|1 bowl|90|raita, yogurt with vegetables
+Gobi manchurian|1 bowl|280|gobi manchurian
+Hakka noodles|1 plate|400|hakka noodles, stir fried noodles
+Spring roll|2 pieces|220|fried spring rolls
+Chilli chicken|1 bowl|320|chilli chicken
+Chicken 65|1 bowl|330|chicken 65, red fried chicken pieces
+Mutton curry|1 bowl|350|mutton curry
+Seekh kebab|2 pieces|220|seekh kebab
+Fried chicken|2 pieces|490|crispy fried chicken
+Prawn curry|1 bowl|230|prawn curry, shrimp
+Fried egg|1 piece|92|fried egg, sunny side up
+Scrambled eggs|2 eggs|200|scrambled eggs
+Steak|1 piece|420|grilled beef steak
+Rasgulla|1 piece|125|rasgulla, white syrup balls
+Ras malai|1 piece|180|ras malai in milk
+Kaju katli|1 piece|60|kaju katli, silver diamond sweet
+Mysore pak|1 piece|190|mysore pak
+Carrot halwa|1 bowl|280|gajar ka halwa, carrot halwa
+Puran poli|1 piece|290|puran poli, sweet flatbread
+Kulfi|1 piece|170|kulfi, ice cream on a stick
+Murukku|3 pieces|150|murukku, chakli
+Namkeen|1 handful|160|namkeen, sev mixture
+Pasta|1 plate|400|pasta
+Lasagne|1 piece|370|lasagne
+Ramen|1 bowl|450|ramen noodle soup
+Sushi|6 pieces|280|sushi
+Soup|1 bowl|120|a bowl of soup
+Hot dog|1 piece|290|hot dog
+Wrap|1 piece|350|burrito wrap
+Tacos|2 pieces|340|tacos
+Falafel|4 pieces|230|falafel
+Hummus|4 spoons|150|hummus
+Pancakes|2 pieces|230|pancakes with syrup
+Waffle|1 piece|290|waffle
+French toast|2 pieces|300|french toast
+Croissant|1 piece|235|croissant
+Doughnut|1 piece|260|sweet glazed doughnut
+Cake|1 slice|340|slice of cake
+Brownie|1 piece|240|chocolate brownie
+Muffin|1 piece|350|muffin
+Cookies|2 pieces|150|chocolate chip cookies
+Popcorn|1 bowl|120|popcorn
+Milkshake|1 glass|350|milkshake
+Smoothie|1 glass|190|fruit smoothie
+Cold coffee|1 glass|220|iced coffee with milk
+Pineapple|1 cup|82|pineapple
+Strawberries|1 cup|50|strawberries
+Kiwi|1 piece|45|kiwi fruit
+Pear|1 piece|100|pear
+Dates|3 pieces|70|dates, dried fruit
+Cashews|10 pieces|90|cashew nuts
+Walnuts|1 handful|185|walnuts
+Avocado|half|160|avocado
+Corn|1 cob|95|corn on the cob
+Cucumber|1 cup|16|cucumber slices
+Carrot|1 piece|25|carrots
+Tomato|1 piece|22|tomatoes
+Boiled potato|1 piece|130|boiled potatoes
+Sweet potato|1 piece|115|sweet potato
+Fruit bowl|1 bowl|120|a bowl of mixed cut fruit

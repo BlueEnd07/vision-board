@@ -15,11 +15,12 @@ import org.json.JSONArray;
 
 public class MainActivity extends Activity {
     private static final String HOST = "board.local";
-    private static final int PICK = 1, EXPORT = 2, NOTIFY = 3, STEPS = 4, HEALTH = 5;
+    private static final int PICK = 1, EXPORT = 2, NOTIFY = 3, STEPS = 4, HEALTH = 5, PLACE = 6, SHOOT = 7, CHOOSE = 8;
     private WebView web;
     private ValueCallback<Uri[]> picking;
     private String exporting, startTab = "";
     private long askedAt;
+    private static String scanned = ""; // kept until the page takes it, because Android may restart the app behind the camera
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -49,7 +50,7 @@ public class MainActivity extends Activity {
         web.loadUrl("https://" + HOST + "/index.html");
     }
 
-    /** Everything the page loads comes from the app itself; only Updater ever goes online. */
+    /** Everything the page loads comes from the app itself; only Updater, Weather and the food scanner's one download ever go online. */
     private WebResourceResponse serve(Uri u) {
         String p = String.valueOf(u.getPath());
         try {
@@ -57,6 +58,7 @@ public class MainActivity extends Activity {
                 if (p.startsWith("/photo/") && photoName(p.substring(7)))
                     return new WebResourceResponse("image/jpeg", null, new FileInputStream(new File(Store.photos(this), p.substring(7))));
                 if (p.equals("/index.html")) return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+                if (p.matches("/season/(1[0-2]|[1-9])\\.webp")) return new WebResourceResponse("image/webp", null, getAssets().open(p.substring(1)));
                 if (p.equals("/bricolage.woff2")) return new WebResourceResponse("font/woff2", null, getAssets().open("bricolage.woff2"));
             }
         } catch (IOException e) { /* falls through to 404 */ }
@@ -104,6 +106,25 @@ public class MainActivity extends Activity {
         Health.sync(this, () -> js("window.healthIn && healthIn()"));
     }
 
+    private void pullWeather() { Weather.sync(getApplicationContext(), ok -> js("window.weatherIn && weatherIn()")); }
+
+    private void locate() {
+        js("window.placeSays && placeSays('Looking for where you are.')");
+        Weather.locate(this, l -> {
+            if (l == null) { js("window.placeSays && placeSays('Your phone could not tell where it is. Turn on Location, or type your city.')"); return; }
+            Weather.set(this, "Near you", l.getLatitude(), l.getLongitude(), true); pullWeather(); js("window.placeSet && placeSet()");
+        });
+    }
+
+    private void scan(Uri photo) {
+        js("window.scanSays && scanSays('looking',0)");
+        Context c = getApplicationContext();
+        new Thread(() -> {
+            String r = FoodScan.look(c, photo); ShotProvider.file(c).delete();
+            scanned = r; js("window.scanDone && scanDone()");
+        }).start();
+    }
+
     private void openHealth() {
         for (String action : new String[]{"android.health.connect.action.MANAGE_HEALTH_PERMISSIONS", "android.health.connect.action.HEALTH_HOME_SETTINGS"})
             try { startActivity(new Intent(action).putExtra(Intent.EXTRA_PACKAGE_NAME, getPackageName())); return; }
@@ -121,6 +142,10 @@ public class MainActivity extends Activity {
             else if (System.currentTimeMillis() - askedAt < 700) openHealth(); // Android stops asking after two refusals
             else js("toast('Steps were not connected. Allow Steps to use Samsung Health.')");
         }
+        if (code == PLACE) {
+            if (Weather.allowed(this)) locate(); else js("window.placeSays && placeSays('Location is not allowed. Type your city instead.')");
+            return;
+        }
         js("resumed()");
     }
 
@@ -128,6 +153,10 @@ public class MainActivity extends Activity {
         if (req == PICK && picking != null) {
             picking.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
             picking = null;
+        } else if (req == SHOOT) {
+            if (res == RESULT_OK && ShotProvider.file(this).length() > 0) scan(ShotProvider.SHOT); else ShotProvider.file(this).delete();
+        } else if (req == CHOOSE) {
+            if (res == RESULT_OK && data != null && data.getData() != null) scan(data.getData());
         } else if (req == EXPORT) {
             String text = exporting; exporting = null;
             if (res != RESULT_OK || data == null || data.getData() == null) return;
@@ -231,6 +260,35 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (Health.allowed(MainActivity.this)) { Health.set(MainActivity.this, true); StepService.turnOff(MainActivity.this); pullSteps(); js("resumed()"); }
                 else { askedAt = System.currentTimeMillis(); requestPermissions(Health.permissions(MainActivity.this), HEALTH); }
+            });
+        }
+
+        @JavascriptInterface public String weather() { return Weather.state(MainActivity.this); }
+        @JavascriptInterface public void pullWeather() { MainActivity.this.pullWeather(); }
+        @JavascriptInterface public void clearPlace() { Weather.clear(MainActivity.this); }
+        @JavascriptInterface public void setPlace(String name, double lat, double lon) { Weather.set(MainActivity.this, name, lat, lon, false); MainActivity.this.pullWeather(); }
+        @JavascriptInterface public void findPlace(String name) {
+            new Thread(() -> js("window.placesIn && placesIn(" + Weather.find(name) + ")")).start();
+        }
+        @JavascriptInterface public void locate() {
+            runOnUiThread(() -> { if (Weather.allowed(MainActivity.this)) MainActivity.this.locate(); else requestPermissions(new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, PLACE); });
+        }
+
+        @JavascriptInterface public boolean scanReady() { return FoodScan.ready(MainActivity.this); }
+        @JavascriptInterface public void scanDownload() { FoodScan.download(getApplicationContext(), (state, pct) -> js("window.scanSays && scanSays('" + state + "'," + pct + ")")); }
+        @JavascriptInterface public void scanRemove() { FoodScan.remove(MainActivity.this); }
+        @JavascriptInterface public String scanResult() { String s = scanned; scanned = ""; return s; }
+        @JavascriptInterface public void scanFood(boolean camera) {
+            runOnUiThread(() -> {
+                try {
+                    if (camera) {
+                        ShotProvider.file(MainActivity.this).delete();
+                        Intent i = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE).putExtra(android.provider.MediaStore.EXTRA_OUTPUT, ShotProvider.SHOT)
+                            .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        i.setClipData(ClipData.newRawUri("", ShotProvider.SHOT));
+                        startActivityForResult(i, SHOOT);
+                    } else startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), CHOOSE);
+                } catch (ActivityNotFoundException | SecurityException e) { js("toast('" + (camera ? "The camera did not open. Choose a photo instead." : "No app on this phone can choose a photo.") + "')"); }
             });
         }
 

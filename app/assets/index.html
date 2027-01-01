@@ -143,7 +143,7 @@ legend,.lab{display:block;padding:0;font-weight:700;margin-bottom:8px}
 #toast button{min-height:44px;padding:0 12px;font-weight:700;color:#ffd84d}
 
 /* designs: cats sit on the notes, or bows tie them */
-.art{flex:none;align-self:flex-end;height:104px;margin:-8px 0 -22px;pointer-events:none}
+.art{flex:none;align-self:flex-end;height:72px;margin:-4px 0 -20px;pointer-events:none}
 .art svg{height:100%;display:block}
 [data-look=cats] .wall{margin-top:34px}
 [data-look=cats] .col{gap:46px}
@@ -174,8 +174,8 @@ legend,.lab{display:block;padding:0;font-weight:700;margin-bottom:8px}
 .week .cur{font-weight:800}
 .week button:disabled{opacity:.45}
 .moods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-.moods button{display:grid;justify-items:center;gap:2px;padding:8px 2px;min-height:76px;text-align:center;font-size:.9rem;border:2px solid transparent;border-radius:12px}
-.moods svg{width:50px;height:40px}
+.moods button{display:grid;justify-items:center;gap:2px;padding:8px 2px;min-height:64px;text-align:center;font-size:.9rem;border:2px solid transparent;border-radius:12px}
+.moods svg{width:34px;height:30px}
 .moods [aria-pressed=true]{border-color:var(--ink);background:var(--felt);color:var(--on)}
 [data-look=felt] .moods [aria-pressed=true]{background:#e4efec;color:var(--ink)}
 .journal{min-height:112px;border-radius:calc(4px + var(--round)*.4)}
@@ -213,7 +213,7 @@ th:first-child,td:first-child{text-align:left}
 .looks button{text-align:center;font-weight:600;border:2px solid var(--rule);border-radius:12px;overflow:hidden;padding-bottom:8px}
 .looks [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .looks i{display:grid;place-items:center;height:84px;margin-bottom:8px}
-.looks svg{width:64px;height:54px}.looks .four4{display:flex}.four4 b{flex:1;height:100%;display:grid;place-items:center}.four4 svg{width:42px;height:42px}
+.looks svg{width:44px;height:38px}.looks i,.four4 b{overflow:hidden}.looks img{display:block;width:100%;height:84px;object-fit:cover}.looks .four4{display:flex}.four4 b{flex:1;height:100%;display:grid;place-items:center}.four4 svg{width:42px;height:42px}
 .alarm{border-top:1px solid var(--rule);padding:6px 0}
 .alarm .top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
 .alarm .top div{flex:1}
@@ -229,25 +229,24 @@ th:first-child,td:first-child{text-align:left}
 .step output{min-width:58px;text-align:center;font-weight:700}
 @media(max-width:340px){h1{font-size:2.8rem}.wall{gap:12px}}
 :root{--p:#c8324f;--f:#2f8f86;--now:0s}
-:root[data-look=autumn]{--felt:#f2a33a;--deep:#8f3d26;--on:#2b1a12;--onsoft:#4b2c1b;--ink:#2b1a12;--soft:#6a5040;--paper:#fff6e4;--rule:#e5d3b6;--accent:#a3341f;
-  --nav:#fff6e4;--chip:#fff6e4;--chipon:#3f4a1f;--chiptext:#fff;--edge:3px solid #2b1a12;--round:5px;--fab:#3f4a1f;--btn:#3f4a1f;--pin:#a3341f;
-  --Travel:#ffd15c;--Learn:#b9c6a0;--Fitness:#ef8a55;--Personal:#f3c9a4}
+:root[data-look=autumn]{--felt:#f3e4d0;--deep:#b98a5c;--on:#37241a;--onsoft:#6a5040;--ink:#37241a;--soft:#6f5646;--paper:#fffcf7;--rule:#eadccb;--accent:#a4501f;
+  --nav:#fffcf7;--chip:#fffcf7;--chipon:#8a4319;--chiptext:#fff;--edge:none;--round:20px;--fab:#8a4319;--btn:#8a4319;--pin:#a3341f;
+  --Travel:#f6d58a;--Learn:#cdd6bb;--Fitness:#efb48e;--Personal:#f0d0b4}
 :root[data-look=fruit]{--felt:#c9dfec;--deep:#7ba6c2;--on:#1f2c47;--onsoft:#3a4a6b;--ink:#1f2c47;--soft:#505d79;--paper:#fffdf8;--rule:#dfe3e6;--accent:#cf2f3c;
   --nav:#fffdf8;--chip:#fffdf8;--chipon:#3a4a85;--chiptext:#fff;--edge:none;--round:24px;--fab:#c42a38;--btn:#3a4a85;--pin:#b3202d;
   --Travel:#ffc458;--Learn:#b9c6ee;--Fitness:#cfdc86;--Personal:#f9b3ac}
-:root[data-look=winter]{--felt:#34507f;--deep:#22345c;--on:#fff;--onsoft:#d3dff2;--ink:#1b2947;--soft:#50607f;--paper:#fff;--rule:#d5deec;--accent:#ffc94a;
-  --nav:#f7faff;--chip:#f7faff;--chipon:#c8324f;--chiptext:#fff;--edge:none;--round:16px;--fab:#c8324f;--btn:#c8324f;--pin:#b3203f;
-  --Travel:#ffd979;--Learn:#b5d3f5;--Fitness:#c3e6dd;--Personal:#f7bccb}
-:root[data-look=spring]{--felt:#cfe6b0;--deep:#8db85f;--on:#2c3a1c;--onsoft:#45562f;--ink:#33263a;--soft:#66586c;--paper:#fffdf7;--rule:#e9e3da;--accent:#b02b62;
-  --nav:#fffdf7;--chip:#fffdf7;--chipon:#b02b62;--chiptext:#fff;--edge:none;--round:26px;--fab:#b02b62;--btn:#b02b62;--pin:#a31f4f;
-  --Travel:#ffe08a;--Learn:#cbe3f5;--Fitness:#c6e29a;--Personal:#f9bfd1}
-:root[data-look=summer]{--felt:#7fd3d0;--deep:#2f8f97;--on:#123a42;--onsoft:#1c4c54;--ink:#123a42;--soft:#47636a;--paper:#fffbea;--rule:#e6e3cc;--accent:#a83216;
-  --nav:#fffbea;--chip:#fffbea;--chipon:#14606c;--chiptext:#fff;--edge:3px solid #123a42;--round:14px;--fab:#14606c;--btn:#14606c;--pin:#b3321a;
-  --Travel:#ffd23f;--Learn:#a9dcf5;--Fitness:#b9e38a;--Personal:#ffb3a0}
-:root[data-look=monsoon]{--felt:#8fb5b9;--deep:#3f6f78;--on:#102d35;--onsoft:#1c414a;--ink:#132f37;--soft:#4a636a;--paper:#f5faf7;--rule:#d3dfdd;--accent:#8c1f3c;
-  --nav:#f5faf7;--chip:#f5faf7;--chipon:#2c6b3a;--chiptext:#fff;--edge:none;--round:12px;--fab:#2c6b3a;--btn:#2c6b3a;--pin:#a31f3f;
-  --Travel:#ffe07a;--Learn:#b3d9e8;--Fitness:#b5d9a0;--Personal:#f5b8c4}
-[data-look=winter] .chips [aria-pressed=false]{color:var(--ink)}[data-look=winter] nav button,[data-look=winter] nav [aria-current]{color:var(--ink)}[data-look=winter] nav [aria-current]{border-color:#c8324f}
+:root[data-look=winter]{--felt:#dfe4e2;--deep:#9aa8a6;--on:#22302f;--onsoft:#4a5b59;--ink:#22302f;--soft:#55645f;--paper:#fbfcfb;--rule:#dbe2df;--accent:#2f5f63;
+  --nav:#fbfcfb;--chip:#fbfcfb;--chipon:#2f5f63;--chiptext:#fff;--edge:none;--round:20px;--fab:#2f5f63;--btn:#2f5f63;--pin:#9d2f3f;
+  --Travel:#ecd9a8;--Learn:#c3d5de;--Fitness:#c6d9c4;--Personal:#e8c9c6}
+:root[data-look=spring]{--felt:#f3e6ea;--deep:#cf9fb0;--on:#3a2530;--onsoft:#6b4f5c;--ink:#3a2530;--soft:#6d5661;--paper:#fffcfc;--rule:#eedfe4;--accent:#9c3c63;
+  --nav:#fffcfc;--chip:#fffcfc;--chipon:#9c3c63;--chiptext:#fff;--edge:none;--round:20px;--fab:#9c3c63;--btn:#9c3c63;--pin:#9c2f52;
+  --Travel:#f4dd9a;--Learn:#cbdcea;--Fitness:#cde0b6;--Personal:#f3c5d3}
+:root[data-look=summer]{--felt:#e3f0ef;--deep:#8fbfc0;--on:#17383e;--onsoft:#416067;--ink:#17383e;--soft:#4c666b;--paper:#fffefa;--rule:#dfe7e3;--accent:#17656f;
+  --nav:#fffefa;--chip:#fffefa;--chipon:#17656f;--chiptext:#fff;--edge:none;--round:20px;--fab:#17656f;--btn:#17656f;--pin:#a83a24;
+  --Travel:#f8dc8c;--Learn:#bfe0ea;--Fitness:#cfe3ad;--Personal:#f6c8b4}
+:root[data-look=monsoon]{--felt:#d9e5dc;--deep:#8aa996;--on:#1c3328;--onsoft:#456053;--ink:#1c3328;--soft:#4f665b;--paper:#fafcfa;--rule:#d8e3db;--accent:#2b6144;
+  --nav:#fafcfa;--chip:#fafcfa;--chipon:#2b6144;--chiptext:#fff;--edge:none;--round:20px;--fab:#2b6144;--btn:#2b6144;--pin:#96303f;
+  --Travel:#eedf9c;--Learn:#bdd7dd;--Fitness:#c1dcae;--Personal:#eac5c6}
 #main{position:relative;z-index:1}
 #sky,#sky2{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}#sky2{z-index:2}
 #sky>span,#sky2>span{position:absolute;top:-60px;will-change:transform;animation:fall linear infinite}
@@ -258,35 +257,14 @@ th:first-child,td:first-child{text-align:left}
 
 /* the comic at the top of Today */
 .comic{display:grid;grid-template:1fr 1fr/1.35fr 1fr;gap:8px;height:264px;margin-bottom:22px}
-.climb,.cell{position:relative;overflow:hidden;border:var(--edge);border-radius:var(--round);background:var(--paper)}
-.climb{grid-row:1/3;color:var(--ink);background:linear-gradient(var(--paper) 84px,var(--Travel) 84px)}
+.cell{position:relative;overflow:hidden;border:var(--edge);border-radius:var(--round);background:var(--paper)}
 .o,.part{position:absolute;display:block}.o>svg,.part>svg{display:block;width:100%;height:100%;overflow:visible}
 .stage{position:absolute;left:50%;top:50%;width:160px;height:120px;margin:-60px 0 0 -80px;transform:scale(1.080)}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .flat{transform:scale(1,.28)}
 .ripple{border:2.5px solid #dfe7ea;border-radius:50%}
 .part{inset:0}
-@media(min-width:440px){.comic{height:340px}.kitty{zoom:1.2}.stage{transform:scale(1.4)}}
-.say{position:absolute;z-index:2;left:12px;top:9px;line-height:1.2}
-.say b{display:block;font-size:1.5rem;font-weight:800;font-stretch:80%}
-.say span{font-size:.92rem}
-.ledge{position:absolute;left:0;right:0;top:80px;height:9px;background:var(--ink);opacity:.9}
-.kitty{position:absolute;left:50%;margin-left:-72px;top:66px;width:144px;transition:transform 1.1s cubic-bezier(.3,.1,.2,1)}
-.kitty svg{display:block;width:100%;overflow:visible}
-.kitty{height:161px}.kitty>b{display:block;height:100%;animation:shimmy 1.5s ease-in-out infinite alternate;animation-delay:var(--now);transform-origin:50% 30%}
-.climb.won{background:linear-gradient(var(--paper) 206px,var(--Travel) 206px)}.won .ledge{top:204px}
-.kitty.top{top:98px;width:136px;height:109px;margin-left:-68px;animation:leap .7s cubic-bezier(.3,1.5,.5,1)}
-@keyframes leap{from{transform:translateY(150px)}}
-.kitty.top>b{animation:hop .55s ease-out infinite alternate;animation-delay:var(--now)}
-@keyframes shimmy{from{transform:rotate(-2.5deg) translateY(3px)}to{transform:rotate(2.5deg) translateY(-3px)}}
-@keyframes hop{to{transform:translateY(-16px)}}
-.wag,.kickl,.kickr,.arml,.armr{animation:wag 1.1s ease-in-out infinite alternate;animation-delay:var(--now)}
-.wag{transform-origin:36% 75%;--a:-9deg;--b:13deg}
-.kickl{transform-origin:36% 75%;--a:-14deg;--b:6deg;animation-duration:.75s}
-.kickr{transform-origin:65% 75%;--a:-12deg;--b:16deg;animation-duration:.75s}
-.arml{transform-origin:33% 43%;--a:-5deg;--b:5deg;animation-duration:1.5s}
-.armr{transform-origin:67% 43%;--a:-5deg;--b:5deg;animation-duration:1.5s}
-@keyframes wag{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+@media(min-width:440px){.comic{height:340px}.scape{height:320px}.stage{transform:scale(1.4)}}
 .steam,.ripple,.bob,.breathe,.turn,.roll,.flutter,.fly,.cloud{animation-delay:calc(var(--now) + var(--o,0s));animation-iteration-count:infinite;animation-timing-function:ease-in-out}
 .steam{animation-name:steam;animation-duration:3.3s;opacity:0}
 @keyframes steam{0%{transform:translateY(8px);opacity:0}35%{opacity:.85}100%{transform:translateY(-16px);opacity:0}}
@@ -322,20 +300,44 @@ th:first-child,td:first-child{text-align:left}
 .pour button{min-height:54px;padding:0 4px;border-radius:27px}.pour :disabled{opacity:.4}
 .pour button:active,.solid:active,.ghost:active{transform:scale(.95)}
 
-/* steps: the girl walks along the bar */
-.walk{position:relative;padding-top:88px;margin-top:-4px}
-.walk .walker{position:absolute;top:0;left:0;width:calc(100% - 64px);pointer-events:none;transition:transform 1.3s cubic-bezier(.3,.1,.2,1);line-height:0}
-.gait{position:relative;display:block;width:64px;height:95px;animation:gait .38s ease-in-out infinite alternate;animation-delay:var(--now)}
-@keyframes gait{to{transform:translateY(-2.5px)}}
-.lega,.legb,.swa,.swb,.braid2,.brolly,.braid{animation:stride .76s ease-in-out infinite alternate;animation-delay:var(--now)}
-.lega,.legb{transform-origin:48% 76%;--a:24deg;--b:-24deg}.legb{--a:-24deg;--b:24deg}
-.swa,.swb{transform-origin:48% 57%;--a:-18deg;--b:34deg}.swb{--a:20deg;--b:-32deg}
-.braid2{transform-origin:33% 40%;--a:-5deg;--b:9deg}.brolly{transform-origin:60% 62%;--a:-3deg;--b:3deg}
-.braid{transform-origin:50% 40%;--a:-7deg;--b:7deg;animation-duration:1.1s}
-@keyframes stride{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
-.pour2{animation:pour2 linear infinite;animation-delay:calc(var(--now) + var(--o))}@keyframes pour2{from{transform:translate(0,-20px)}to{transform:translate(-10px,160px)}}
-.sea{animation:sea 5s linear infinite;animation-delay:var(--now)}@keyframes sea{to{transform:translateX(100px)}}
-.flame{animation:flame .5s ease-in-out infinite alternate;animation-delay:var(--now);transform-origin:50% 100%}@keyframes flame{from{transform:scale(1,.9) rotate(-3deg)}to{transform:scale(.92,1.060) rotate(3deg)}}
+.walk{position:relative;padding-top:50px;margin-top:0}
+.walk .walker{position:absolute;top:0;left:0;width:calc(100% - 32px);pointer-events:none;transition:transform 1.3s cubic-bezier(.3,.1,.2,1);line-height:0}
+.gait{position:relative;display:block;width:32px;height:61px;animation:gait .5s ease-in-out infinite alternate;animation-delay:var(--now)}
+@keyframes gait{from{transform:translateY(1px)}to{transform:translateY(-.6px)}}
+.thigh,.shin,.arm,.fore{animation:1s linear infinite;animation-delay:var(--now)}
+.thigh{transform-origin:50% 49%;animation-name:thigh}.shin{transform-origin:50% 69.500%;animation-name:shin}
+.arm{transform-origin:50% 26%;animation-name:arm}.fore{transform-origin:50% 40%;transform:rotate(-22deg);animation:none}
+.b1,.b1 .shin,.a2{animation-delay:calc(var(--now) - .5s)}
+@keyframes thigh{0%,100%{transform:rotate(-24deg)}25%{transform:rotate(-3deg)}50%{transform:rotate(20deg)}75%{transform:rotate(-12deg)}}
+@keyframes shin{0%,100%{transform:rotate(3deg)}25%{transform:rotate(5deg)}50%{transform:rotate(16deg)}72%{transform:rotate(52deg)}88%{transform:rotate(22deg)}}
+@keyframes arm{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-20deg)}}
+.pony{transform-origin:40% 10%;animation:pony .5s ease-in-out infinite alternate;animation-delay:var(--now)}@keyframes pony{from{transform:rotate(-3deg)}to{transform:rotate(7deg)}}
+.sway2{transform-origin:70% 40%;animation:sway2 1s ease-in-out infinite alternate;animation-delay:var(--now)}@keyframes sway2{from{transform:rotate(-1.500deg)}to{transform:rotate(2deg)}}
+
+/* the view at the top of Today */
+.scape{position:relative;height:250px;margin-bottom:22px;overflow:hidden;border-radius:var(--round);border:var(--edge);background:#5b6b68;color:#fff;isolation:isolate}
+.scape::before{content:"";position:absolute;z-index:1;inset:0;border-radius:var(--round);box-shadow:0 0 0 30px var(--felt);pointer-events:none} /* rounds the corners: a moving photo can slip past the usual clipping */
+.comic .scape{grid-row:1/3;height:auto;margin:0}
+.scape>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 26s ease-in-out infinite alternate;animation-delay:var(--now)}
+@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.14) translate(-2%,-1.500%)}}
+.scape::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,20,20,.34),transparent 30%,transparent 45%,rgba(10,20,20,.68))}
+.air,.air>b{position:absolute;inset:0;display:block;pointer-events:none}
+.air .rain{inset:-200px 0 0;animation:rain .75s linear infinite}.air .rain.far{inset:-160px 0 0;animation:rain2 .95s linear infinite}
+@keyframes rain{to{transform:translate(-8px,200px)}}@keyframes rain2{to{transform:translate(-5px,160px)}}
+.air .mistb{inset:20% -40% 15%;background:radial-gradient(closest-side at 30% 50%,rgba(255,255,255,.5),transparent),radial-gradient(closest-side at 72% 60%,rgba(255,255,255,.42),transparent);animation:mist 19s ease-in-out infinite alternate;animation-delay:var(--now)}
+.air .low{inset:52% -40% -8%;opacity:.8;animation-duration:27s;animation-direction:alternate-reverse}.air .high{inset:-22% -40% 52%;opacity:.75}.air .two{animation-duration:31s;animation-direction:alternate-reverse;opacity:.5}
+@keyframes mist{from{transform:translateX(-14%)}to{transform:translateX(14%)}}
+.air .sunb{inset:-45% -25% 30% 30%;background:radial-gradient(closest-side,rgba(255,238,190,.62),rgba(255,226,160,.18) 55%,transparent);animation:sunb 7s ease-in-out infinite alternate;animation-delay:var(--now)}
+@keyframes sunb{from{transform:scale(.92);opacity:.65}to{transform:scale(1.12);opacity:1}}
+.air .night{background:linear-gradient(rgba(8,16,44,.6),rgba(14,24,52,.36))}
+.air .star{inset:auto;width:2px;height:2px;border-radius:50%;background:#fff;animation:star 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--now) + var(--o))}@keyframes star{from{opacity:.25}to{opacity:.95}}
+.air .bit{inset:auto;top:-12px;animation:bit var(--d) linear infinite;animation-delay:calc(var(--now) + var(--o))}@keyframes bit{from{transform:none}50%{transform:translate(var(--dx),140px) rotate(200deg)}to{transform:translate(calc(var(--dx)*.4),290px) rotate(420deg)}}
+.prog{position:absolute;z-index:1;left:16px;top:13px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.wx{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:12px;padding:14px 16px;text-shadow:0 1px 8px rgba(0,0,0,.5);line-height:1.25}
+.wx .temp{font-size:3.6rem;font-weight:700;font-stretch:80%;line-height:.86;letter-spacing:-.02em}.wx b{display:block}.wx small{display:block;font-size:.88rem}
+.comic .wx{display:block;padding:12px}.comic .temp{margin-bottom:6px}
+.scanpic{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin-bottom:6px}
+.scan{border:2px solid var(--rule);border-radius:16px;padding:14px;margin-bottom:22px}.scan p{margin-bottom:12px}
 .track i{width:100%;transform-origin:0 50%;transition:transform 1.3s cubic-bezier(.3,.1,.2,1);border-radius:0!important}
 .from{display:block;margin-bottom:12px;color:var(--soft);font-size:.95rem}
 
@@ -401,7 +403,7 @@ nav [aria-current] svg{animation:tap .4s cubic-bezier(.3,1.8,.5,1)}@keyframes ta
 [data-still] *,[data-still] ::before,[data-still] ::after{animation:none!important;transition:none!important}[data-still] .steam{opacity:.7}
 .note.off,.off *,.off::before{animation-play-state:paused!important}
 .art b{display:block;height:100%}
-.w1,.w2,.kitty>b,.part,.o{font-weight:400}
+.w1,.w2,.part,.o{font-weight:400}
 </style>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -420,8 +422,8 @@ const CATS=['Travel','Learn','Fitness','Personal'];
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const YEAR=2027;
-const LOOKS={winter:{name:'Winter',bg:0xff34507f,nav:0xfff7faff,light:false},spring:{name:'Spring',bg:0xffcfe6b0,nav:0xfffffdf7,light:true},summer:{name:'Summer',bg:0xff7fd3d0,nav:0xfffffbea,light:true},monsoon:{name:'Monsoon',bg:0xff8fb5b9,nav:0xfff5faf7,light:true},
-  autumn:{name:'Autumn',bg:0xfff2a33a,nav:0xfffff6e4,light:true},fruit:{name:'Fruit',bg:0xffc9dfec,nav:0xfffffdf8,light:true},cats:{name:'Cats',bg:0xfffff8e3,nav:0xfffffdf6,light:true},bows:{name:'Pink bows',bg:0xfffbdde6,nav:0xfffff7f9,light:true},felt:{name:'Green',bg:0xff1f5c55,nav:0xff174842,light:false}};
+const LOOKS={winter:{name:'Winter',bg:0xffdfe4e2,nav:0xfffbfcfb,light:true},spring:{name:'Spring',bg:0xfff3e6ea,nav:0xfffffcfc,light:true},summer:{name:'Summer',bg:0xffe3f0ef,nav:0xfffffefa,light:true},monsoon:{name:'Monsoon',bg:0xffd9e5dc,nav:0xfffafcfa,light:true},
+  autumn:{name:'Autumn',bg:0xfff3e4d0,nav:0xfffffcf7,light:true},fruit:{name:'Fruit',bg:0xffc9dfec,nav:0xfffffdf8,light:true},cats:{name:'Cats',bg:0xfffff8e3,nav:0xfffffdf6,light:true},bows:{name:'Pink bows',bg:0xfffbdde6,nav:0xfffff7f9,light:true},felt:{name:'Green',bg:0xff1f5c55,nav:0xff174842,light:false}};
 /* India's seasons, January to December */
 const YEARROUND=['winter','spring','spring','summer','summer','summer','monsoon','monsoon','monsoon','autumn','autumn','winter'];
 const seasonNow=()=>YEARROUND[new Date().getMonth()],look=()=>S.look==='season'?seasonNow():S.look;
@@ -544,102 +546,38 @@ function dress(){
 /* ---------- moving pictures ---------- */
 const INK='#2b1a12';
 const SHAPES={
-  maple:c=>`<svg viewBox="0 0 40 46"><path d="M20 2l4 8 6-3-1 9 8-2-3 7 5 3-10 6 1 5-9-1v11h-2V34l-9 1 1-5-10-6 5-3-3-7 8 2-1-9 6 3z" fill="${c}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-  leaf:c=>`<svg viewBox="0 0 40 46"><path d="M20 2C36 14 36 30 20 40 4 30 4 14 20 2z" fill="${c}" stroke="${INK}" stroke-width="1.6"/><path d="M20 10v35M20 20l7-5M20 20l-7-5M20 29l7-5M20 29l-7-5" fill="none" stroke="${INK}" stroke-width="1.4"/></svg>`,
   berry:()=>'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#3f4f8c" stroke="#1f2c47" stroke-width="1.8"/><path d="M20 12l2 4 5-1-3 4 3 4-5-1-2 4-2-4-5 1 3-4-3-4 5 1z" fill="#27335e"/><path d="M9 17q2-6 7-8" stroke="#8fa0d6" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
   straw:()=>'<svg viewBox="0 0 40 46"><path d="M20 44C8 38 3 24 7 15q13-8 26 0c4 9-1 23-13 29z" fill="#d8323f" stroke="#1f2c47" stroke-width="1.8"/><path d="M20 15l-10-3 6-3-2-6 6 4 6-4-2 6 6 3z" fill="#7fa03a" stroke="#1f2c47" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 22v2M20 21v2M27 22v2M16 29v2M24 29v2M20 36v2" stroke="#ffe1a1" stroke-width="2" stroke-linecap="round"/></svg>',
   mango:()=>'<svg viewBox="0 0 46 40"><path d="M5 22C5 8 22 2 34 7s10 22-2 28S5 36 5 22z" fill="#ffb52b" stroke="#1f2c47" stroke-width="1.8"/><path d="M12 12l20 22M21 7l18 20M7 20l16 17M34 8L12 32M41 15L22 36M25 5L6 26" stroke="#e08a12" stroke-width="1.8"/></svg>',
   avo:()=>'<svg viewBox="0 0 40 48"><path d="M20 3c8 0 9 11 12 18 5 11 0 24-12 24S3 32 8 21c3-7 4-18 12-18z" fill="#4f6b2b" stroke="#1f2c47" stroke-width="1.8"/><path d="M20 8c5 0 6 9 8 15 4 9 0 18-8 18s-12-9-8-18c2-6 3-15 8-15z" fill="#dfe48f"/><circle cx="20" cy="30" r="7" fill="#8a5a33" stroke="#1f2c47" stroke-width="1.5"/></svg>',
   heart:c=>`<svg viewBox="0 0 40 38"><path d="M20 35C4 24 2 14 6 8s12-4 14 3c2-7 10-9 14-3s2 16-14 27z" fill="${c}"/></svg>`,
-  flake:()=>'<svg viewBox="-20 -20 40 40"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none">'+[0,60,120,180,240,300].map(a=>`<path d="M0 0V-17M0-10l-5-5M0-10l5-5" transform="rotate(${a})"/>`).join('')+'</g></svg>',
-  snow:()=>'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#fff"/></svg>',
-  drop:c=>`<svg viewBox="0 0 40 46"><path d="M20 3c8 12 12 18 12 26a12 12 0 0 1-24 0c0-8 4-14 12-26z" fill="${c}"/><path d="M14 29q0 7 6 8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/></svg>`,
-  blossom:c=>'<svg viewBox="-20 -20 40 40">'+[0,72,144,216,288].map(a=>`<path d="M0 0C-10-6-8-18 0-16 8-18 10-6 0 0z" fill="${c}" stroke="#a8486c" stroke-width="1.4" transform="rotate(${a})"/>`).join('')+'<circle r="4" fill="#ffd15c" stroke="#a8486c" stroke-width="1.2"/></svg>',
-  lemon:()=>'<svg viewBox="-20 -20 40 40"><circle r="17" fill="#ffd23f" stroke="#1d3f4a" stroke-width="1.8"/><circle r="13" fill="#fff6c4"/>'+[0,60,120,180,240,300].map(a=>`<path d="M0-2L-4.500-10.500Q0-13 4.500-10.500z" fill="#ffdb57" transform="rotate(${a})"/>`).join('')+'</svg>',
   petal:c=>`<svg viewBox="0 0 40 40"><path d="M20 4c12 6 16 20 4 32C6 32 4 14 20 4z" fill="${c}"/><path d="M21 10q3 12 1 20" stroke="#fff" stroke-width="1.5" fill="none" opacity=".7"/></svg>`,
   paw:c=>`<svg viewBox="0 0 40 40"><g fill="${c}"><ellipse cx="20" cy="27" rx="10" ry="8"/><circle cx="8" cy="18" r="4.5"/><circle cx="15" cy="10" r="4.5"/><circle cx="25" cy="10" r="4.5"/><circle cx="32" cy="18" r="4.5"/></g></svg>`,
   dot:c=>`<svg viewBox="0 0 40 40"><path d="M6 10l26-4-4 26-22 2z" fill="${c}"/></svg>`};
 const FALL={
-  winter:[['flake'],['snow'],['snow'],['flake'],['snow']],
-  spring:[['blossom','#f9b6cb'],['petal','#f28fb0'],['leaf','#8fbf5a'],['petal','#f9b6cb'],['blossom','#fff']],
-  summer:[['lemon'],['blossom','#ff7f6b'],['leaf','#3f9e7a'],['lemon'],['blossom','#fff']],
-  monsoon:[['drop','#3f7f9c'],['drop','#d9eef2'],['drop','#3f7f9c'],['drop','#d9eef2'],['leaf','#4f8f4a']],
-  autumn:[['maple','#b5402a'],['leaf','#ffe08a'],['leaf','#5d6b2c'],['maple','#ffd257'],['leaf','#a3341f']],
   fruit:[['berry'],['straw'],['mango'],['berry'],['avo']],
   cats:[['heart','#f08d7d'],['paw','#e6c9a0'],['heart','#fbcb3c'],['paw','#a5d6cb'],['heart','#f8a869']],
   bows:[['petal','#eb94b2'],['heart','#e77aa0'],['petal','#f6b9cb'],['petal','#d9769a'],['heart','#f4a9c0']],
   felt:[['dot','#ffd84d'],['dot','#a9d8ff'],['dot','#ffb3c4'],['dot','#c4ee9b'],['heart','#ffb3c4']]};
-function sky(){ // things drifting down the screen, mostly behind the cards, two in front along the edges
-  const back=$('sky'),front=$('sky2'),set=FALL[look()],rain=look()==='monsoon';back.replaceChildren();front.replaceChildren();if(S.still)return;
-  for(let i=0;i<13;i++){
-    const near=i>10,[s,c]=set[i%set.length],size=rain&&s==='drop'?12+(i*7)%9:near?20:22+(i*7)%20,dur=rain&&s==='drop'?3+(i*5)%4:near?17+i:13+(i*5)%11,left=!near&&i%4===0,x=near?(i%2?-1:95):left?(i*9+4)%50:58+(i*23)%38; // headings sit on the left, so few pass there, and faintly
-    const e=svg('<b>'+SHAPES[s](c)+'</b>',''); // the sway sits on a plain element: the graphics chip moves those, but not a bare svg
-   e.style.cssText=`opacity:${left?.3:1};left:${x}%;width:${size}px;animation-duration:${dur}s;animation-delay:${-(i*3.7)%dur}s;--sw:${near?6:14+(i*11)%26}px;--spin:${3+(i%4)}s`;
-    if(rain&&s==='drop')e.firstChild.style.animation='none'; // rain falls straight
-    (near?front:back).append(e);
+/* seasons: a few small soft specks, as if seen out of focus. Other designs: their own small shapes. */
+const SPECK={winter:['#fff','50%',5],spring:['#e79ab3','70% 0 70% 30%',9],summer:['#fff3c4','50%',5],monsoon:['#8fb3a8','50%',4],autumn:['#c9782f','80% 0 80% 20%',9]};
+function sky(){
+  const back=$('sky'),l=look(),k=SPECK[l],set=FALL[l];$('sky2').replaceChildren();back.replaceChildren();if(S.still)return;
+  for(let i=0;i<(k?8:9);i++){
+    const[sh,c]=k?[]:set[i%set.length],size=k?k[2]+i%3*2:11+(i*7)%9,dur=18+(i*5)%14,x=(i*37+6)%96;
+    const e=svg(k?`<b style="width:${size}px;height:${size}px;background:${k[0]};border-radius:${k[1]}"></b>`:'<b>'+SHAPES[sh](c)+'</b>','');
+    e.style.cssText=`opacity:${k?.55+i%3*.15:x<50?.45:.9};left:${x}%;width:${size}px;animation-duration:${dur}s;animation-delay:${-(i*4.3)%dur}s;--sw:${14+(i*11)%22}px;--spin:${4+(i%4)}s`;
+    back.append(e);
   }
 }
 /* Every moving part is its own layer, so the phone's graphics chip moves it and the page itself stays idle. */
 const layer=(s,x,y,w,hh,cls,o)=>`<b class="o ${cls||''}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;--o:${o||0}s">${s}</b>`;
-/* The girl. She dresses for the season in every design. hat: drawn round a head of radius 20 at 0,0 */
-const SKIN='#d9a077',HAIR='#3d241a';
-const WEAR={winter:{top:'#c8324f',trim:'#fff',leg:'#3b4a73',shoe:'#7a4a2c',hat:'beanie',hc:'#ffc94a'},spring:{top:'#f48fb1',trim:'#fff',leg:SKIN,shoe:'#fff',hat:'flowers',hc:'#fff'},
-  summer:{top:'#ffc933',trim:'#fff',leg:SKIN,shoe:'#e9632f',hat:'sunhat',hc:'#f3dca0'},monsoon:{top:'#ffd23f',trim:'#e9a91c',leg:'#3b5c73',shoe:'#d8323f',hat:'rain',hc:'#ffd23f'},autumn:{top:'#b5402a',trim:'#ffd15c',leg:'#4b3a5c',shoe:'#5a3220',hat:'beret',hc:'#5d6b2c'}};
-const wear=()=>WEAR[seasonNow()],LN=`stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
-const hat=w=>({beanie:`<path d="M-21-6Q-20-29 0-29T21-6z" fill="${w.hc}" ${LN}/><rect x="-23" y="-12" width="46" height="10" rx="5" fill="#fff" ${LN}/><circle cy="-31" r="6" fill="#fff" ${LN}/>`,
-  flowers:[[-18,-10],[-10,-18],[0,-21],[10,-18],[18,-10]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5.500" fill="${i%2?'#fff':'#ffd15c'}" ${LN}/><circle cx="${x}" cy="${y}" r="1.800" fill="#c2477f"/>`).join(''),
-  sunhat:`<ellipse cy="-9" rx="36" ry="7.500" fill="${w.hc}" ${LN}/><path d="M-19-10Q-19-30 0-30T19-10Q0-5-19-10z" fill="${w.hc}" ${LN}/><path d="M-19-13Q0-8 19-13" stroke="#e9632f" stroke-width="5" fill="none"/>`,
-  rain:`<path d="M-17-12Q-16-29 0-29T17-12L28-1Q0-10-28-1z" fill="${w.hc}" ${LN}/><path d="M-17-12Q0-17 17-12" fill="none" ${LN}/>`,
-  beret:`<path d="M-22-10Q-29-26-6-29 20-31 22-12 0-17-22-10z" fill="${w.hc}" ${LN}/><path d="M-4-29l-2-5" ${LN}/>`}[w.hat]);
-/* from behind, going up the wall */
-function climber(still,w=wear()){
-  const l=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`,line=(d,c,t)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${t+8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const shoe=(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="11" transform="rotate(${a} ${x} ${y})" fill="${w.shoe}" ${l}/>`,hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="${SKIN}" ${l}/>`;
-  const parts=[['kickl',line('M84 160Q58 166 58 196',w.leg,14)+shoe(56,204,-12)],['kickr',line('M116 160Q140 160 142 182',w.leg,14)+shoe(145,190,14)],
-    ['armr',line('M124 104Q150 84 152 44',w.top,14)+hand(152,32)],['arml',line('M76 104Q50 84 48 44',w.top,14)+hand(48,32)],
-    ['',`<path d="M78 98q22-10 44 0l6 34 16 40q-44 16-88 0l16-40z" fill="${w.top}" ${l}/><path d="M60 164q40 14 80 0" fill="none" stroke="${w.trim}" stroke-width="7" stroke-linecap="round"/><path d="M73 132q27 8 54 0" fill="none" stroke="${w.trim}" stroke-width="6"/><circle cx="100" cy="64" r="34" fill="${HAIR}" ${l}/><path d="M100 34v22" stroke="#6b4433" stroke-width="3" stroke-linecap="round"/><g transform="translate(100 66) scale(1.650)">${hat(w)}</g>`],
-    ['braid',`<path d="M92 88q-6 10 0 18-7 9 0 18-4 9 4 16h8q8-7 4-16 7-9 0-18 6-8 0-18z" fill="${HAIR}" ${l}/><path d="M93 106q8 5 15 0M93 124q8 5 15 0" fill="none" stroke="#6b4433" stroke-width="3"/><path d="M100 142l-11 15h22z" fill="${HAIR}" ${l}/><path d="M100 141l-13-7v14zM100 141l13-7v14z" fill="${w.hc}" ${l}/>`]];
-  const box=x=>`<svg viewBox="0 0 200 224" aria-hidden="true">${x}</svg>`;
-  return still?box(parts.map(p=>p[1]).join('')):parts.map(([c,x])=>`<b class="part ${c}">${box(x)}</b>`).join('');
-}
-const FACE=`<circle r="20" fill="${SKIN}" ${LN}/><path d="M-20 3Q-24-22 0-22T20 3Q15-7 5-11-6-3-20 3z" fill="${HAIR}" ${LN}/><path d="M-10 3q3-4 6 0M4 3q3-4 6 0" fill="none" ${LN}/><path d="M-5 8q5 8 10 0z" fill="#c8324f" stroke="${INK}" stroke-width="1.600" stroke-linejoin="round"/><g fill="#e8735f" opacity=".55"><circle cx="-13" cy="9" r="3.500"/><circle cx="13" cy="9" r="3.500"/></g>`;
-/* everything done: she cheers from the top */
-function cheer(w=wear()){
-  const limb=(d,c,t)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${t+4.8}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${t}" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 136 109" aria-hidden="true">${limb('M60 84v16',w.leg,6)}${limb('M76 84v16',w.leg,6)}<ellipse cx="57" cy="103" rx="8" ry="5" fill="${w.shoe}" ${LN}/><ellipse cx="79" cy="103" rx="8" ry="5" fill="${w.shoe}" ${LN}/><path d="M50 30q-10 16-4 30M86 30q10 16 4 30" fill="none" stroke="${HAIR}" stroke-width="9" stroke-linecap="round"/>${limb('M58 62Q42 54 36 34',w.top,7)}${limb('M78 62Q94 54 100 34',w.top,7)}<circle cx="35" cy="29" r="5" fill="${SKIN}" ${LN}/><circle cx="101" cy="29" r="5" fill="${SKIN}" ${LN}/><path d="M57 56q11-4 22 0l3 14 9 18q-23 7-46 0l9-18z" fill="${w.top}" ${LN}/><path d="M48 84q20 6 40 0M54 70q14 4 28 0" fill="none" stroke="${w.trim}" stroke-width="3.500"/><g transform="translate(68 38)">${FACE}${hat(w)}</g></svg>`;
-}
 const pic=(bg,back,...moving)=>`<div class="stage"><svg viewBox="0 0 160 120" aria-hidden="true"><rect x="-60" y="-40" width="280" height="200" fill="${bg}"/>${back}</svg>${moving.join('')}</div>`;
 const steam=(x,y)=>[0,1,2].map(i=>layer('<svg viewBox="0 0 16 40"><path d="M8 38q-7-9 0-17t0-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',x+i*13-8,y-38,16,40,'steam',-i*1.1)).join('');
 const cup=(c,line,drink)=>`<ellipse cx="78" cy="104" rx="46" ry="7" fill="${c}" stroke="${line}" stroke-width="3"/><path d="M112 66q24-4 20 14-4 14-26 12" fill="none" stroke="${line}" stroke-width="10"/><path d="M112 66q24-4 20 14-4 14-26 12" fill="none" stroke="${c}" stroke-width="4.5"/><path d="M42 58h74q0 42-37 44-37-2-37-44z" fill="${c}" stroke="${line}" stroke-width="3"/><ellipse cx="79" cy="58" rx="37" ry="9" fill="${drink}" stroke="${line}" stroke-width="3"/>`;
 const BOWL='<svg viewBox="0 0 160 62" aria-hidden="true"><path d="M8 4h144q-6 52-72 54Q14 56 8 4z" fill="#fff" stroke="#1f2c47" stroke-width="3"/><path d="M16 20q16 14 32 0t32 0 32 0 32 0" fill="none" stroke="#3f6fa8" stroke-width="4"/><g fill="#d8323f"><circle cx="48" cy="40" r="3.5"/><circle cx="80" cy="40" r="3.5"/><circle cx="112" cy="40" r="3.5"/></g></svg>';
 const fruits=()=>layer(SHAPES.mango(),46,6,56,50,'bob')+layer(SHAPES.straw(),14,20,40,46,'bob',-1.1)+layer(SHAPES.avo(),102,6,44,52,'bob',-2.2)+layer(SHAPES.berry(),84,40,24,24,'bob',-.6)+layer(SHAPES.berry(),42,42,22,22,'bob',-3)+layer(BOWL,0,58,160,62);
-const boat='<svg viewBox="0 0 90 60"><path d="M45 4L68 34H22z" fill="#fff" stroke="#1d3a44" stroke-width="3" stroke-linejoin="round"/><path d="M45 4v30" stroke="#1d3a44" stroke-width="2.5"/><path d="M4 30l20 4h42l20-4-16 24H20z" fill="#ffe08a" stroke="#1d3a44" stroke-width="3" stroke-linejoin="round"/></svg>';
-const CLOUD=c=>`<svg viewBox="0 0 90 46"><path d="M18 42a15 15 0 0 1 2-30 20 20 0 0 1 36-4 17 17 0 0 1 20 16 10 10 0 0 1-2 18z" fill="${c}" stroke="#1d3a44" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
-const fall=(shape,n,w,hh,dur)=>Array.from({length:n},(_,i)=>`<b class="o pour2" style="left:${(i*47)%150}px;top:-14px;width:${w}px;height:${hh}px;--o:${-(i*.37)%dur}s;animation-duration:${dur}s">${shape}</b>`).join('');
-const sunny='<svg viewBox="-40 -40 80 80"><g stroke="#f08a24" stroke-width="5" stroke-linecap="round">'+Array.from({length:12},(_,i)=>`<path d="M0-29v-7" transform="rotate(${i*30})"/>`).join('')+'</g><circle r="22" fill="#ffc933" stroke="#1d3f4a" stroke-width="2.6"/></svg>';
-const fly2=c=>`<svg viewBox="0 0 40 32"><g stroke="#3b2a3a" stroke-width="1.8"><path d="M20 15C14 0 0 2 3 11s12 8 17 4zM20 15C26 0 40 2 37 11s-12 8-17 4z" fill="${c}"/><path d="M20 15c-8 1-14 8-9 13s9-5 9-13zM20 15c8 1 14 8 9 13s-9-5-9-13z" fill="#fff"/></g><path d="M20 9v16" stroke="#3b2a3a" stroke-width="3" stroke-linecap="round"/></svg>`;
-/* the second picture changes every month */
-const MONTHPIC=[
-  ()=>pic('#9fc4ea','<path d="M-60 106h280v60H-60z" fill="#e8f1fb"/>',layer('<svg viewBox="0 0 90 110"><path d="M45 4L84 44 45 84 6 44z" fill="#e0446b" stroke="#22345c" stroke-width="3" stroke-linejoin="round"/><path d="M45 4L84 44H6z" fill="#ffc94a" stroke="#22345c" stroke-width="3" stroke-linejoin="round"/><path d="M45 4v80" stroke="#22345c" stroke-width="2.5"/><path d="M45 84q-14 10 0 20" fill="none" stroke="#22345c" stroke-width="2.5"/><path d="M38 90l-9-4v9zM38 90l8-5v9z" fill="#ffc94a" stroke="#22345c" stroke-width="2"/></svg>',34,2,90,110,'fly')), // January: kites
-  ()=>pic('#ffdbe4','',layer('<svg viewBox="0 0 60 104"><path d="M30 46v54M30 76q-20 2-22-14 18-2 22 14zM30 88q18 0 20-14-16 0-20 14z" fill="#6fa348" stroke="#3b2a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 20Q12 48 30 50 48 48 52 20 42 26 40 12 30 2 20 12 18 26 8 20z" fill="#d8324f" stroke="#3b2a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 14q10 8 20 0M18 26q12 16 24 0" fill="none" stroke="#3b2a3a" stroke-width="2.4"/></svg>',50,10,60,104,'flutter'),layer(SHAPES.heart('#e77aa0'),14,28,26,26,'bob'),layer(SHAPES.heart('#d8324f'),122,54,22,22,'bob',-1.5)), // February: a rose
-  ()=>pic('#fffdf7','',...[['#e0446b',10,10,54],['#ffc933',88,4,58],['#3fa7c9',46,42,64],['#7fbf4a',4,68,46],['#8f5bc7',108,70,46]].map(([c,x,y,z],i)=>layer(`<svg viewBox="0 0 60 60"><path d="M30 4l7 11 13-5-2 14 10 8-11 7 3 13-13-3-7 9-8-9-13 4 3-14L2 31l11-8-3-13 13 4z" fill="${c}"/><circle cx="54" cy="8" r="4" fill="${c}"/><circle cx="6" cy="52" r="3" fill="${c}"/></svg>`,x,y,z,z,'breathe',-i*.7))), // March: Holi colours
-  ()=>pic('#bfe6a8','<path d="M-60-14h280" stroke="#6b4426" stroke-width="9"/>',...[[22,8,0],[92,2,-1.2]].map(([x,y,o])=>layer(`<svg viewBox="0 0 60 92"><path d="M30 0v26" stroke="#4f6b2b" stroke-width="4"/><path d="M30 20Q52 6 58 22 42 32 30 20z" fill="#4f8f3a" stroke="#1d3f4a" stroke-width="2.4"/><path d="M30 24C50 24 58 52 46 76 34 94 10 88 6 66 4 44 14 24 30 24z" fill="#ffb52b" stroke="#1d3f4a" stroke-width="2.8"/><path d="M14 48q3-12 11-15" stroke="#ffe7a8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,x,y,52,82,'flutter',o))), // April: mangoes
-  ()=>pic('#ffd0d8','',layer('<svg viewBox="0 0 64 106"><path d="M14 44l18 58 18-58z" fill="#e3a256" stroke="#1d3f4a" stroke-width="2.8" stroke-linejoin="round"/><path d="M19 58l22 18M44 60L25 78M26 46l20 14" stroke="#b9762e" stroke-width="2.4"/><circle cx="20" cy="34" r="15" fill="#8fd6b0" stroke="#1d3f4a" stroke-width="2.8"/><circle cx="44" cy="34" r="15" fill="#fff3d6" stroke="#1d3f4a" stroke-width="2.8"/><circle cx="32" cy="18" r="15" fill="#f2798d" stroke="#1d3f4a" stroke-width="2.8"/><circle cx="36" cy="3" r="4.5" fill="#c8324f" stroke="#1d3f4a" stroke-width="2"/></svg>',48,8,64,106,'flutter')), // May: ice cream
-  ()=>pic('#ffe08a','',layer('<svg viewBox="0 0 110 104"><path d="M55 30q6-18 22-22M55 30q-4-20-20-20M55 30q18-10 32 2M55 30q-18-8-32 4" fill="none" stroke="#3f8f4a" stroke-width="7" stroke-linecap="round"/><path d="M20 50q0 46 35 50 35-4 35-50z" fill="#7a4d2c" stroke="#1d3f4a" stroke-width="3"/><ellipse cx="55" cy="50" rx="35" ry="11" fill="#fffdf4" stroke="#1d3f4a" stroke-width="3"/><path d="M62 52L78 14" stroke="#e0446b" stroke-width="5" stroke-linecap="round"/></svg>',25,8,110,104,'breathe')), // June: coconut water
-  ()=>pic('#5f8a97','',fall(SHAPES.drop('#d9eef2'),9,10,12,1.5),layer('<svg viewBox="0 0 110 104"><path d="M55 14v76q0 10-9 10t-9-9" fill="none" stroke="#1d3a44" stroke-width="5" stroke-linecap="round"/><path d="M5 54Q8 12 55 10q47 2 50 44-8-9-17 0-8-9-16 0-9-9-17 0-8-9-17 0-8-9-16 0-9-9-17 0z" fill="#e0446b" stroke="#1d3a44" stroke-width="3" stroke-linejoin="round"/><path d="M38 54Q38 20 55 10q17 10 17 44" fill="none" stroke="#1d3a44" stroke-width="2.5"/></svg>',25,12,110,104,'flutter')), // July: umbrella
-  ()=>pic('#5f9fb0','',...[[44,92,0],[112,98,-1.6]].map(([x,y,o])=>layer('',x-38,y-15,76,30,'ripple',o)),layer(boat,34,26,94,62,'bob')), // August: paper boat
-  ()=>pic('#a9d3bf','<path d="M-60 92h280v70H-60z" fill="#3f8794"/><ellipse cx="80" cy="98" rx="62" ry="11" fill="#4f8f4a" stroke="#1d3a44" stroke-width="2.6"/>',layer('<svg viewBox="0 0 110 76"><g fill="#f48fb1" stroke="#1d3a44" stroke-width="2.6" stroke-linejoin="round"><path d="M55 72Q8 70 4 38q30 2 51 34zM55 72q47-2 51-34-30 2-51 34z"/><path d="M55 72Q18 52 24 18q26 16 31 54zM55 72q37-20 31-54-26 16-31 54z" fill="#f9b6cb"/><path d="M55 72Q34 36 55 4q21 32 0 68z" fill="#ffe0ea"/></g></svg>',25,24,110,76,'breathe')), // September: lotus
-  ()=>pic('#3a2250','',layer('<svg viewBox="0 0 30 46"><path d="M15 2c9 13 13 20 13 28a13 13 0 0 1-26 0C2 22 6 15 15 2z" fill="#ff9a2e"/><path d="M15 16c5 7 7 11 7 16a7 7 0 0 1-14 0c0-5 2-9 7-16z" fill="#ffe89a"/></svg>',65,30,30,46,'flame'),layer('<svg viewBox="0 0 120 50"><path d="M4 10q56 20 112 0-8 36-56 38Q12 46 4 10z" fill="#d9622b" stroke="#1c0f2a" stroke-width="3" stroke-linejoin="round"/><path d="M20 27q6 7 13 0t13 0 13 0 13 0 13 0 13 0" fill="none" stroke="#ffd15c" stroke-width="4" stroke-linecap="round"/></svg>',20,56,120,50),...[[20,20,0],[132,30,-1.2],[112,4,-2]].map(([x,y,o])=>layer('<svg viewBox="-10 -10 20 20"><path d="M0-9L2-2 9 0 2 2 0 9-2 2-9 0-2-2z" fill="#ffd15c"/></svg>',x,y,16,16,'breathe',o))), // October: a diya
-  0, // November: leaves on the pond, set below
-  ()=>pic('#22345c','<path d="M-60 104h280v60H-60z" fill="#eaf2fb"/>',layer('<svg viewBox="0 0 90 112"><path d="M38 90h14v18H38z" fill="#7a4a2c" stroke="#101c38" stroke-width="2.6"/><path d="M45 8L68 40H56L76 66H62L84 94H6L28 66H14L34 40H22z" fill="#3f8f5a" stroke="#101c38" stroke-width="3" stroke-linejoin="round"/><path d="M45 0l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd15c" stroke="#101c38" stroke-width="1.8" stroke-linejoin="round"/><g stroke="#101c38" stroke-width="1.6"><circle cx="38" cy="46" r="5" fill="#e0446b"/><circle cx="56" cy="60" r="5" fill="#ffc94a"/><circle cx="32" cy="78" r="5" fill="#8fd0f0"/><circle cx="60" cy="84" r="5" fill="#e0446b"/></g></svg>',35,-2,90,112,'breathe'),fall(SHAPES.snow(),8,14,14,4))]; // December: a tree
 const SCENES={
-  winter:[()=>pic('#6f93c9','<path d="M-60 92Q20 74 90 92t130-4v80H-60z" fill="#f2f7fd"/>',layer('<svg viewBox="0 0 90 108"><g stroke="#22345c" stroke-width="2.8"><circle cx="45" cy="78" r="28" fill="#fff"/><circle cx="45" cy="36" r="20" fill="#fff"/><path d="M29 52q16 9 32 0l2 7q-18 10-36 0zM54 58l10 18 8-4-9-17z" fill="#e0446b" stroke-linejoin="round"/><path d="M45 38l18 4-18 4z" fill="#f08a24" stroke-width="2"/><path d="M30 20h30M34 20V4h22v16z" fill="#22345c" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 72L2 58M73 72l15-12" stroke-linecap="round"/></g><g fill="#22345c"><circle cx="38" cy="33" r="2.5"/><circle cx="52" cy="33" r="2.5"/><circle cx="45" cy="74" r="2.5"/><circle cx="45" cy="86" r="2.5"/></g></svg>',36,4,90,108,'breathe'),fall(SHAPES.snow(),10,14,14,4.4)),0],
-  spring:[()=>pic('#bfe3f5','<path d="M-60-6Q40 6 90 34t130 26" fill="none" stroke="#7a4f3a" stroke-width="8" stroke-linecap="round"/><path d="M60 20q4 30 30 46" fill="none" stroke="#7a4f3a" stroke-width="5" stroke-linecap="round"/>',...[[6,-8,0],[44,2,-.9],[78,22,-1.7],[116,34,-.4],[70,56,-2.2],[30,-22,-1.3]].map(([x,y,o],i)=>layer(SHAPES.blossom(i%2?'#fff':'#f9b6cb'),x,y,34,34,'breathe',o)),layer(fly2('#ffc933'),18,66,40,32,'fly'),layer(fly2('#b48be0'),104,80,34,27,'fly',-1.7)),0],
-  summer:[()=>pic('#bdeaf2','<path d="M-60 104h280v60H-60z" fill="#f6dc9a"/>',`<b class="o turn" style="left:84px;top:-8px;width:72px;height:72px">${sunny}</b>`,`<b class="o sea" style="left:-120px;top:66px;width:400px;height:20px"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10q50-12 100 0t100 0 100 0 100 0V20H0z" fill="#2f9fb5"/></svg></b>`,layer('<svg viewBox="0 0 280 26"><path d="M0 0h280v22q-35 8-70 0t-70 0-70 0-70 0z" fill="#2f9fb5"/></svg>',-60,84,280,26),layer(boat.replace('#ffe08a','#e9632f'),14,34,62,42,'bob')),0],
-  monsoon:[()=>pic('#a7c3c4','<path d="M-60 92Q0 62 60 88t160-16v90H-60z" fill="#4f8f4a"/><path d="M-60 110Q40 84 110 106t110-6v60H-60z" fill="#37713c"/>',fall(SHAPES.drop('#2f6d8a'),12,10,12,1.3),layer(CLOUD('#5c7480'),4,-4,92,48,'cloud'),layer(CLOUD('#e6eff0'),72,8,84,44,'cloud',-3)),0],
-  autumn:[()=>pic('#8f3d26',`<path d="M-60 30h280M-60 62h280M-60 94h280M-10-40v200M26-40v200M62-40v200M98-40v200M134-40v200M170-40v200" stroke="#d9a184" stroke-width="2"/>${cup('#fdf1d8',INK,'#b4561e')}`,
-      '<b class="o flat" style="left:57px;top:35px;width:44px;height:44px"><b class="o turn" style="inset:0"><svg viewBox="-22 -22 44 44"><circle r="19" fill="#ffb648" stroke="#fff0cc" stroke-width="4"/><path d="M0-17V17M-15-8L15 8M-15 8L15-8" stroke="#fff0cc" stroke-width="3"/></svg></b></b>',steam(66,46)),
-    ()=>pic('#56636b','',...[[44,40,0],[112,76,-1.3],[64,96,-2.4]].map(([x,y,o])=>layer('',x-38,y-17,76,34,'ripple',o)),layer(SHAPES.maple('#f2b32f'),18,14,42,48,'bob'),layer(SHAPES.leaf('#c6491f'),90,8,36,42,'bob',-1.5),layer(SHAPES.leaf('#ffd777'),106,60,38,44,'bob',-2.6),layer(SHAPES.maple('#b5402a'),42,66,38,44,'bob',-3.3))],
   fruit:[()=>pic('#f3ece2',`<path d="M-60 84h280v80H-60z" fill="#d9c7ad"/>${cup('#4f86ad','#1f2c47','#5b2d1b')}`,steam(66,46).replace(/#fff/g,'#b9a78f')),()=>pic('#ffe7b8','',fruits())],
   cats:[()=>pic('#a5d6cb','<path d="M-60 104h280v60H-60z" fill="#6fae9f"/>',...[['#6b707b','tired',46,2,-.4],['#fff','great',8,48,0],['#f39a4e','good',82,48,-1.2]].map(([f,m,x,y,o])=>layer(cat(f,{face:m}),x,y,72,58,'breathe',o))),
     ()=>pic('#fbcb3c','<path d="M-60 94h280v70H-60z" fill="#e9a91c"/>',`<b class="o roll" style="left:0;top:50px;width:46px;height:46px"><b class="o turn" style="inset:0"><svg viewBox="-23 -23 46 46"><circle r="21" fill="#e9632f" stroke="${INK}" stroke-width="3"/><path d="M-18-8Q0 6 18-6M-20 4Q0 18 19 6M-8-19Q-14 0-6 20M6-20Q16 0 6 20" fill="none" stroke="#fff0dc" stroke-width="2.5"/></svg></b></b>`)],
@@ -648,9 +586,6 @@ const SCENES={
   felt:[()=>pic('#a9d8ff','',layer('<svg viewBox="0 0 60 20"><ellipse cx="30" cy="10" rx="28" ry="9" fill="#fff"/></svg>',12,18,60,20,'cloud'),layer('<svg viewBox="0 0 60 20"><ellipse cx="30" cy="10" rx="28" ry="9" fill="#fff"/></svg>',84,88,60,20,'cloud',-4),
       layer('<svg viewBox="26 26 102 70"><path d="M30 66L124 30 92 92 74 72z" fill="#fff" stroke="#17302e" stroke-width="3" stroke-linejoin="round"/><path d="M74 72l50-42-58 34-2 22z" fill="#d5e6e2" stroke="#17302e" stroke-width="3" stroke-linejoin="round"/></svg>',28,26,102,70,'fly')),
     ()=>pic('#ffd84d','',layer('<svg viewBox="0 0 72 84"><path d="M4 8h64v72H4z" fill="#fff" stroke="#17302e" stroke-width="3"/><path d="M16 28h40M16 42h40M16 56h24" stroke="#17302e" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="8" r="7" fill="#e0446b"/></svg>',44,16,72,84,'flutter'))]};
-MONTHPIC[10]=SCENES.autumn[1];
-const SEASONPIC={winter:0,spring:1,summer:4,monsoon:7};
-const pics=()=>{const l=look(),s=SCENES[l],m=S.look==='season'?MONTHPIC[new Date().getMonth()]:s[1]||MONTHPIC[SEASONPIC[l]];return[s[0],m]};
 const NAPPER=`<svg viewBox="0 0 110 62" aria-hidden="true"><g transform="translate(0 2)"><path d="M88 44Q104 30 92 16" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M88 44Q104 30 92 16" fill="none" stroke="#f6a63c" stroke-width="8" stroke-linecap="round"/><path d="M8 46C4 20 30 8 54 10s42 18 38 36q-42 10-84 0z" fill="#f6a63c" stroke="${INK}" stroke-width="2.8"/><path d="M52 11v9M63 13v9M74 19l-2 8" stroke="#cf7420" stroke-width="5" stroke-linecap="round"/><path d="M4 32L3 16l11 6q8-3 15 0l10-6-1 16q6 16-17 17T4 32z" fill="#f6a63c" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M10 34q3 3 6 0M26 34q3 3 6 0M19 39l2 2 2-2" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/></g></svg>`;
 /* moves something from where it was last drawn to where it is now */
 const was={};
@@ -660,17 +595,53 @@ function tasks(k){
   if(d.g||S.alarms.gym.days.includes(toDate(k).getDay()+1))t.splice(2,0,['Gym',d.g?1:0]);
   return t;
 }
-function wall(k){
-  const box=h('div',{class:'climb',id:'climb'});paintWall(box,k);return box;
+/* ---------- the view at the top of Today: a photo of the month, the weather moving over it, and the temperature ---------- */
+const PHOTO={winter:1,spring:3,summer:5,monsoon:7,autumn:11};
+const sky1=()=>{try{const w=JSON.parse(N.weather());w.ok=w.data&&Date.now()-w.at<3*36e5;return w}catch(e){return{}}};
+const WMO=c=>c<2?['clear','Clear']:c===2?['cloud','Some clouds']:c===3?['cloud','Cloudy']:c<50?['mist','Foggy']:c<60?['rain','Light rain']:c<70?['rain','Rain']:c<80||c===85||c===86?['snow','Snow']:c<85?['rain','Showers']:['rain','Thunderstorm'];
+const drops=(n,w,hh,o)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}"><g stroke="#fff" stroke-linecap="round" opacity="${o}">${Array.from({length:n},(_,i)=>{const x=(i*53+11)%w,y=(i*79+7)%(hh-22);return`<path d="M${x} ${y}l-2 ${12+i%3*4}" stroke-width="${i%3?.8:1.2}"/>`}).join('')}</g></svg>`)}")`;
+const RAIN1=drops(16,150,200,.55),RAIN2=drops(20,110,160,.3);
+function motion(kind,day,season){
+  const bits=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),out=[];
+  if(kind==='rain')out.push(`<b class="rain far" style="background-image:${RAIN2.replace(/"/g,"'")}"></b><b class="rain" style="background-image:${RAIN1.replace(/"/g,"'")}"></b><b class="mistb low"></b>`);
+  if(kind==='mist')out.push('<b class="mistb"></b><b class="mistb low"></b>');
+  if(kind==='cloud')out.push('<b class="mistb high"></b><b class="mistb high two"></b>');
+  if(kind==='snow')out.push(bits(18,i=>`<b class="bit" style="left:${i*41%100}%;width:${3+i%3*1.5}px;height:${3+i%3*1.5}px;border-radius:50%;background:#fff;--d:${7+i%5*1.3}s;--o:${-i*1.7}s;--dx:${i%2?18:-14}px"></b>`));
+  if(kind==='clear'&&day)out.push('<b class="sunb"></b>');
+  if(!day)out.push('<b class="night"></b>'+(kind==='clear'?bits(14,i=>`<b class="star" style="left:${(i*41+5)%97}%;top:${(i*i*7+i*5+6)%47}%;--o:${-i*.9}s"></b>`):''));
+  if(kind!=='rain'&&kind!=='snow'&&(season==='spring'||season==='autumn')){const c=season==='spring'?['#f7c9d6','#eea9bf']:['#c8702a','#9a4a1c'];
+    out.push(bits(8,i=>`<b class="bit" style="left:${(i*29+8)%100}%;width:${6+i%3*2}px;height:${5+i%3*1.5}px;border-radius:80% 10% 80% 20%;background:linear-gradient(130deg,${c[0]},${c[1]});--d:${9+i%4*2}s;--o:${-i*2.3}s;--dx:${30+i%3*18}px"></b>`))}
+  return out.join('');
 }
-function paintWall(box,k){
-  const t=tasks(k),p=t.reduce((a,x)=>a+x[1],0)/t.length,done=t.filter(x=>x[1]>=1).length,top=done===t.length,sign=JSON.stringify([top,done,t.length]);
-  if(box.dataset.sign!==sign){box.dataset.sign=sign;box.classList.toggle('won',top);
-    box.replaceChildren(h('p',{class:'say'},h('b',{text:top?'I did it!':'I can do it!'}),h('span',{text:`${done} of ${t.length} done`+(k===dkey()?' today':'')})),h('div',{class:'ledge'}),
-      svg('<b>'+(top?cheer():climber())+'</b>','kitty'+(top?' top':'')));}
-  if(!top)glide(box.querySelector('.kitty'),'climb','transform',`translateY(${Math.round((1-p)*92)}px)`,'translateY(120px)');
+function view1(k){
+  const l=look(),season=PHOTO[l]?l:seasonNow(),w=sky1(),d=w.ok?w.data:null,hr=new Date().getHours(),day=d?d.day:hr>5&&hr<19;
+  const n=S.look==='season'||!PHOTO[l]?new Date().getMonth()+1:PHOTO[l],usual={winter:'mist',spring:'clear',summer:'clear',monsoon:'rain',autumn:'clear'}[season],[kind,name]=d?WMO(d.code):[usual,''];
+  const say=d?[h('b',{class:'temp',text:Math.round(d.t)+'°'}),h('span',null,h('b',{text:name}),h('small',{text:`Feels ${Math.round(d.feels)}°, ${Math.round(d.lo)}° to ${Math.round(d.hi)}° today`}),h('small',{text:w.place}))]
+    :w.lat!==undefined||w.place?[h('span',null,h('b',{text:w.place}),h('small',{text:navigator.onLine?'Getting the temperature':'No internet for the temperature'}))]:[h('span',null,h('b',{text:'Add the temperature'}),h('small',{text:'See the weather where you are'}))];
+  const e=h('div',{class:'scape'},h('img',{src:`season/${n}.webp`,alt:''}),svg(motion(kind,day,season),'air'),
+    h('p',{class:'prog',id:'prog'}),N?h('button',{class:'wx',onclick:()=>placePage()},say):null);
+  return e;
 }
-const scene=k=>{const s=pics();return h('div',{class:'comic'},wall(k),svg(s[0](),'cell'),svg(s[1](),'cell'))};
+function paintProg(k){const e=$('prog');if(!e)return;const t=tasks(k),n=t.filter(x=>x[1]>=1).length;e.textContent=n===t.length?'All done'+(k===dkey()?' today':''):`${n} of ${t.length} done`+(k===dkey()?' today':'')}
+const scene=k=>{const s=SCENES[look()];return s?h('div',{class:'comic'},view1(k),svg(s[0](),'cell'),svg(s[1](),'cell')):view1(k)};
+window.weatherIn=()=>{if(tab==='Today'&&!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)){const y=scrollY;draw();scrollTo(0,y)}};
+/* choosing the place */
+let found=null,asked='';
+window.placeSays=t=>{const e=$('placesay');if(e){e.textContent=t;e.hidden=!t}};
+window.placesIn=l=>{found=l;const e=$('places');if(!e)return;placeSays(l===null?'Could not look that up. Check your internet and try again.':l.length?'':'No place found with that name.');
+  e.replaceChildren(...(l||[]).map(p=>h('button',{class:'fadd',onclick:()=>{N.setPlace(p.n,p.lat,p.lon);placeSet()}},h('span',null,h('b',{text:p.n}),h('small',{text:p.r})))))};
+window.placeSet=()=>{found=null;if(view&&view.type==='place')close();toast('Getting the temperature')};
+function placePage(){
+  const w=sky1(),q=h('input',{class:'field',type:'search',placeholder:'City or town','aria-label':'City or town',value:asked,onkeydown:e=>{if(e.key==='Enter')go()}});
+  const go=()=>{asked=q.value.trim();if(asked.length<2){q.focus();return}placeSays('Looking');N.findPlace(asked)};
+  open({type:'place'},h('div',{class:'topbar'},h('button',{text:'Back',onclick:close})),h('div',{class:'inner'},h('h1',{class:'ptitle',text:'Temperature'}),
+    h('p',{style:'margin-bottom:18px',text:w.place?`Showing ${w.near?'the weather near you':w.place}. Choose another place below.`:'Choose your city, or let the phone find roughly where you are.'}),
+    h('button',{class:'solid wide',style:'margin-bottom:18px',text:'Use my location',onclick:()=>N.locate()}),
+    h('div',{class:'row'},q,h('button',{class:'ghost',style:'color:inherit;padding:0 20px',text:'Search',onclick:go})),
+    h('p',{id:'placesay',role:'status',hidden:true}),h('div',{id:'places'}),
+    h('p',{class:'small',text:'The weather comes from Open-Meteo.com. Only your city, or your position to about 10 km, is sent to it. Nothing you log is ever sent.'}),
+    w.place?h('button',{class:'quiet',text:'Turn the temperature off',onclick:()=>{N.clearPlace();close()}}):null));
+}
 const WAVE=(c,cls)=>`<b class="${cls}"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10q50-12 100 0t100 0 100 0 100 0V20H0z" fill="${c}"/></svg></b>`;
 function tank(ml,goal){
   const e=h('div',{class:'tank',role:'img','aria-label':`${litres(ml)} of ${litres(goal)}`}),f=h('div',{class:'fill'});
@@ -678,22 +649,26 @@ function tank(ml,goal){
   glide(f,'tank','transform',`translateY(${100-Math.min(1,ml/goal)*86}%)`,'translateY(100%)');
   e.append(f,h('div',{class:'amount'},h('b',{text:litres(ml)}),h('span',{text:ml>=goal?'Goal reached':litres(goal-ml)+' to go'})));return e;
 }
-/* from the side, walking along the steps bar: each leg, arm and the braid swing on their own layer */
-function walker(w=wear()){
-  const limb=(d,c,t)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${t+4.8}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${t}" stroke-linecap="round"/>`;
-  const part=(cls,x)=>`<b class="part ${cls}"><svg viewBox="0 -24 90 134" aria-hidden="true">${x}</svg></b>`,boot=w.leg===SKIN?0:1;
-  const leg=x=>limb(`M${x} 78v20`,w.leg,7)+(boot?limb(`M${x} 93v7`,w.shoe,7):'')+`<path d="M${x-5} 99h9q8 1 8 7h-17z" fill="${w.shoe}" ${LN}/>`;
-  const wet=w.hat==='rain';
-  return part('lega',leg(43))+(wet?'':part('swb',limb('M44 53L52 70',w.top,6)+`<circle cx="53" cy="73" r="4" fill="${SKIN}" ${LN}/>`))+part('braid2',`<path d="M28 28q-12 8-10 20-4 8-2 15l8-1q6-7 3-15 8-6 9-14z" fill="${HAIR}" ${LN}/><path d="M13 62l10 4M12 67l10-7" stroke="${w.trim==='#fff'?w.top:w.trim}" stroke-width="5" stroke-linecap="round"/>`)+part('legb',leg(43))+
-    part('',`<path d="M35 46q9-4 18 0l3 14 7 21q-20 6-40 0l8-21z" fill="${w.top}" ${LN}/><path d="M25 77q19 5 36 0" fill="none" stroke="${w.trim}" stroke-width="3.500"/><g transform="translate(44 26)"><circle r="20" fill="${SKIN}" ${LN}/><path d="M-4 19Q-24 16-21-5-16-24 4-21 18-20 20-5 10-7 5-12 4 0-6 4-9 12-4 19z" fill="${HAIR}" ${LN}/><circle cx="11" cy="1" r="2.200" fill="${INK}"/><path d="M8 9q4 4 8 0" fill="none" ${LN}/><circle cx="5" cy="7" r="3.200" fill="#e8735f" opacity=".55"/>${hat(w)}</g>${w.hat==='beanie'?`<path d="M33 47q11 6 22 0" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M33 47q11 6 22 0" fill="none" stroke="${w.hc}" stroke-width="6" stroke-linecap="round"/>`:''}`)+
-    (wet?part('brolly',`<path d="M64 62V-4" stroke="${INK}" stroke-width="3.500"/><path d="M22 2Q26-22 60-22T98 2q-7-6-13 0-6-6-12 0-7-6-13 0-6-6-12 0-7-6-13 0-6-6-13 0z" fill="#e0446b" ${LN}/>${limb('M43 54Q52 66 63 58',w.top,6)}<circle cx="64" cy="57" r="4" fill="${SKIN}" ${LN}/>`):part('swa',limb('M43 53L38 71',w.top,6)+`<circle cx="37" cy="74" r="4" fill="${SKIN}" ${LN}/>`));
+/* a small figure walking along the steps bar, dressed for the season. Thighs, shins and arms each bend at their own joint. */
+const WEAR={winter:{top:'#7b3b46',low:'#3a4452',shoe:'#4a352a',len:47,cap:'#d9c7a8',scarf:'#d9c7a8'},spring:{top:'#c9748f',low:'#e9dfd6',shoe:'#8a5a44',len:52},summer:{top:'#e0a84a',low:'#f3ece0',shoe:'#8a5a44',len:50,brim:'#d8bd8c'},
+  monsoon:{top:'#3f7f6f',low:'#33414c',shoe:'#2f5a50',len:51,brolly:'#b5485a'},autumn:{top:'#a4592b',low:'#4a4038',shoe:'#4a2f20',len:44,scarf:'#6f7a4a'}};
+function walker(){
+  const w=WEAR[seasonNow()],skin='#b97f5b',hair='#2c1c17',box=x=>`<svg viewBox="0 0 44 84" aria-hidden="true">${x}</svg>`;
+  const leg=(c,d)=>`<b class="part thigh ${c}"><b class="part shin">${box(`<path d="M19.600 58h4.800l-.6 16h-3.400z" fill="${w.low}" ${d}/><path d="M20 73h4l4.500 3q1 2-1 2h-7.500z" fill="${w.shoe}" ${d}/>`)}</b>${box(`<path d="M18.400 40h7.200l-.9 19.500q-2.700 1.500-5.200 0z" fill="${w.low}" ${d}/>`)}</b>`;
+  const arm=(c,d)=>`<b class="part arm ${c}"><b class="part fore">${box(`<path d="M20.500 33h3.300l-.3 9h-2.600z" fill="${w.top}" ${d}/><circle cx="22.200" cy="43.400" r="1.900" fill="${skin}"/>`)}</b>${box(`<path d="M19.800 21q2.400-1.600 4.600 0l-.4 13h-3.700z" fill="${w.top}" ${d}/>`)}</b>`;
+  const dim='style="filter:brightness(.8)"',up=w.brolly;
+  return leg('b1',dim)+(up?'':arm('a1',dim))+leg('b2','')+`<b class="part pony">${box(`<path d="M17.500 7.500q-5.500 3-4.500 11 1 3 2.400 4 .2-7 4.400-11z" fill="${hair}"/>`)}</b><b class="part">${box(`<path d="M20.300 14h3.600v6h-3.600z" fill="${skin}"/><path d="M17.800 20q4.200-2.800 8.200 0 1.700 9 .8 16l2 ${w.len-36}q-7 1.800-13.800 0l2-${w.len-36}q-1-8 .8-16z" fill="${w.top}"/><path d="M26 20q1.700 9 .8 16l2 ${w.len-36}q-2 .6-4 .8 1-15-1.600-28z" fill="#000" opacity=".1"/>
+    <ellipse cx="22.400" cy="9.600" rx="5" ry="6" fill="${skin}"/><path d="M27.200 9.300l1.300 1.900-1.500.5z" fill="${skin}"/><path d="M25.800 4.500Q21 1.200 17.600 5q-2.300 4.500.3 9.600 2.200-.6 2.600-3.600 3.800-1.700 5.300-6.500z" fill="${hair}"/>${w.scarf?`<path d="M18.600 17q3.800 2.400 7.200 0l.4 3.400q-4 2-8 0z" fill="${w.scarf}"/>`:''}${w.cap?`<path d="M16.800 7.600Q17 1.600 22.400 1.600t5 4.800q-5 .2-10.600 1.200z" fill="${w.cap}"/>`:''}${w.brim?`<path d="M18 5.500q.6-4.600 4.600-4.600t4.400 4q4.500.3 6.500 1.700-11 .2-21 2 1.600-2.300 5.500-3.100z" fill="${w.brim}"/>`:''}`)}</b>`+
+    (up?`<b class="part sway2">${box(`<path d="M31 38V-6" stroke="#3a3a3a" stroke-width="1"/><path d="M11 2Q14-12 31-13 48-12 51 2q-4-2.500-8 0-4-2.500-8 0-4-2.500-8 0-4-2.500-8 0-4-2.500-8 0z" fill="${w.brolly}"/><path d="M31-13Q44-10 51 2q-4-2.500-8 0-2-10-12-15z" fill="#000" opacity=".12"/><path d="M20.500 21.500q2-1 3.300.6l.8 8 6.600 2-.6 2.800-8.600-2z" fill="${w.top}"/><circle cx="31.200" cy="33.300" r="1.900" fill="${skin}"/>`)}</b>`:arm('a2',''));
 }
 const ICONS={Today:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/>',
   Board:'<path d="M4 5h7v8H4zM14 8h6v11h-6zM5 16h6v4H5z"/>',Cycle:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
   Month:'<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>',Settings:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>'};
 
 const svg=(markup,cls)=>{const e=h('span',{class:cls});e.innerHTML=markup;return e}; // only ever given the fixed drawings above
-const art=()=>svg('<b class="breathe">'+({cats:STACKCATS,bows:MONEY,fruit:SHAPES.avo().replace('<svg ','<svg width="86" ')}[look()]||cheer().replace('<svg ','<svg width="130" '))+'</b>','art');
+const art=()=>{const a={cats:STACKCATS,bows:MONEY,fruit:SHAPES.avo().replace('<svg ','<svg width="60" ')}[look()];return a?svg('<b class="breathe">'+a+'</b>','art'):null};
+/* plain line faces; the Cats design keeps its cats */
+const face=m=>`<svg viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"><circle cx="17" cy="15" r="12.500"/>${{great:'<path d="M12 12v.5M22 12v.5M11.500 17q5.500 6.500 11 0z"/>',good:'<path d="M12 12v.5M22 12v.5M12 18q5 4 10 0"/>',tired:'<path d="M10.500 12.500h3.500M20 12.500h3.500M13 19.500h8"/>',sad:'<path d="M12 12v.5M22 12v.5M12 20.500q5-4 10 0"/>'}[m]}</svg>`;
 const cover=()=>S.cover?h('img',{class:'cover',src:photoUrl(S.cover),alt:''}):null;
 
 /* ---------- dom helpers ---------- */
@@ -722,7 +697,7 @@ function draw(){
   $('fab').hidden=tab!=='Board'&&tab!=='Year';
   $('main').replaceChildren(...({Today:today,Board:board,Year:year,Cycle:cycleTab,Month:month,Settings:settings})[tab]().filter(Boolean));
   $('main').classList.toggle('enter',entering);entering=false;fresh=stamped='';
-  seen.disconnect();document.querySelectorAll('.comic,.panel,.note,.art').forEach(e=>seen.observe(e));
+  seen.disconnect();document.querySelectorAll('.comic,.scape,.panel,.note,.art').forEach(e=>seen.observe(e));
 }
 const seen=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('off',!x.isIntersecting)),{rootMargin:'60px'}); // nothing moves while it is off the screen
 function openTab(t){flush();if(view)close();tab=t;day=cday=cmon='';entering=true;draw();scrollTo(0,0)}
@@ -782,7 +757,7 @@ function flush(){clearTimeout(jt);if(jdraft){const[k,v]=jdraft;jdraft=null;put(k
 function paintSteps(){
   const e=$('stepnum');if(!e)return;const n=stepsOn(cur()),t=S.targets.s;
   const p=Math.min(1,n/t);e.textContent=num(n);glide($('stepbar'),'bar','transform',`scaleX(${p})`,'scaleX(0)');glide($('walker'),'walker','transform',`translateX(${p*100}%)`,'none');
-  if($('climb'))paintWall($('climb'),cur());const f=$('from');if(f)f.textContent=stepsFrom(n);$('stepgoal').textContent=n>=t?'Goal reached':num(t-n)+' to go';
+  paintProg(cur());const f=$('from');if(f)f.textContent=stepsFrom(n);$('stepgoal').textContent=n>=t?'Goal reached':num(t-n)+' to go';
 }
 const alarmLine=kind=>h('button',{class:'alarmline',text:alarmText(kind),onclick:()=>{openTab('Settings');$('alarms').scrollIntoView()}});
 const hstate=()=>{try{return JSON.parse(N.healthState())}catch(e){return{}}};
@@ -823,7 +798,7 @@ function today(){
       h('button',{class:(d.g?'ghost':'solid')+' wide',text:d.g?'Undo gym visit':'I went to the gym',onclick:()=>{flush();put(k,{g:!d.g});keep()}}),alarmLine('gym')),
     bodyCard(k),
     h('section',{class:'panel'},h('div',{class:'cardhead'},h('h2',{text:'Journal'})),
-      h('div',{class:'moods'},MOODS.map(([m,t],i)=>{const b=h('button',{'aria-pressed':String(d.m===m),onclick:()=>{flush();put(k,{m:d.m===m?'':m});keep()}},svg(cat(['#fbcb3c','#fff','#a9b0bb','#9cc7e0'][i],{face:m}),'mood'),h('span',{text:t}));return b})),
+      h('div',{class:'moods'},MOODS.map(([m,t],i)=>{const b=h('button',{'aria-pressed':String(d.m===m),onclick:()=>{flush();put(k,{m:d.m===m?'':m});keep()}},svg(look()==='cats'?cat(['#fbcb3c','#fff','#a9b0bb','#9cc7e0'][i],{face:m}):face(m),'mood'),h('span',{text:t}));return b})),
       ta,alarmLine('journal')),
     S.cycle.on?h('section',{class:'panel'},h('button',{class:'cyc',onclick:()=>openTab('Cycle')},svg(`<svg viewBox="0 0 24 26"><path d="M12 2c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#c8324f"/><path d="M8 17q1 3 4 3.500" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,''),h('div',null,h('b',{text:cycleSay(cycle())[0]}),h('span',{text:cycleSay(cycle())[1]})))):null,
     (setTimeout(paintSteps),null)];
@@ -831,12 +806,12 @@ function today(){
 
 /* ---------- food ---------- */
 /* name, amount, about how many calories */
-const FOODS=`Roti or chapati|1|110
-Roti with ghee|1|150
-Plain paratha|1|200
-Aloo paratha|1|290
-Puri|1|100
-Naan|1|270
+const FOODS=`Roti or chapati|1 piece|110
+Roti with ghee|1 piece|150
+Plain paratha|1 piece|200
+Aloo paratha|1 piece|290
+Puri|1 piece|100
+Naan|1 piece|270
 Rice, cooked|1 cup|205
 Jeera rice|1 cup|260
 Lemon rice|1 cup|270
@@ -844,11 +819,11 @@ Curd rice|1 bowl|270
 Veg biryani|1 plate|450
 Chicken biryani|1 plate|600
 Khichdi|1 bowl|220
-Idli|1|60
-Plain dosa|1|135
-Masala dosa|1|330
-Uttapam|1|210
-Medu vada|1|140
+Idli|1 piece|60
+Plain dosa|1 piece|135
+Masala dosa|1 piece|330
+Uttapam|1 piece|210
+Medu vada|1 piece|140
 Upma|1 bowl|250
 Poha|1 bowl|250
 Pongal|1 bowl|300
@@ -864,7 +839,7 @@ Palak paneer|1 bowl|280
 Paneer|100 g|290
 Mixed veg curry|1 bowl|150
 Aloo gobi|1 bowl|160
-Boiled egg|1|78
+Boiled egg|1 piece|78
 Omelette|2 eggs|190
 Egg curry|1 bowl|220
 Chicken curry|1 bowl|300
@@ -884,14 +859,14 @@ Buttermilk|1 glass|40
 Coconut water|1 glass|45
 Fruit juice|1 glass|115
 Cola|330 ml can|140
-Banana|1|105
-Apple|1|95
-Mango|1|200
-Orange|1|62
+Banana|1 piece|105
+Apple|1 piece|95
+Mango|1 piece|200
+Orange|1 piece|62
 Papaya|1 cup|60
 Watermelon|1 cup|46
 Grapes|1 cup|104
-Guava|1|65
+Guava|1 piece|65
 Pomegranate|half|115
 Bread|1 slice|75
 Butter|1 teaspoon|35
@@ -901,9 +876,9 @@ Sugar|1 teaspoon|16
 Oats|1 bowl|160
 Cornflakes with milk|1 bowl|230
 Cheese|1 slice|65
-Samosa|1|260
+Samosa|1 piece|260
 Pakora|4 pieces|200
-Vada pav|1|290
+Vada pav|1 piece|290
 Pav bhaji|1 plate|400
 Pani puri|6 pieces|180
 Bhel puri|1 plate|200
@@ -911,10 +886,10 @@ Veg momos|6 pieces|210
 Instant noodles|1 packet|310
 Veg fried rice|1 plate|420
 Pizza|1 slice|270
-Veg burger|1|350
-Chicken burger|1|430
+Veg burger|1 piece|350
+Chicken burger|1 piece|430
 French fries|medium|320
-Veg sandwich|1|250
+Veg sandwich|1 piece|250
 Salad|1 bowl|50
 Sprouts|1 bowl|100
 Almonds|10|70
@@ -922,30 +897,125 @@ Peanuts|1 handful|170
 Biscuits|2|90
 Chips|small packet|160
 Chocolate|small bar|210
-Gulab jamun|1|150
+Gulab jamun|1 piece|150
 Jalebi|1 piece|150
-Ladoo|1|185
+Ladoo|1 piece|185
 Kheer|1 bowl|235
 Ice cream|1 scoop|140
-Whey protein|1 scoop|120`.split('\n').map(x=>{const[n,p,c]=x.split('|');return{n,p:p==='1'?'1 piece':p,c:+c}});
+Whey protein|1 scoop|120
+Chole bhature|1 plate|450
+Kadai paneer|1 bowl|340
+Paneer tikka|6 pieces|260
+Veg pulao|1 cup|250
+Bisi bele bath|1 bowl|330
+Indian thali|1 plate|750
+Thepla|1 piece|120
+Dhokla|3 pieces|160
+Kathi roll|1 piece|350
+Appam|1 piece|120
+Puttu|1 piece|250
+Bonda|2 pieces|200
+Bhindi fry|1 bowl|140
+Baingan bharta|1 bowl|150
+Kadhi|1 bowl|170
+Papad|1 piece|45
+Raita|1 bowl|90
+Gobi manchurian|1 bowl|280
+Hakka noodles|1 plate|400
+Spring roll|2 pieces|220
+Chilli chicken|1 bowl|320
+Chicken 65|1 bowl|330
+Mutton curry|1 bowl|350
+Seekh kebab|2 pieces|220
+Fried chicken|2 pieces|490
+Prawn curry|1 bowl|230
+Fried egg|1 piece|92
+Scrambled eggs|2 eggs|200
+Steak|1 piece|420
+Rasgulla|1 piece|125
+Ras malai|1 piece|180
+Kaju katli|1 piece|60
+Mysore pak|1 piece|190
+Carrot halwa|1 bowl|280
+Puran poli|1 piece|290
+Kulfi|1 piece|170
+Murukku|3 pieces|150
+Namkeen|1 handful|160
+Pasta|1 plate|400
+Lasagne|1 piece|370
+Ramen|1 bowl|450
+Sushi|6 pieces|280
+Soup|1 bowl|120
+Hot dog|1 piece|290
+Wrap|1 piece|350
+Tacos|2 pieces|340
+Falafel|4 pieces|230
+Hummus|4 spoons|150
+Pancakes|2 pieces|230
+Waffle|1 piece|290
+French toast|2 pieces|300
+Croissant|1 piece|235
+Doughnut|1 piece|260
+Cake|1 slice|340
+Brownie|1 piece|240
+Muffin|1 piece|350
+Cookies|2 pieces|150
+Popcorn|1 bowl|120
+Milkshake|1 glass|350
+Smoothie|1 glass|190
+Cold coffee|1 glass|220
+Pineapple|1 cup|82
+Strawberries|1 cup|50
+Kiwi|1 piece|45
+Pear|1 piece|100
+Dates|3 pieces|70
+Cashews|10 pieces|90
+Walnuts|1 handful|185
+Avocado|half|160
+Corn|1 cob|95
+Cucumber|1 cup|16
+Carrot|1 piece|25
+Tomato|1 piece|22
+Boiled potato|1 piece|130
+Sweet potato|1 piece|115
+Fruit bowl|1 bowl|120`.split('\n').map(x=>{const[n,p,c]=x.split('|');return{n,p,c:+c}});
 const eaten=k=>(D(k).f||[]).reduce((a,f)=>a+f.c*f.q,0),kcal=n=>num(n)+' kcal';
 const mealNow=()=>{const t=new Date().getHours();return t<11?0:t<16?1:t<19?2:3};
-let fmeal=0,fq='';
+let fmeal=0,fq='',shot=null,sc={s:'',p:0};
+/* the phone reports here: how the download or the look is going, then what it saw */
+window.scanSays=(s,p)=>{sc={s,p};if(s==='ready')toast('Food scanner is ready');if(view&&view.type==='food'){const e=$('scan');if(e)e.replaceWith(scanBox(view.id))}};
+window.scanDone=()=>{let x=null;try{x=JSON.parse(N.scanResult()||'null')}catch(e){}if(!x)return;sc={s:'',p:0};shot=x;
+  if(!(view&&view.type==='food')){fmeal=mealNow();fq='';foodPage(cur())}else{const e=$('scan');if(e)e.replaceWith(scanBox(view.id))}};
+function scanBox(k){
+  const ask=(t,c)=>h('button',{class:c?'solid':'ghost',style:'flex:1',text:t,disabled:sc.s==='looking',onclick:()=>{shot=null;N.scanFood(c)}}),two=()=>h('div',{class:'btns'},ask('Take a photo',true),ask('Choose a photo',false));
+  const box=(...x)=>h('div',{class:'scan',id:'scan'},x.flat());
+  if(!N.scanReady()){const on=sc.s==='loading';return box(h('h2',{style:'margin-bottom:6px',text:'Add food from a photo'}),h('p',{role:'status',text:on?`Downloading, ${sc.p}%. You can keep using the app.`:sc.s==='failed'?'The download did not finish. Check your internet and try again.':'This needs one 55 MB download. After that it works without internet, and your photos are never sent anywhere.'}),
+    on?h('div',{class:'track',style:'margin-bottom:4px'},h('i',{style:`transform:scaleX(${sc.p/100})`})):h('button',{class:'solid wide',text:'Download the food scanner',onclick:()=>N.scanDownload()}))}
+  if(sc.s==='looking')return box(h('p',{role:'status',style:'margin:0',text:'Looking at your photo. This takes a few seconds.'}));
+  if(!shot)return box(h('h2',{style:'margin-bottom:10px',text:'Add food from a photo'}),two());
+  const list=(shot.foods||[]).map(n=>FOODS.find(f=>f.n===n)).filter(Boolean);
+  return box(shot.pic?h('img',{class:'scanpic',src:shot.pic,alt:'Your photo'}):null,
+    shot.error?h('p',{text:'That photo could not be read. Try another one.'}):list.length?[h('p',{style:'margin:8px 0 0',text:'It looks like one of these. Tap what you ate, then set how many.'}),h('div',{style:'margin-bottom:12px'},list.map(x=>h('div',{class:'frow'},foodRow(x,k))))]:h('p',{style:'margin-top:8px',text:'No food found in this photo. Get closer, with one dish in the middle.'}),two());
+}
 function foodCard(k,d){
   const n=eaten(k),T=S.targets.c,f=d.f||[];
   return h('section',{class:'panel',id:'food'},h('div',{class:'cardhead'},h('h2',{text:'Food'}),h('span',{text:n>T?num(n-T)+' over your goal':num(T-n)+' kcal left'})),
     h('div',{class:'big'},num(n),h('small',{text:' kcal'})),h('div',{class:'track food'},glide(h('i'),'food','transform',`scaleX(${Math.min(1,n/T)})`,'scaleX(0)')),
-    MEALS.map((m,i)=>{const x=f.filter(y=>y.m===i);return x.length?h('button',{class:'entry meal',onclick:()=>{fmeal=i;fq='';foodPage(k)}},h('b',null,h('span',{text:m}),h('span',{text:kcal(x.reduce((a,y)=>a+y.c*y.q,0))})),h('span',{text:x.map(y=>y.n+(y.q>1?' × '+y.q:'')).join(', ')})):null}),
-    h('button',{class:'solid wide',style:'margin-top:6px',text:'Add food',onclick:()=>{flush();fmeal=mealNow();fq='';foodPage(k)}}));
+    MEALS.map((m,i)=>{const x=f.filter(y=>y.m===i);return x.length?h('button',{class:'entry meal',onclick:()=>{fmeal=i;fq='';shot=null;foodPage(k)}},h('b',null,h('span',{text:m}),h('span',{text:kcal(x.reduce((a,y)=>a+y.c*y.q,0))})),h('span',{text:x.map(y=>y.n+(y.q>1?' × '+y.q:'')).join(', ')})):null}),
+    h('button',{class:'solid wide',style:'margin-top:6px',text:'Add food',onclick:()=>{flush();fmeal=mealNow();fq='';shot=null;foodPage(k)}}));
 }
+function foodAdd(k,x){
+  const f=(D(k).f||[]).map(y=>Object.assign({},y)),was=f.find(y=>y.n===x.n&&y.p===x.p&&y.c===x.c&&y.m===fmeal);
+  if(was)was.q=Math.min(50,was.q+1);else if(f.length<100)f.push({n:x.n,p:x.p,c:x.c,q:1,m:fmeal});put(k,{f});foodPage(k);toast(`${x.n} added to ${MEALS[fmeal].toLowerCase()}`);
+}
+const foodRow=(x,k)=>h('button',{class:'fadd','aria-label':`Add ${x.n}, ${x.p}, ${x.c} calories`,onclick:()=>foodAdd(k,x)},h('span',null,h('b',{text:x.n}),h('small',{text:(x.p?x.p+', ':'')+'about '+kcal(x.c)})),h('i',{text:'+'}));
 function foodPage(k){
   const list=()=>D(k).f||[],set=f=>{put(k,{f:f.length?f:null});foodPage(k)};
-  const add=x=>{const f=list().map(y=>Object.assign({},y)),was=f.find(y=>y.n===x.n&&y.p===x.p&&y.c===x.c&&y.m===fmeal);
-    if(was)was.q=Math.min(50,was.q+1);else if(f.length<100)f.push({n:x.n,p:x.p,c:x.c,q:1,m:fmeal});set(f);toast(`${x.n} added to ${MEALS[fmeal].toLowerCase()}`)};
+  const add=x=>foodAdd(k,x);
   const mine=new Set(S.foods),rows=h('div'),now=list().filter(f=>f.m===fmeal);
   const paint=()=>{const q=fq.trim().toLowerCase(),used={};if(!q)for(const d in S.days)for(const f of S.days[d].f||[])used[f.n]=(used[f.n]||0)+1;
     const all=[...S.foods,...FOODS].filter(x=>!q||x.n.toLowerCase().includes(q));if(!q)all.sort((a,b)=>(used[b.n]||0)-(used[a.n]||0));
-    rows.replaceChildren(...all.slice(0,q?40:12).map(x=>h('div',{class:'frow'},h('button',{class:'fadd','aria-label':`Add ${x.n}, ${x.p}, ${x.c} calories`,onclick:()=>add(x)},h('span',null,h('b',{text:x.n}),h('small',{text:(x.p?x.p+', ':'')+'about '+kcal(x.c)})),h('i',{text:'+'})),
+    rows.replaceChildren(...all.slice(0,q?40:12).map(x=>h('div',{class:'frow'},foodRow(x,k),
       mine.has(x)?h('button',{class:'forget',text:'Forget',onclick:()=>{const i=S.foods.indexOf(x);S.foods.splice(i,1);save();foodPage(k);toast(x.n+' forgotten','Undo',()=>{S.foods.splice(i,0,x);save();if(view&&view.type==='food')foodPage(k)})}}):null)),
       all.length?'':h('p',{text:'Not in the list. Add it below with its calories.'}));if(q){nm.value=fq.trim()}};
   const nm=h('input',{class:'field',maxlength:60,'aria-label':'Food name',placeholder:'Name'}),cal=h('input',{class:'field',type:'number',inputmode:'numeric',min:1,max:5000,'aria-label':'Calories',placeholder:'Calories'});
@@ -957,8 +1027,8 @@ function foodPage(k){
   open({type:'food',id:k},h('div',{class:'topbar'},h('button',{text:'Back',onclick:close}),h('b',{text:`${kcal(eaten(k))} ${k===dkey()?'today':'that day'}`})),
     h('div',{class:'inner'},h('h1',{class:'ptitle',text:'Food'}),h('div',{style:'margin-bottom:18px'},choices('two plainopts',MEALS.map((m,i)=>[i,m]),fmeal,v=>{fmeal=v;foodPage(k)})),
       now.length?h('div',{style:'margin-bottom:22px'},now.map(f=>h('div',{class:'lineset'},h('div',null,h('b',{text:f.n}),h('small',{text:(f.p?f.p+(f.q>1?' × '+f.q:'')+', ':'')+kcal(f.c*f.q)})),h('div',{class:'step'},h('button',{text:'−','aria-label':'Less '+f.n,onclick:qty(f,-1)}),h('output',{text:f.q,style:'min-width:28px'}),h('button',{text:'+','aria-label':'More '+f.n,disabled:f.q>=50,onclick:qty(f,1)}))))):null,
-      find,rows,h('h2',{style:'margin:26px 0 10px',text:'Add your own'}),h('div',{class:'pair',style:'grid-template-columns:1.6fr 1fr;margin-bottom:10px'},nm,cal),h('button',{class:'ghost wide',text:'Add and remember it',onclick:own}),
-      h('p',{class:'small',text:'Calories in the list are rough guides for a usual serving. Home cooking and restaurants differ, so use the number on the packet when there is one.'})));
+      N?scanBox(k):null,find,rows,h('h2',{style:'margin:26px 0 10px',text:'Add your own'}),h('div',{class:'pair',style:'grid-template-columns:1.6fr 1fr;margin-bottom:10px'},nm,cal),h('button',{class:'ghost wide',text:'Add and remember it',onclick:own}),
+      h('p',{class:'small',text:'Calories are rough guides for a usual serving. A photo shows what the food is, not how much, so check the amount. Home cooking and restaurants differ, so use the number on the packet when there is one.'})));
 }
 
 /* ---------- body ---------- */
@@ -1095,7 +1165,7 @@ function ring(c){
     dots+=`<g transform="translate(${x} ${y})"><g class="pop" style="--i:${i}"><circle r="${now?11:p||e||f?9:5.500}" fill="${p?'var(--p)':f?'var(--f)':e?'none':now?'var(--ink)':'var(--rule)'}" ${e?'stroke="var(--p)" stroke-width="2.500" stroke-dasharray="4 3"':''}/></g></g>`;
   }
   const e=h('div',{class:'ring2'});
-  e.innerHTML=`<svg viewBox="0 0 300 300" aria-hidden="true">${dots}</svg><b class="pulse" style="${here}"></b><b class="nap breathe">${NAPPER}</b>`;
+  e.innerHTML=`<svg viewBox="0 0 300 300" aria-hidden="true">${dots}</svg><b class="pulse" style="${here}"></b>${look()==='cats'?`<b class="nap breathe">${NAPPER}</b>`:''}`;
   e.append(h('div',{class:'mid'},h('b',{text:say[0]}),h('span',{text:say[1]})));return e;
 }
 let cday='',cmon='',setup=null;
@@ -1202,7 +1272,7 @@ function settings(){
   const link=hc(),A=S.alarms,r=S.rem,flip=k=>()=>A[k].on=!A[k].on;
   const step=(k,by,lo,hi,label,unit,show=num)=>h('div',{class:'lineset'},h('div',null,h('b',{text:label}),h('small',{style:'display:block;color:var(--soft)',text:unit})),h('div',{class:'step'},
     h('button',{text:'−','aria-label':'Less '+label.toLowerCase(),onclick:()=>ch(()=>S.targets[k]=Math.max(lo,S.targets[k]-by))}),h('output',{text:show(S.targets[k])}),h('button',{text:'+','aria-label':'More '+label.toLowerCase(),onclick:()=>ch(()=>S.targets[k]=Math.min(hi,S.targets[k]+by))})));
-  const swatch={winter:['#34507f',SHAPES.flake()],spring:['#cfe6b0',SHAPES.blossom('#f9b6cb')],summer:['#7fd3d0',sunny],monsoon:['#8fb5b9',CLOUD('#e6eff0')],autumn:['#f2a33a',SHAPES.maple('#b5402a')],fruit:['#c9dfec',SHAPES.straw()],cats:['#fff8e3',cat('#f39a4e',{face:'great'})],bows:['#fbdde6',BOW],felt:['#1f5c55','<svg viewBox="0 0 64 54"><path d="M12 12h38v36H12z" fill="#ffd84d" transform="rotate(-4 32 30)"/><circle cx="31" cy="11" r="5" fill="#e0446b"/></svg>']};
+  const swatch={...Object.fromEntries(Object.entries(PHOTO).map(([k,n])=>[k,['#889',`<img src="season/${n}.webp" alt="">`]])),fruit:['#c9dfec',SHAPES.straw()],cats:['#fff8e3',cat('#f39a4e',{face:'great'})],bows:['#fbdde6',BOW],felt:['#1f5c55','<svg viewBox="0 0 64 54"><path d="M12 12h38v36H12z" fill="#ffd84d" transform="rotate(-4 32 30)"/><circle cx="31" cy="11" r="5" fill="#e0446b"/></svg>']};
   return[h('div',{class:'head'},h('h1',{text:'Settings'}),art()),
     h('section',{class:'panel tie'},h('h2',{style:'margin-bottom:12px',text:'Design'}),
       (()=>{const i=h('i',{class:'four4'});i.innerHTML=['winter','spring','summer','monsoon','autumn'].map(k=>`<b style="background:${swatch[k][0]}">${swatch[k][1]}</b>`).join('');
@@ -1214,6 +1284,8 @@ function settings(){
     h('section',{class:'panel'},h('h2',{style:'margin-bottom:12px',text:'Your targets'}),
       step('ml',250,500,6000,'Water','a day',litres),step('s',500,1000,50000,'Steps','a day'),step('c',50,1200,5000,'Food','kcal a day'),step('g',1,1,7,'Gym','visits a week'),
       null),
+    N?h('section',{class:'panel'},h('h2',{style:'margin-bottom:8px',text:'Temperature'}),h('p',{text:sky1().place?'Showing '+(sky1().near?'the weather near you':sky1().place)+' on Today.':'Show the weather where you are at the top of Today.'}),h('button',{class:'ghost',text:sky1().place?'Change place':'Choose a place',onclick:placePage})):null,
+    N&&N.scanReady()?h('section',{class:'panel'},h('h2',{style:'margin-bottom:8px',text:'Food scanner'}),h('p',{text:'Ready. It uses 55 MB of this phone’s storage.'}),h('button',{class:'ghost',text:'Remove it',onclick:()=>{N.scanRemove();keep()}})):null,
     N?h('section',{class:'panel'},h('h2',{style:'margin-bottom:8px',text:'Where steps come from'}),
       link==='none'?h('p',{text:'Connecting Samsung Health needs Android 14 or newer. This phone can count steps itself.'}):
         h('div',{class:'lineset'},h('div',null,h('b',{text:'Samsung Health'}),h('small',{text:'Also Google Fit, Fitbit and others, through Health Connect. The app only reads your steps.'})),sw(link==='on','Samsung Health',()=>{if(link==='on'){N.disconnectHealth();keep()}else N.connectHealth()})),
@@ -1235,7 +1307,7 @@ function settings(){
       h('button',{class:'ghost',text:'Add to home screen',onclick:()=>N.addWidget()})):null,
     N?updateBox(true):null,
     h('section',{class:'panel'},h('h2',{text:'Backup',style:'margin-bottom:8px'}),
-      h('p',{text:'Everything stays on this phone and is never uploaded. Save a backup file before you change phones or remove the app. Keep that file private, because anyone who opens it can read it.'}),
+      h('p',{text:'Everything you log stays on this phone and is never uploaded. Save a backup file before you change phones or remove the app. Keep that file private, because anyone who opens it can read it.'}),
       h('div',{class:'btns'},h('button',{class:'ghost',text:'Save a backup',onclick:backup}),h('button',{class:'ghost',text:'Restore a backup',onclick:()=>$('restore').click()})))];
 }
 function clock(t){let[a,b]=t.split(':');a=+a;return(a%12||12)+':'+b+(a<12?' am':' pm')}
@@ -1364,10 +1436,11 @@ window.goBack=()=>{
   return false;
 };
 window.healthIn=()=>{const old=JSON.stringify(health);readSteps();if(tab==='Today')paintSteps();if((JSON.stringify(health)!==old||tab==='Settings')&&!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
-window.resumed=()=>{if(dressed!==look()||$('sky')&&document.documentElement.dataset.month!=new Date().getMonth()+1)dress();takeWater();readSteps();if(!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
+window.resumed=()=>{if(N)N.pullWeather();if(dressed!==look()||$('sky')&&document.documentElement.dataset.month!=new Date().getMonth()+1)dress();takeWater();readSteps();if(!view&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 setInterval(()=>{if(tab==='Today'&&!view&&!document.hidden&&N){readSteps();paintSteps()}},5000);
 setInterval(()=>{if(!document.hidden&&hc()==='on')N.pullHealth()},60000);
+setInterval(()=>{if(!document.hidden&&N)N.pullWeather()},3e5);
 let w=innerWidth,tall=innerHeight;addEventListener('resize',()=>{
   if(innerWidth!==w)tall=0;tall=Math.max(tall,innerHeight);
   const typing=innerHeight<tall-150;document.body.classList.toggle('typing',typing); // the keyboard is up
@@ -1375,7 +1448,7 @@ let w=innerWidth,tall=innerHeight;addEventListener('resize',()=>{
   if(innerWidth!==w){w=innerWidth;if(!view)draw()}});
 $('fab').onclick=()=>form();
 S.days=cleanDays(S.days);S.cycle=cleanCycle(S.cycle);refreshCycle();
-dress();takeWater();readSteps();draw();if(N)N.checkUpdate(true);
+dress();takeWater();readSteps();draw();if(N){N.checkUpdate(true);N.pullWeather();scanDone()}
 </script>
 </body>
 </html>

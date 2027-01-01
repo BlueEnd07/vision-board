@@ -7,15 +7,18 @@
   <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH"/>
-  <!-- Only for fetching updates from GitHub. -->
+  <!-- For updates and the food scanner from GitHub, and the temperature from Open-Meteo once a place is chosen. -->
   <uses-permission android:name="android.permission.INTERNET"/>
+  <!-- A rough position only, and only if the user taps Use my location. -->
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <uses-feature android:name="android.hardware.location" android:required="false"/>
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <uses-permission android:name="android.permission.health.READ_STEPS"/>
   <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"/>
   <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false"/>
   <!-- allowBackup is off so nothing logged is copied to a Google account. People save their own backup file in Settings. -->
   <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
-      android:allowBackup="false" android:theme="@style/App" android:supportsRtl="true">
+      android:allowBackup="false" android:extractNativeLibs="true" android:theme="@style/App" android:supportsRtl="true">
     <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
         android:windowSoftInputMode="adjustResize"
         android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale">
@@ -40,6 +43,7 @@
         <action android:name="android.intent.action.TIME_SET"/>
       </intent-filter>
     </receiver>
+    <provider android:name=".ShotProvider" android:authorities="app.visionboard.shot" android:exported="false" android:grantUriPermissions="true"/>
     <receiver android:name=".Updater" android:exported="false"/>
     <service android:name=".StepService" android:exported="false" android:foregroundServiceType="health"/>
     <receiver android:name=".BoardWidget" android:exported="false" android:label="@string/widget_name">

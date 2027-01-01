@@ -56,7 +56,7 @@ public final class Updater extends BroadcastReceiver {
         }).start();
     }
 
-    private static void fetch(String name, OutputStream to, int max, IntConsumer progress) throws IOException {
+    static void fetch(String name, OutputStream to, int max, IntConsumer progress) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(BASE + name).openConnection();
         h.setConnectTimeout(15000); h.setReadTimeout(20000); h.setUseCaches(false); h.setRequestProperty("User-Agent", "vision-board-app");
         try {
