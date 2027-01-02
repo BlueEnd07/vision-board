@@ -8,14 +8,14 @@ import android.text.TextUtils;
 import java.util.*;
 import org.json.*;
 
-/** Schedules and shows the six alarms. */
+/** Schedules and shows the alarms. */
 public class ReminderReceiver extends BroadcastReceiver {
     static final String FIRE = "app.visionboard.FIRE", DRINK = "app.visionboard.DRINK", CHANNEL = "goals", RING = "ring";
-    static final String[] KINDS = {"goals", "water", "gym", "steps", "journal", "cycle"};
+    static final String[] KINDS = {"goals", "water", "gym", "steps", "journal", "cycle", "protein"};
 
     @Override public void onReceive(Context c, Intent i) {
         if (DRINK.equals(i.getAction())) {
-            Store.drink(c); c.getSystemService(NotificationManager.class).cancel(id("water")); return;
+            Store.drink(c); BoardWidget.refresh(c); c.getSystemService(NotificationManager.class).cancel(id("water")); return;
         }
         if (FIRE.equals(i.getAction())) {
             String kind = i.getStringExtra("kind");
@@ -143,6 +143,11 @@ public class ReminderReceiver extends BroadcastReceiver {
                 title = String.format(Locale.ENGLISH, "%,d steps so far", n);
                 text = n >= goal ? "You reached your goal today." : String.format(Locale.ENGLISH, "%,d more to reach %,d.", goal - n, goal); break;
             }
+            case "protein": {
+                int n = Store.protein(log), goal = Store.target(board, "pr", 60);
+                if (n >= goal && !test) return;
+                title = n + " of " + goal + " g of protein so far"; text = n >= goal ? "You reached your goal today." : goal - n + " g more to reach your goal."; break;
+            }
             case "cycle": {
                 String d = s == null ? "" : s.optString("next");
                 long left = d.isEmpty() ? -1 : java.time.temporal.ChronoUnit.DAYS.between(java.time.LocalDate.now(), java.time.LocalDate.parse(d));
@@ -157,7 +162,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             }
         }
         boolean loud = s != null && s.optBoolean("ring");
-        PendingIntent open = PendingIntent.getActivity(c, id(kind), new Intent(c, MainActivity.class).putExtra("tab", kind.equals("goals") ? "Board" : kind.equals("cycle") ? "Cycle" : "Today"),
+        PendingIntent open = PendingIntent.getActivity(c, id(kind), new Intent(c, MainActivity.class).putExtra("tab", kind.equals("goals") ? "Board" : kind.equals("cycle") ? "Cycle" : kind.equals("protein") ? "Food" : "Today"),
             PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification.Builder b = new Notification.Builder(c, loud ? RING : CHANNEL)
             .setSmallIcon(R.drawable.ic_pin).setColor(0xFF1F6F7A).setContentTitle(title).setContentText(text)

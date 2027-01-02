@@ -84,6 +84,13 @@ final class Store {
     /** Version 3 counted glasses (w); one glass is 250 ml. */
     static int ml(JSONObject o) { return o == null ? 0 : o.optInt("ml") + o.optInt("w") * 250; }
 
+    /** Grams of protein in what was eaten; r is grams in one serving and q is how many. */
+    static int protein(JSONObject log) {
+        JSONArray f = log.optJSONArray("f"); int n = 0;
+        for (int i = 0; f != null && i < f.length(); i++) { JSONObject x = f.optJSONObject(i); if (x != null) n += x.optInt("r") * x.optInt("q", 1); }
+        return n;
+    }
+
     static String litres(int ml) { return new java.text.DecimalFormat("0.##", new java.text.DecimalFormatSymbols(Locale.ENGLISH)).format(ml / 1000.0) + " L"; }
 
     private static android.content.SharedPreferences water(Context c) { return c.getSharedPreferences("water", Context.MODE_PRIVATE); }

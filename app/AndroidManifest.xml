@@ -46,6 +46,10 @@
     <provider android:name=".ShotProvider" android:authorities="app.visionboard.shot" android:exported="false" android:grantUriPermissions="true"/>
     <receiver android:name=".Updater" android:exported="false"/>
     <service android:name=".StepService" android:exported="false" android:foregroundServiceType="health"/>
+    <receiver android:name=".PosterWidget" android:exported="false" android:label="@string/poster_name">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/poster"/>
+    </receiver>
     <receiver android:name=".BoardWidget" android:exported="false" android:label="@string/widget_name">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>

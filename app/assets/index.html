@@ -342,8 +342,11 @@ th:first-child,td:first-child{text-align:left}
 .from{display:block;margin-bottom:12px;color:var(--soft);font-size:.95rem}
 
 /* food and body */
-:root{--k:#b0492f;--b:#1f7a8c}
-.big small{font-size:1.1rem;font-weight:600;font-stretch:100%}.track.food i{background:var(--k)}
+:root{--k:#b0492f;--b:#1f7a8c;--pn:#7353a8}
+.big small{font-size:1.1rem;font-weight:600;font-stretch:100%}.track.food i{background:var(--k)}.track.pro i{background:var(--pn)}.cardhead h3,.panel h3{font-size:1.05rem;margin:0}
+.posterbox{margin-bottom:22px;background:var(--paper,#fff);border:var(--edge);border-radius:var(--round);overflow:hidden}.posterbox .alarmline{margin:0 16px 12px}
+.poster{display:flex;align-items:center;gap:16px;width:100%;padding:10px;text-align:left}.poster img{flex:none;width:104px;height:104px;object-fit:cover;border-radius:12px}.poster span{flex:1;display:block}.poster b{font-size:1.15rem;line-height:1.25}.poster .track{margin:10px 6px 0 0}.poster .track i{background:var(--pn)}
+.looks.arts i{height:auto}.looks.arts img{height:auto;aspect-ratio:1}.need b{display:block;font-size:1.25rem}.need{padding:10px 6px!important}
 .meal b{display:flex;justify-content:space-between;gap:12px}.meal>span{color:var(--soft)}
 .ptitle{font-size:2.5rem;margin:8px 0 16px}
 .frow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule)}
@@ -445,7 +448,7 @@ function clean(g){
     photo:'',done:!!g.done,doneAt:g.done&&/^\d{4}-\d\d-\d\d$/.test(g.doneAt)?g.doneAt:''};
 }
 const ALARMS=()=>({water:{on:true,every:2,from:'09:00',to:'21:00',ring:false},gym:{on:true,days:[2,4,6],time:'18:00',ring:false},
-  steps:{on:true,time:'19:00',ring:false},journal:{on:true,time:'21:30',ring:false},cycle:{on:true,before:2,time:'09:00',ring:false}});
+  steps:{on:true,time:'19:00',ring:false},journal:{on:true,time:'21:30',ring:false},cycle:{on:true,before:2,time:'09:00',ring:false},protein:{on:false,time:'20:00',ring:false}});
 const TIME=/^([01]\d|2[0-3]):[0-5]\d$/,int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d;
 function cleanAlarms(a){
   const out=ALARMS();
@@ -461,9 +464,12 @@ const MEALS=['Breakfast','Lunch','Snack','Dinner'];
 const SIZES={kg:['Weight','kg',20,350],wa:['Waist','cm',30,250],ch:['Chest','cm',30,250],hi:['Hips','cm',30,250]};
 const tenth=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?Math.round(v*10)/10:0;
 const cleanBody=b=>({h:tenth(b&&b.h,80,250),ft:!!(b&&b.ft)});
-const cleanFood=f=>f&&typeof f.n==='string'&&f.n.trim()&&int(f.c,1,5000,0)?{n:f.n.trim().slice(0,60),p:typeof f.p==='string'?f.p.slice(0,40):'',c:f.c}:null;
+const cleanFood=f=>f&&typeof f.n==='string'&&f.n.trim()&&int(f.c,1,5000,0)?{n:f.n.trim().slice(0,60),p:typeof f.p==='string'?f.p.slice(0,40):'',c:f.c,...(int(f.r,0,300,-1)<0?{}:{r:f.r})}:null; // r is grams of protein, left out when nobody knows it
 const cleanFoods=a=>(Array.isArray(a)?a:[]).map(cleanFood).filter(Boolean).slice(0,300);
-const cleanTargets=t=>({c:int(t&&t.c,1200,5000,2000),ml:int(t&&t.ml,500,6000,int(t&&t.w,2,16,8)*250),s:int(t&&t.s,1000,50000,8000),g:int(t&&t.g,1,7,3)});
+const cleanTargets=t=>({c:int(t&&t.c,1200,5000,2000),ml:int(t&&t.ml,500,6000,int(t&&t.w,2,16,8)*250),s:int(t&&t.s,1000,50000,8000),g:int(t&&t.g,1,7,3),pr:int(t&&t.pr,20,300,60)});
+/* the home screen picture: which of our posters to use, the user's own pictures, and whether it also sits on Today */
+const ART={protein:'Protein',water:'Water',gym:'Gym',steps:'Steps',read:'Reading',rest:'All done'};
+const cleanPoster=p=>({on:p&&Array.isArray(p.on)?Object.keys(ART).filter(k=>p.on.includes(k)):Object.keys(ART),own:(p&&Array.isArray(p.own)?p.own:[]).filter(n=>typeof n==='string'&&/^[a-z0-9]{1,40}\.jpg$/.test(n)).slice(0,12),today:!(p&&p.today===false)});
 function cleanDays(d){
   const out={};if(d&&typeof d==='object')for(const k of Object.keys(d))if(/^20\d\d-\d\d-\d\d$/.test(k)&&d[k]&&typeof d[k]==='object'){
     const x=d[k],o={};const ml=int(x.ml,1,15000,0)+int(x.w,1,50,0)*250;if(ml)o.ml=ml; // older versions counted 250 ml glasses
@@ -478,7 +484,7 @@ function cleanDays(d){
 const cleanCycle=c=>({on:!!(c&&c.on),len:int(c&&c.len,15,60,28),dur:int(c&&c.dur,1,10,5),own:!!(c&&c.own),next:''});
 let S={goals:[],rem:{freq:'weekly',day:1,time:'09:00'},days:{},look:'season',cover:''};
 try{const r=JSON.parse((N?N.load():ls.get('vb2'))||'null');if(r&&Array.isArray(r.goals))S=Object.assign(S,r)}catch(e){}
-S.alarms=cleanAlarms(S.alarms);S.targets=cleanTargets(S.targets);S.body=cleanBody(S.body);S.foods=cleanFoods(S.foods);if(S.v!==5){S.look='season';S.v=5} // the seasons show once; every other design is still in Settings
+S.alarms=cleanAlarms(S.alarms);S.targets=cleanTargets(S.targets);S.body=cleanBody(S.body);S.foods=cleanFoods(S.foods);S.poster=cleanPoster(S.poster);if(S.v!==5){S.look='season';S.v=5} // the seasons show once; every other design is still in Settings
 if(S.look!=='season'&&!LOOKS[S.look])S.look='season';
 
 if(!N&&!S.goals.length)try{S.goals=(JSON.parse(ls.get('vb'))||[]).map(clean).filter(Boolean)}catch(e){}
@@ -495,7 +501,7 @@ function save(){
   if(!ok)toast('Your change was not saved. Free some space on your phone and try again.');
   return ok;
 }
-if(N)N.prune(JSON.stringify([S.cover,...S.goals.map(g=>g.photo)].filter(Boolean)));
+if(N)N.prune(JSON.stringify([S.cover,...S.poster.own,...S.goals.map(g=>g.photo)].filter(Boolean)));
 
 const nowKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const monthName=d=>MONTHS[+d.slice(5,7)-1];
@@ -700,7 +706,8 @@ function draw(){
   seen.disconnect();document.querySelectorAll('.comic,.scape,.panel,.note,.art').forEach(e=>seen.observe(e));
 }
 const seen=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('off',!x.isIntersecting)),{rootMargin:'60px'}); // nothing moves while it is off the screen
-function openTab(t){flush();if(view)close();tab=t;day=cday=cmon='';entering=true;draw();scrollTo(0,0)}
+const openFood=()=>{fmeal=mealNow();fq='';shot=null;foodPage(dkey())};
+function openTab(t){if(t==='Food'){openTab('Today');openFood();return}flush();if(view)close();tab=t;day=cday=cmon='';entering=true;draw();scrollTo(0,0)}
 function setDone(g,v){
   g.done=v;g.doneAt=v?dkey():'';stamped=v?g.id:'';save();draw();
   if(v)toast('Done: '+g.t,'Undo',()=>{g.done=false;save();draw();if(view&&view.id===g.id)detail(g.id)});
@@ -782,7 +789,7 @@ function today(){
   const go=n=>{flush();const t=shift(k,n);day=t===dkey()?'':t;draw()};
   return[cover(),h('div',{class:'head'},h('h1',{text:isToday?'Today':DAYS[toDate(k).getDay()]})),
     h('div',{class:'daynav'},h('button',{class:'prev','aria-label':'Day before',onclick:()=>go(-1)}),h('span',{text:niceDay(k)}),h('button',{class:'next','aria-label':'Day after',disabled:isToday,onclick:()=>go(1)})),
-    N?updateBox(false):null,scene(k),
+    N?updateBox(false):null,scene(k),posterCard(k),
     h('section',{class:'panel'},h('div',{class:'cardhead'},h('h2',{text:'Water'}),h('span',{text:'Goal '+litres(T.ml)})),tank(ml,T.ml),
       h('div',{class:'pour'},h('button',{class:'ghost',text:'−','aria-label':'Take away 250 ml',disabled:!ml,onclick:()=>pour(-250)}),[[250,'250 ml'],[500,'500 ml'],[1000,'1 L']].map(([n,t])=>h('button',{class:'solid',text:t,'aria-label':'Add '+t,onclick:()=>pour(n)}))),
       alarmLine('water')),
@@ -806,182 +813,185 @@ function today(){
 
 /* ---------- food ---------- */
 /* name, amount, about how many calories */
-const FOODS=`Roti or chapati|1 piece|110
-Roti with ghee|1 piece|150
-Plain paratha|1 piece|200
-Aloo paratha|1 piece|290
-Puri|1 piece|100
-Naan|1 piece|270
-Rice, cooked|1 cup|205
-Jeera rice|1 cup|260
-Lemon rice|1 cup|270
-Curd rice|1 bowl|270
-Veg biryani|1 plate|450
-Chicken biryani|1 plate|600
-Khichdi|1 bowl|220
-Idli|1 piece|60
-Plain dosa|1 piece|135
-Masala dosa|1 piece|330
-Uttapam|1 piece|210
-Medu vada|1 piece|140
-Upma|1 bowl|250
-Poha|1 bowl|250
-Pongal|1 bowl|300
-Sambar|1 bowl|130
-Rasam|1 bowl|50
-Coconut chutney|2 spoons|80
-Dal|1 bowl|180
-Dal makhani|1 bowl|280
-Rajma|1 bowl|220
-Chole|1 bowl|270
-Paneer butter masala|1 bowl|380
-Palak paneer|1 bowl|280
-Paneer|100 g|290
-Mixed veg curry|1 bowl|150
-Aloo gobi|1 bowl|160
-Boiled egg|1 piece|78
-Omelette|2 eggs|190
-Egg curry|1 bowl|220
-Chicken curry|1 bowl|300
-Butter chicken|1 bowl|430
-Tandoori chicken|2 pieces|260
-Grilled chicken|100 g|165
-Fish curry|1 bowl|250
-Fried fish|1 piece|200
-Curd|1 cup|150
-Milk|1 glass|155
-Tea with milk and sugar|1 cup|90
-Coffee with milk and sugar|1 cup|90
-Black coffee|1 cup|5
-Green tea|1 cup|2
-Sweet lassi|1 glass|220
-Buttermilk|1 glass|40
-Coconut water|1 glass|45
-Fruit juice|1 glass|115
-Cola|330 ml can|140
-Banana|1 piece|105
-Apple|1 piece|95
-Mango|1 piece|200
-Orange|1 piece|62
-Papaya|1 cup|60
-Watermelon|1 cup|46
-Grapes|1 cup|104
-Guava|1 piece|65
-Pomegranate|half|115
-Bread|1 slice|75
-Butter|1 teaspoon|35
-Ghee|1 teaspoon|42
-Peanut butter|1 tablespoon|95
-Sugar|1 teaspoon|16
-Oats|1 bowl|160
-Cornflakes with milk|1 bowl|230
-Cheese|1 slice|65
-Samosa|1 piece|260
-Pakora|4 pieces|200
-Vada pav|1 piece|290
-Pav bhaji|1 plate|400
-Pani puri|6 pieces|180
-Bhel puri|1 plate|200
-Veg momos|6 pieces|210
-Instant noodles|1 packet|310
-Veg fried rice|1 plate|420
-Pizza|1 slice|270
-Veg burger|1 piece|350
-Chicken burger|1 piece|430
-French fries|medium|320
-Veg sandwich|1 piece|250
-Salad|1 bowl|50
-Sprouts|1 bowl|100
-Almonds|10|70
-Peanuts|1 handful|170
-Biscuits|2|90
-Chips|small packet|160
-Chocolate|small bar|210
-Gulab jamun|1 piece|150
-Jalebi|1 piece|150
-Ladoo|1 piece|185
-Kheer|1 bowl|235
-Ice cream|1 scoop|140
-Whey protein|1 scoop|120
-Chole bhature|1 plate|450
-Kadai paneer|1 bowl|340
-Paneer tikka|6 pieces|260
-Veg pulao|1 cup|250
-Bisi bele bath|1 bowl|330
-Indian thali|1 plate|750
-Thepla|1 piece|120
-Dhokla|3 pieces|160
-Kathi roll|1 piece|350
-Appam|1 piece|120
-Puttu|1 piece|250
-Bonda|2 pieces|200
-Bhindi fry|1 bowl|140
-Baingan bharta|1 bowl|150
-Kadhi|1 bowl|170
-Papad|1 piece|45
-Raita|1 bowl|90
-Gobi manchurian|1 bowl|280
-Hakka noodles|1 plate|400
-Spring roll|2 pieces|220
-Chilli chicken|1 bowl|320
-Chicken 65|1 bowl|330
-Mutton curry|1 bowl|350
-Seekh kebab|2 pieces|220
-Fried chicken|2 pieces|490
-Prawn curry|1 bowl|230
-Fried egg|1 piece|92
-Scrambled eggs|2 eggs|200
-Steak|1 piece|420
-Rasgulla|1 piece|125
-Ras malai|1 piece|180
-Kaju katli|1 piece|60
-Mysore pak|1 piece|190
-Carrot halwa|1 bowl|280
-Puran poli|1 piece|290
-Kulfi|1 piece|170
-Murukku|3 pieces|150
-Namkeen|1 handful|160
-Pasta|1 plate|400
-Lasagne|1 piece|370
-Ramen|1 bowl|450
-Sushi|6 pieces|280
-Soup|1 bowl|120
-Hot dog|1 piece|290
-Wrap|1 piece|350
-Tacos|2 pieces|340
-Falafel|4 pieces|230
-Hummus|4 spoons|150
-Pancakes|2 pieces|230
-Waffle|1 piece|290
-French toast|2 pieces|300
-Croissant|1 piece|235
-Doughnut|1 piece|260
-Cake|1 slice|340
-Brownie|1 piece|240
-Muffin|1 piece|350
-Cookies|2 pieces|150
-Popcorn|1 bowl|120
-Milkshake|1 glass|350
-Smoothie|1 glass|190
-Cold coffee|1 glass|220
-Pineapple|1 cup|82
-Strawberries|1 cup|50
-Kiwi|1 piece|45
-Pear|1 piece|100
-Dates|3 pieces|70
-Cashews|10 pieces|90
-Walnuts|1 handful|185
-Avocado|half|160
-Corn|1 cob|95
-Cucumber|1 cup|16
-Carrot|1 piece|25
-Tomato|1 piece|22
-Boiled potato|1 piece|130
-Sweet potato|1 piece|115
-Fruit bowl|1 bowl|120`.split('\n').map(x=>{const[n,p,c]=x.split('|');return{n,p,c:+c}});
+const FOODS=`Roti or chapati|1 piece|110|3
+Roti with ghee|1 piece|150|3
+Plain paratha|1 piece|200|4
+Aloo paratha|1 piece|290|6
+Puri|1 piece|100|2
+Naan|1 piece|270|8
+Rice, cooked|1 cup|205|4
+Jeera rice|1 cup|260|4
+Lemon rice|1 cup|270|5
+Curd rice|1 bowl|270|7
+Veg biryani|1 plate|450|10
+Chicken biryani|1 plate|600|28
+Khichdi|1 bowl|220|8
+Idli|1 piece|60|2
+Plain dosa|1 piece|135|3
+Masala dosa|1 piece|330|6
+Uttapam|1 piece|210|5
+Medu vada|1 piece|140|4
+Upma|1 bowl|250|6
+Poha|1 bowl|250|5
+Pongal|1 bowl|300|8
+Sambar|1 bowl|130|6
+Rasam|1 bowl|50|2
+Coconut chutney|2 spoons|80|1
+Dal|1 bowl|180|10
+Dal makhani|1 bowl|280|12
+Rajma|1 bowl|220|11
+Chole|1 bowl|270|12
+Paneer butter masala|1 bowl|380|14
+Palak paneer|1 bowl|280|14
+Paneer|100 g|290|18
+Mixed veg curry|1 bowl|150|4
+Aloo gobi|1 bowl|160|4
+Boiled egg|1 piece|78|6
+Omelette|2 eggs|190|13
+Egg curry|1 bowl|220|13
+Chicken curry|1 bowl|300|25
+Butter chicken|1 bowl|430|27
+Tandoori chicken|2 pieces|260|26
+Grilled chicken|100 g|165|31
+Fish curry|1 bowl|250|24
+Fried fish|1 piece|200|20
+Curd|1 cup|150|8
+Milk|1 glass|155|8
+Tea with milk and sugar|1 cup|90|2
+Coffee with milk and sugar|1 cup|90|2
+Black coffee|1 cup|5|0
+Green tea|1 cup|2|0
+Sweet lassi|1 glass|220|7
+Buttermilk|1 glass|40|2
+Coconut water|1 glass|45|0
+Fruit juice|1 glass|115|1
+Cola|330 ml can|140|0
+Banana|1 piece|105|1
+Apple|1 piece|95|0
+Mango|1 piece|200|1
+Orange|1 piece|62|1
+Papaya|1 cup|60|1
+Watermelon|1 cup|46|1
+Grapes|1 cup|104|1
+Guava|1 piece|65|3
+Pomegranate|half|115|2
+Bread|1 slice|75|3
+Butter|1 teaspoon|35|0
+Ghee|1 teaspoon|42|0
+Peanut butter|1 tablespoon|95|4
+Sugar|1 teaspoon|16|0
+Oats|1 bowl|160|5
+Cornflakes with milk|1 bowl|230|7
+Cheese|1 slice|65|4
+Samosa|1 piece|260|4
+Pakora|4 pieces|200|5
+Vada pav|1 piece|290|6
+Pav bhaji|1 plate|400|10
+Pani puri|6 pieces|180|4
+Bhel puri|1 plate|200|6
+Veg momos|6 pieces|210|7
+Instant noodles|1 packet|310|7
+Veg fried rice|1 plate|420|9
+Pizza|1 slice|270|12
+Veg burger|1 piece|350|15
+Chicken burger|1 piece|430|20
+French fries|medium|320|4
+Veg sandwich|1 piece|250|9
+Salad|1 bowl|50|2
+Sprouts|1 bowl|100|9
+Almonds|10|70|3
+Peanuts|1 handful|170|7
+Biscuits|2|90|1
+Chips|small packet|160|2
+Chocolate|small bar|210|3
+Gulab jamun|1 piece|150|2
+Jalebi|1 piece|150|1
+Ladoo|1 piece|185|3
+Kheer|1 bowl|235|6
+Ice cream|1 scoop|140|2
+Whey protein|1 scoop|120|24
+Chole bhature|1 plate|450|12
+Kadai paneer|1 bowl|340|15
+Paneer tikka|6 pieces|260|15
+Veg pulao|1 cup|250|6
+Bisi bele bath|1 bowl|330|9
+Indian thali|1 plate|750|22
+Thepla|1 piece|120|3
+Dhokla|3 pieces|160|6
+Kathi roll|1 piece|350|13
+Appam|1 piece|120|2
+Puttu|1 piece|250|4
+Bonda|2 pieces|200|4
+Bhindi fry|1 bowl|140|3
+Baingan bharta|1 bowl|150|4
+Kadhi|1 bowl|170|5
+Papad|1 piece|45|3
+Raita|1 bowl|90|4
+Gobi manchurian|1 bowl|280|7
+Hakka noodles|1 plate|400|10
+Spring roll|2 pieces|220|4
+Chilli chicken|1 bowl|320|22
+Chicken 65|1 bowl|330|25
+Mutton curry|1 bowl|350|26
+Seekh kebab|2 pieces|220|16
+Fried chicken|2 pieces|490|32
+Prawn curry|1 bowl|230|24
+Fried egg|1 piece|92|6
+Scrambled eggs|2 eggs|200|14
+Steak|1 piece|420|40
+Rasgulla|1 piece|125|4
+Ras malai|1 piece|180|6
+Kaju katli|1 piece|60|1
+Mysore pak|1 piece|190|2
+Carrot halwa|1 bowl|280|4
+Puran poli|1 piece|290|7
+Kulfi|1 piece|170|4
+Murukku|3 pieces|150|3
+Namkeen|1 handful|160|4
+Pasta|1 plate|400|13
+Lasagne|1 piece|370|22
+Ramen|1 bowl|450|18
+Sushi|6 pieces|280|9
+Soup|1 bowl|120|7
+Hot dog|1 piece|290|10
+Wrap|1 piece|350|17
+Tacos|2 pieces|340|20
+Falafel|4 pieces|230|9
+Hummus|4 spoons|150|5
+Pancakes|2 pieces|230|6
+Waffle|1 piece|290|6
+French toast|2 pieces|300|8
+Croissant|1 piece|235|5
+Doughnut|1 piece|260|3
+Cake|1 slice|340|4
+Brownie|1 piece|240|3
+Muffin|1 piece|350|5
+Cookies|2 pieces|150|2
+Popcorn|1 bowl|120|3
+Milkshake|1 glass|350|10
+Smoothie|1 glass|190|4
+Cold coffee|1 glass|220|7
+Pineapple|1 cup|82|1
+Strawberries|1 cup|50|1
+Kiwi|1 piece|45|1
+Pear|1 piece|100|1
+Dates|3 pieces|70|1
+Cashews|10 pieces|90|3
+Walnuts|1 handful|185|4
+Avocado|half|160|2
+Corn|1 cob|95|3
+Cucumber|1 cup|16|1
+Carrot|1 piece|25|1
+Tomato|1 piece|22|1
+Boiled potato|1 piece|130|3
+Sweet potato|1 piece|115|2
+Fruit bowl|1 bowl|120|2`.split('\n').map(x=>{const[n,p,c,r]=x.split('|');return{n,p,c:+c,r:+r}});
 const eaten=k=>(D(k).f||[]).reduce((a,f)=>a+f.c*f.q,0),kcal=n=>num(n)+' kcal';
+const protein=k=>(D(k).f||[]).reduce((a,f)=>a+(f.r||0)*f.q,0),grams=n=>num(n)+' g';
+/* food logged before protein was counted gets its grams from the list */
+function knowProtein(){let n=0;for(const f of[...S.foods,...Object.values(S.days).flatMap(d=>d.f||[])])if(f.r===undefined){const x=FOODS.find(y=>y.n===f.n&&y.p===f.p&&y.c===f.c);if(x){f.r=x.r;n++}}return n}
 const mealNow=()=>{const t=new Date().getHours();return t<11?0:t<16?1:t<19?2:3};
-let fmeal=0,fq='',shot=null,sc={s:'',p:0};
+let fmeal=0,fq='',frich=false,shot=null,sc={s:'',p:0};
 /* the phone reports here: how the download or the look is going, then what it saw */
 window.scanSays=(s,p)=>{sc={s,p};if(s==='ready')toast('Food scanner is ready');if(view&&view.type==='food'){const e=$('scan');if(e)e.replaceWith(scanBox(view.id))}};
 window.scanDone=()=>{let x=null;try{x=JSON.parse(N.scanResult()||'null')}catch(e){}if(!x)return;sc={s:'',p:0};shot=x;
@@ -997,38 +1007,42 @@ function scanBox(k){
   return box(shot.pic?h('img',{class:'scanpic',src:shot.pic,alt:'Your photo'}):null,
     shot.error?h('p',{text:'That photo could not be read. Try another one.'}):list.length?[h('p',{style:'margin:8px 0 0',text:'It looks like one of these. Tap what you ate, then set how many.'}),h('div',{style:'margin-bottom:12px'},list.map(x=>h('div',{class:'frow'},foodRow(x,k))))]:h('p',{style:'margin-top:8px',text:'No food found in this photo. Get closer, with one dish in the middle.'}),two());
 }
+const proteinLeft=k=>{const n=S.targets.pr-protein(k);return n>0?grams(n)+' to go':'Goal reached'};
+const proteinLine=k=>[h('div',{class:'cardhead',style:'margin-top:4px'},h('h3',{text:'Protein'}),h('span',{text:proteinLeft(k)})),h('div',{class:'big'},num(protein(k)),h('small',{text:' of '+grams(S.targets.pr)})),
+  h('div',{class:'track pro'},glide(h('i'),'protein','transform',`scaleX(${Math.min(1,protein(k)/S.targets.pr)})`,'scaleX(0)'))];
 function foodCard(k,d){
   const n=eaten(k),T=S.targets.c,f=d.f||[];
   return h('section',{class:'panel',id:'food'},h('div',{class:'cardhead'},h('h2',{text:'Food'}),h('span',{text:n>T?num(n-T)+' over your goal':num(T-n)+' kcal left'})),
     h('div',{class:'big'},num(n),h('small',{text:' kcal'})),h('div',{class:'track food'},glide(h('i'),'food','transform',`scaleX(${Math.min(1,n/T)})`,'scaleX(0)')),
+    proteinLine(k),
     MEALS.map((m,i)=>{const x=f.filter(y=>y.m===i);return x.length?h('button',{class:'entry meal',onclick:()=>{fmeal=i;fq='';shot=null;foodPage(k)}},h('b',null,h('span',{text:m}),h('span',{text:kcal(x.reduce((a,y)=>a+y.c*y.q,0))})),h('span',{text:x.map(y=>y.n+(y.q>1?' × '+y.q:'')).join(', ')})):null}),
     h('button',{class:'solid wide',style:'margin-top:6px',text:'Add food',onclick:()=>{flush();fmeal=mealNow();fq='';shot=null;foodPage(k)}}));
 }
 function foodAdd(k,x){
   const f=(D(k).f||[]).map(y=>Object.assign({},y)),was=f.find(y=>y.n===x.n&&y.p===x.p&&y.c===x.c&&y.m===fmeal);
-  if(was)was.q=Math.min(50,was.q+1);else if(f.length<100)f.push({n:x.n,p:x.p,c:x.c,q:1,m:fmeal});put(k,{f});foodPage(k);toast(`${x.n} added to ${MEALS[fmeal].toLowerCase()}`);
+  if(was)was.q=Math.min(50,was.q+1);else if(f.length<100)f.push(Object.assign({n:x.n,p:x.p,c:x.c,q:1,m:fmeal},x.r===undefined?{}:{r:x.r}));put(k,{f});foodPage(k);toast(`${x.n} added to ${MEALS[fmeal].toLowerCase()}`);
 }
-const foodRow=(x,k)=>h('button',{class:'fadd','aria-label':`Add ${x.n}, ${x.p}, ${x.c} calories`,onclick:()=>foodAdd(k,x)},h('span',null,h('b',{text:x.n}),h('small',{text:(x.p?x.p+', ':'')+'about '+kcal(x.c)})),h('i',{text:'+'}));
+const foodRow=(x,k)=>h('button',{class:'fadd','aria-label':`Add ${x.n}, ${x.p}, ${x.c} calories`+(x.r===undefined?'':`, ${x.r} grams of protein`),onclick:()=>foodAdd(k,x)},h('span',null,h('b',{text:x.n}),h('small',{text:(x.p?x.p+', ':'')+'about '+kcal(x.c)+(x.r===undefined?'':', '+grams(x.r)+' protein')})),h('i',{text:'+'}));
 function foodPage(k){
   const list=()=>D(k).f||[],set=f=>{put(k,{f:f.length?f:null});foodPage(k)};
   const add=x=>foodAdd(k,x);
   const mine=new Set(S.foods),rows=h('div'),now=list().filter(f=>f.m===fmeal);
   const paint=()=>{const q=fq.trim().toLowerCase(),used={};if(!q)for(const d in S.days)for(const f of S.days[d].f||[])used[f.n]=(used[f.n]||0)+1;
-    const all=[...S.foods,...FOODS].filter(x=>!q||x.n.toLowerCase().includes(q));if(!q)all.sort((a,b)=>(used[b.n]||0)-(used[a.n]||0));
+    const all=[...S.foods,...FOODS].filter(x=>!q||x.n.toLowerCase().includes(q));const rich=x=>x.r>=6?x.r/x.c:0;if(frich)all.sort((a,b)=>rich(b)-rich(a));else if(!q)all.sort((a,b)=>(used[b.n]||0)-(used[a.n]||0));
     rows.replaceChildren(...all.slice(0,q?40:12).map(x=>h('div',{class:'frow'},foodRow(x,k),
       mine.has(x)?h('button',{class:'forget',text:'Forget',onclick:()=>{const i=S.foods.indexOf(x);S.foods.splice(i,1);save();foodPage(k);toast(x.n+' forgotten','Undo',()=>{S.foods.splice(i,0,x);save();if(view&&view.type==='food')foodPage(k)})}}):null)),
       all.length?'':h('p',{text:'Not in the list. Add it below with its calories.'}));if(q){nm.value=fq.trim()}};
-  const nm=h('input',{class:'field',maxlength:60,'aria-label':'Food name',placeholder:'Name'}),cal=h('input',{class:'field',type:'number',inputmode:'numeric',min:1,max:5000,'aria-label':'Calories',placeholder:'Calories'});
-  const own=()=>{const x=cleanFood({n:nm.value,c:Math.round(+cal.value),p:''});if(!x){(nm.value.trim()?cal:nm).focus();toast(nm.value.trim()?'Type the calories, from 1 to 5,000.':'Type what you ate.');return}
+  const nm=h('input',{class:'field',maxlength:60,'aria-label':'Food name',placeholder:'Name'}),cal=h('input',{class:'field',type:'number',inputmode:'numeric',min:1,max:5000,'aria-label':'Calories',placeholder:'Calories'}),prot=h('input',{class:'field',type:'number',inputmode:'numeric',min:0,max:300,'aria-label':'Protein in grams, if you know it',placeholder:'Protein, g'});
+  const own=()=>{const x=cleanFood({n:nm.value,c:Math.round(+cal.value),p:'',r:prot.value===''?undefined:Math.round(+prot.value)});if(!x){(nm.value.trim()?cal:nm).focus();toast(nm.value.trim()?'Type the calories, from 1 to 5,000.':'Type what you ate.');return}
     S.foods=[x,...S.foods.filter(y=>y.n.toLowerCase()!==x.n.toLowerCase())].slice(0,300);fq='';add(x)};
   const find=h('input',{class:'field',type:'search',value:fq,placeholder:'Search, like dosa or banana','aria-label':'Search foods',oninput:e=>{fq=e.target.value;paint()}});
   const qty=(f,n)=>()=>set(list().map(y=>y===f?Object.assign({},y,{q:y.q+n}):y).filter(y=>y.q>0));
   paint();
-  open({type:'food',id:k},h('div',{class:'topbar'},h('button',{text:'Back',onclick:close}),h('b',{text:`${kcal(eaten(k))} ${k===dkey()?'today':'that day'}`})),
+  open({type:'food',id:k},h('div',{class:'topbar'},h('button',{text:'Back',onclick:close}),h('b',{text:`${kcal(eaten(k))}, ${grams(protein(k))} protein`})),
     h('div',{class:'inner'},h('h1',{class:'ptitle',text:'Food'}),h('div',{style:'margin-bottom:18px'},choices('two plainopts',MEALS.map((m,i)=>[i,m]),fmeal,v=>{fmeal=v;foodPage(k)})),
-      now.length?h('div',{style:'margin-bottom:22px'},now.map(f=>h('div',{class:'lineset'},h('div',null,h('b',{text:f.n}),h('small',{text:(f.p?f.p+(f.q>1?' × '+f.q:'')+', ':'')+kcal(f.c*f.q)})),h('div',{class:'step'},h('button',{text:'−','aria-label':'Less '+f.n,onclick:qty(f,-1)}),h('output',{text:f.q,style:'min-width:28px'}),h('button',{text:'+','aria-label':'More '+f.n,disabled:f.q>=50,onclick:qty(f,1)}))))):null,
-      N?scanBox(k):null,find,rows,h('h2',{style:'margin:26px 0 10px',text:'Add your own'}),h('div',{class:'pair',style:'grid-template-columns:1.6fr 1fr;margin-bottom:10px'},nm,cal),h('button',{class:'ghost wide',text:'Add and remember it',onclick:own}),
-      h('p',{class:'small',text:'Calories are rough guides for a usual serving. A photo shows what the food is, not how much, so check the amount. Home cooking and restaurants differ, so use the number on the packet when there is one.'})));
+      now.length?h('div',{style:'margin-bottom:22px'},now.map(f=>h('div',{class:'lineset'},h('div',null,h('b',{text:f.n}),h('small',{text:(f.p?f.p+(f.q>1?' × '+f.q:'')+', ':'')+kcal(f.c*f.q)+(f.r===undefined?'':', '+grams(f.r*f.q)+' protein')})),h('div',{class:'step'},h('button',{text:'−','aria-label':'Less '+f.n,onclick:qty(f,-1)}),h('output',{text:f.q,style:'min-width:28px'}),h('button',{text:'+','aria-label':'More '+f.n,disabled:f.q>=50,onclick:qty(f,1)}))))):null,
+      N?scanBox(k):null,find,h('div',{style:'margin:12px 0 4px'},choices('two plainopts',[[false,'All foods'],[true,'Most protein']],frich,v=>{frich=v;foodPage(k)})),rows,h('h2',{style:'margin:26px 0 10px',text:'Add your own'}),h('div',{class:'pair',style:'grid-template-columns:1fr;margin-bottom:10px'},nm),h('div',{class:'pair',style:'margin-bottom:10px'},cal,prot),h('button',{class:'ghost wide',text:'Add and remember it',onclick:own}),
+      h('p',{class:'small',text:'Calories and protein are rough guides for a usual serving. A photo shows what the food is, not how much, so check the amount. Home cooking and restaurants differ, so use the number on the packet when there is one.'})));
 }
 
 /* ---------- body ---------- */
@@ -1079,12 +1093,12 @@ function bodyPage(k){
 
 /* ---------- month ---------- */
 let mon='',metric='water';
-const METRICS={water:['Water','var(--w)','days you drank enough water'],steps:['Steps','var(--s)','days you reached your steps'],gym:['Gym','var(--g)','gym visits'],food:['Food','var(--k)','days you logged food'],journal:['Journal','var(--j)','days you wrote or chose a mood'],goals:['Goals','var(--v)','goals finished']};
+const METRICS={water:['Water','var(--w)','days you drank enough water'],steps:['Steps','var(--s)','days you reached your steps'],gym:['Gym','var(--g)','gym visits'],food:['Food','var(--k)','days you logged food'],protein:['Protein','var(--pn)','days you reached your protein'],journal:['Journal','var(--j)','days you wrote or chose a mood'],goals:['Goals','var(--v)','goals finished']};
 const daysIn=m=>new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
 const dates=m=>Array.from({length:daysIn(m)},(_,i)=>m+'-'+p2(i+1));
 function count(m,k){
   if(k==='goals')return S.goals.filter(g=>g.done&&(g.doneAt||'').startsWith(m)).length;
-  return dates(m).filter(x=>({water:(D(x).ml||0)>=S.targets.ml,steps:stepsOn(x)>=S.targets.s,gym:!!D(x).g,food:eaten(x)>0,journal:!!(D(x).j||D(x).m)})[k]).length;
+  return dates(m).filter(x=>({water:(D(x).ml||0)>=S.targets.ml,steps:stepsOn(x)>=S.targets.s,gym:!!D(x).g,food:eaten(x)>0,protein:protein(x)>=S.targets.pr,journal:!!(D(x).j||D(x).m)})[k]).length;
 }
 /* bars: [{v,x,say}]; tap or hover a bar to read it */
 function chart(bars,{color,goal,goalText,labels,hint}){
@@ -1109,10 +1123,11 @@ function month(){
     h('div',{class:'daynav'},h('button',{class:'prev','aria-label':'Month before',disabled:m<=first.slice(0,7),onclick:()=>go(-1)}),h('span',{text:name+' '+yr}),h('button',{class:'next','aria-label':'Month after',disabled:m>=now,onclick:()=>go(1)})),
     h('section',{class:'panel tie'},h('h2',{style:'margin-bottom:14px',text:'What you did'}),h('div',{class:'figs'},
       fig(`${count(m,'water')} of ${past.length}`,'days with enough water'),fig(num(avg),'steps a day on average'),
-      fig(count(m,'gym'),'gym visits'),fig(notes.length,'days in your journal'),fig(count(m,'goals'),'board goals finished'),fig(count(m,'steps'),'days you reached your steps'),ate.length?fig(num(Math.round(ate.reduce((a,x)=>a+eaten(x),0)/ate.length)),'kcal a day, on days you logged food'):null,kgs.length?fig(D(kgs[kgs.length-1]).kg+' kg','latest weight this month'):null)),
+      fig(count(m,'gym'),'gym visits'),fig(notes.length,'days in your journal'),fig(count(m,'goals'),'board goals finished'),fig(count(m,'steps'),'days you reached your steps'),ate.length?fig(num(Math.round(ate.reduce((a,x)=>a+eaten(x),0)/ate.length)),'kcal a day, on days you logged food'):null,ate.length?fig(grams(Math.round(ate.reduce((a,x)=>a+protein(x),0)/ate.length)),'protein a day, on days you logged food'):null,kgs.length?fig(D(kgs[kgs.length-1]).kg+' kg','latest weight this month'):null)),
     h('section',{class:'panel'},h('h2',{text:'Water each day'}),chart(all.map(x=>({v:D(x).ml||0,x:every(x),say:`${dn(x)}: ${litres(D(x).ml||0)}`})),{color:'var(--w)',goal:T.ml,goalText:'Goal '+litres(T.ml),hint:'Tap a day to see the number.'})),
     h('section',{class:'panel'},h('h2',{text:'Steps each day'}),chart(all.map(x=>({v:stepsOn(x),x:every(x),say:`${dn(x)}: ${num(stepsOn(x))} steps`})),{color:'var(--s)',goal:T.s,goalText:'Goal '+num(T.s),hint:'Tap a day to see the number.'})),
     h('section',{class:'panel'},h('h2',{text:'Calories each day'}),chart(all.map(x=>({v:eaten(x),x:every(x),say:`${dn(x)}: ${kcal(eaten(x))}`})),{color:'var(--k)',goal:T.c,goalText:'Goal '+num(T.c),hint:ate.length?'Tap a day to see the number.':'Add food on Today to fill this in.'})),
+    h('section',{class:'panel'},h('h2',{text:'Protein each day'}),chart(all.map(x=>({v:protein(x),x:every(x),say:`${dn(x)}: ${grams(protein(x))}`})),{color:'var(--pn)',goal:T.pr,goalText:'Goal '+grams(T.pr),hint:ate.length?'Tap a day to see the number.':'Add food on Today to fill this in.'})),
     kgs.length?h('section',{class:'panel'},h('h2',{text:'Weight'}),lineChart('kg',kgs,'var(--b)')):null,
     h('section',{class:'panel'},h('h2',{style:'margin-bottom:10px',text:'Gym days'}),h('div',{class:'cal'},[1,2,3,4,5,6,0].map(i=>h('span',{class:'dow',text:DAYS[i].slice(0,2)})),Array.from({length:offs},()=>h('span')),all.map(x=>h('span',{class:D(x).g?'hit':'','aria-label':D(x).g?dn(x)+', gym':dn(x),text:+x.slice(8)})))),
     h('section',{class:'panel'},h('h2',{text:'Month by month'}),
@@ -1120,7 +1135,7 @@ function month(){
       chart(bars,{color:METRICS[metric][1],labels:true,hint:'Showing '+METRICS[metric][2]+' in each month.'})),
     h('section',{class:'panel'},h('h2',{style:'margin-bottom:10px',text:'Journal'}),
       notes.length?notes.map(x=>h('button',{class:'entry',onclick:()=>{tab='Today';day=x===dkey()?'':x;draw();scrollTo(0,0)}},h('b',{text:niceDay(x)+(D(x).m?'. '+MOODS.find(q=>q[0]===D(x).m)[1]:'')}),D(x).j?h('span',{text:D(x).j}):null)):h('p',{text:'Nothing written this month yet. Your journal is at the bottom of Today.'})),
-    h('section',{class:'panel'},h('details',null,h('summary',{text:'See the month as a table'}),h('table',null,h('tr',null,['Day','Water','Steps','Food','Gym'].map(t=>h('th',{text:t}))),past.map(x=>h('tr',null,[dn(x),litres(D(x).ml||0),num(stepsOn(x)),eaten(x)?num(eaten(x)):'',D(x).g?'Yes':''].map(t=>h('td',{text:t}))))))) ];
+    h('section',{class:'panel'},h('details',null,h('summary',{text:'See the month as a table'}),h('table',null,h('tr',null,['Day','Water','Steps','Food','Protein','Gym'].map(t=>h('th',{text:t}))),past.map(x=>h('tr',null,[dn(x),litres(D(x).ml||0),num(stepsOn(x)),eaten(x)?num(eaten(x)):'',eaten(x)?grams(protein(x)):'',D(x).g?'Yes':''].map(t=>h('td',{text:t}))))))) ];
 }
 
 /* ---------- cycle ---------- */
@@ -1242,7 +1257,7 @@ function alarmText(kind){
   if(kind==='cycle')return S.cycle.on?`Alarm ${a.before?pl(a.before,'day')+' before':'on the day'}, at ${clock(a.time)}`:'Starts once you use the Cycle tab';
   if(kind==='water')return`Alarm every ${a.every===1?'hour':a.every+' hours'}, ${clock(a.from)} to ${clock(a.to)}`;
   if(kind==='gym')return`Alarm ${a.days.length===7?'every day':a.days.slice().sort().map(d=>DAYS[d-1].slice(0,3)).join(', ')} at ${clock(a.time)}`;
-  return`Alarm at ${clock(a.time)}`+(kind==='steps'?' if you are short of your goal':' if you have not written yet');
+  return`Alarm at ${clock(a.time)}`+(kind==='steps'||kind==='protein'?' if you are short of your goal':' if you have not written yet');
 }
 /* ---------- updates ---------- */
 let U={state:''};
@@ -1261,6 +1276,35 @@ function updateBox(full){
     full?h('p',{text:`You have version 1.${N.version()}. Updating keeps everything you have logged.`}):null,
     h('p',{role:'status',hidden:!line,text:line||''}),
     has?h('button',{class:'solid wide',text:'Update',disabled:busy,onclick:go}):h('button',{class:'ghost',text:'Check for updates',disabled:s==='checking',onclick:()=>{updateSays({state:'checking'});N.checkUpdate(false)}}));
+}
+/* daily protein by body weight: ICMR-NIN 2020 gives 0.83 to 1 g per kg for adults, ISSN 2017 gives 1.4 to 2 g per kg for people who train */
+const NEED=[[1,'Not training'],[1.4,'Going to the gym'],[1.8,'Building muscle']];
+function proteinHelp(ch){
+  const w=sized('kg').pop(),kg=w&&D(w).kg;
+  return h('div',{style:'padding:4px 0 14px'},kg?[h('p',{class:'small',style:'margin-bottom:10px',text:`From your weight of ${kg} kg, pick what fits you:`}),
+    h('div',{class:'looks',style:'margin:8px 0 12px'},NEED.map(([x,t])=>{const g=Math.max(20,Math.min(300,Math.round(kg*x/5)*5));return h('button',{class:'need','aria-pressed':String(S.targets.pr===g),onclick:()=>ch(()=>S.targets.pr=g)},h('b',{text:grams(g)}),t)}))]:
+    [h('p',{class:'small',style:'margin-bottom:10px',text:'Add your weight and the app can suggest a protein goal for you.'}),h('button',{class:'ghost',text:'Add my weight',onclick:()=>bodyPage(dkey())})],
+    h('p',{class:'small',text:'If you are pregnant, or have kidney trouble or another condition, ask your doctor what is right for you.'}));
+}
+const posterSrc=o=>o.photo?photoUrl(o.photo):`poster/${o.kind}.webp`;
+function posterPanel(keep,sw){
+  const P=S.poster,on=k=>P.on.includes(k);
+  return h('section',{class:'panel',id:'posters'},h('h2',{text:'Home screen picture',style:'margin-bottom:8px'}),
+    h('p',{text:'A small picture for your phone’s home screen. It changes through the day to show what you still have to do. Make it wider to see everything at once.'}),
+    N.hasPoster()?h('p',{text:'It is on your home screen.'}):h('button',{class:'solid wide',text:'Put it on my home screen',onclick:()=>N.addPoster()}),
+    h('h3',{style:'margin:18px 0 10px',text:'Pictures to use'}),
+    h('div',{class:'looks arts'},Object.entries(ART).map(([k,t])=>h('button',{'aria-pressed':String(on(k)),onclick:()=>{P.on=on(k)?P.on.filter(x=>x!==k):[...P.on,k];save();keep()}},h('i',null,h('img',{src:`poster/${k}.webp`,alt:''})),t)),
+      P.own.map((n,i)=>h('button',{'aria-pressed':'true','aria-label':'Remove your picture '+(i+1),onclick:()=>{P.own.splice(i,1);save();keep();toast('Picture removed','Undo',()=>{P.own.splice(i,0,n);save();draw()})}},h('i',null,h('img',{src:photoUrl(n),alt:''})),'Remove'))),
+    P.own.length<12?h('button',{class:'ghost',text:'Add my own picture',onclick:()=>{pickCover='poster';$('pick').click()}}):null,
+    h('div',{class:'lineset',style:'margin-top:12px'},h('div',null,h('b',{text:'Show it on Today too'})),sw(P.today,'Show it on Today too',()=>{P.today=!P.today;save();keep()})));
+}
+/* the same picture as the home screen, small, under the view on Today */
+function posterCard(k){
+  if(!N||!S.poster.today||k!==dkey())return null;
+  let o={};try{o=JSON.parse(N.poster())}catch(e){}if(!o.say)return null;
+  const go=()=>{flush();if(o.kind==='protein'){fmeal=mealNow();fq='';shot=null;foodPage(k)}else{const t={water:'Water',gym:'Gym',steps:'Steps'}[o.kind],e=t&&[...document.querySelectorAll('#main h2')].find(x=>x.textContent===t);if(e)e.closest('.panel').scrollIntoView({behavior:S.still?'auto':'smooth',block:'center'});else{openTab('Settings');$('posters').scrollIntoView()}}};
+  return h('div',{class:'posterbox'},h('button',{class:'poster',onclick:go},h('img',{src:posterSrc(o),alt:''}),h('span',null,h('b',{text:o.say}),o.part<0?null:h('span',{class:'track','aria-hidden':'true'},h('i',{style:`transform:scaleX(${o.part/100});background:var(--${{water:'w',gym:'g',steps:'s'}[o.kind]||'pn'})`})))),
+    N.hasPoster()?null:h('button',{class:'alarmline',text:'Put this on my home screen',onclick:()=>N.addPoster()}));
 }
 function settings(){
   const keep=()=>{const y=scrollY;draw();scrollTo(0,y)},ch=f=>{f();save();askOnce();keep()};
@@ -1282,8 +1326,8 @@ function settings(){
       h('p',{text:'Add any picture you love. It sits at the top of Today and your board.'}),
       h('div',{class:'btns'},h('button',{class:'ghost',text:S.cover?'Change picture':'Add your own picture',onclick:()=>{pickCover=true;$('pick').click()}}),S.cover?h('button',{class:'ghost',text:'Remove picture',onclick:()=>{S.cover='';save();keep()}}):null)),
     h('section',{class:'panel'},h('h2',{style:'margin-bottom:12px',text:'Your targets'}),
-      step('ml',250,500,6000,'Water','a day',litres),step('s',500,1000,50000,'Steps','a day'),step('c',50,1200,5000,'Food','kcal a day'),step('g',1,1,7,'Gym','visits a week'),
-      null),
+      step('ml',250,500,6000,'Water','a day',litres),step('s',500,1000,50000,'Steps','a day'),step('c',50,1200,5000,'Food','kcal a day'),step('pr',5,20,300,'Protein','a day',grams),proteinHelp(ch),step('g',1,1,7,'Gym','visits a week')),
+    N?posterPanel(keep,sw):null,
     N?h('section',{class:'panel'},h('h2',{style:'margin-bottom:8px',text:'Temperature'}),h('p',{text:sky1().place?'Showing '+(sky1().near?'the weather near you':sky1().place)+' on Today.':'Show the weather where you are at the top of Today.'}),h('button',{class:'ghost',text:sky1().place?'Change place':'Choose a place',onclick:placePage})):null,
     N&&N.scanReady()?h('section',{class:'panel'},h('h2',{style:'margin-bottom:8px',text:'Food scanner'}),h('p',{text:'Ready. It uses 55 MB of this phone’s storage.'}),h('button',{class:'ghost',text:'Remove it',onclick:()=>{N.scanRemove();keep()}})):null,
     N?h('section',{class:'panel'},h('h2',{style:'margin-bottom:8px',text:'Where steps come from'}),
@@ -1299,6 +1343,7 @@ function settings(){
       alarm('gym','Gym',A.gym.on,flip('gym'),[h('div',{class:'opts seven plainopts'},DAYS.map((d,i)=>h('button',{text:d.slice(0,2),'aria-label':d,'aria-pressed':String(A.gym.days.includes(i+1)),onclick:()=>ch(()=>{const x=A.gym.days,n=x.includes(i+1)?x.filter(y=>y!==i+1):[...x,i+1];if(n.length)A.gym.days=n})}))),time('Time',A.gym.time,v=>A.gym.time=v)]),
       alarm('steps','Steps',A.steps.on,flip('steps'),time('Time',A.steps.time,v=>A.steps.time=v)),
       alarm('journal','Journal',A.journal.on,flip('journal'),time('Time',A.journal.time,v=>A.journal.time=v)),
+      alarm('protein','Protein',A.protein.on,flip('protein'),time('Time',A.protein.time,v=>A.protein.time=v)),
       S.cycle.on?alarm('cycle','Cycle',A.cycle.on,flip('cycle'),[choices('three plainopts',[[0,'On the day'],[1,'1 day before'],[2,'2 days before'],[3,'3 days before'],[5,'5 days before']],A.cycle.before,v=>ch(()=>A.cycle.before=v)),time('Time',A.cycle.time,v=>A.cycle.time=v)]):null,
       alarm('goals','Board goals',r.freq!=='off',()=>r.freq=r.freq==='off'?'weekly':'off',[choices('three plainopts',[['daily','Every day'],['weekly','Every week'],['monthly','Every month']],r.freq,v=>ch(()=>r.freq=v)),
         r.freq==='weekly'?choices('seven plainopts',DAYS.map((d,i)=>[i+1,d.slice(0,2),{'aria-label':d}]),r.day,v=>ch(()=>r.day=v)):null,time('Time',r.time,v=>r.time=v)])),
@@ -1390,7 +1435,7 @@ $('pick').onchange=async e=>{
     c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
     const name=putPhoto(c.toDataURL('image/jpeg',.82));
-    if(!name)toast('There is no space left to store this photo.');else if(forCover){S.cover=name;save();draw();toast('Your picture is on the board')}else if(F===target){F.photo=name;F.redraw()}
+    if(!name)toast('There is no space left to store this photo.');else if(forCover==='poster'){S.poster.own.push(name);save();const y=scrollY;draw();scrollTo(0,y);toast('Picture added')}else if(forCover){S.cover=name;save();draw();toast('Your picture is on the board')}else if(F===target){F.photo=name;F.redraw()}
   }catch(err){toast('This photo could not be opened. Try a JPG, or a screenshot of it.')}
   URL.revokeObjectURL(url);
 };
@@ -1399,8 +1444,8 @@ $('pick').onchange=async e=>{
 function backup(){
   flush();readSteps();const photos={},days=cleanDays(S.days);
   for(const k in Object.assign({},auto,health))if(stepsOn(k))days[k]=Object.assign(days[k]||{},{s:stepsOn(k)});
-  for(const n of[S.cover,...S.goals.map(g=>g.photo)])if(n){const b=N?N.readPhoto(n):'';const d=N?(b&&'data:image/jpeg;base64,'+b):photoUrl(n);if(d)photos[n]=d}
-  const text=JSON.stringify({app:'vision-board',goals:S.goals,rem:S.rem,days,alarms:S.alarms,targets:S.targets,look:S.look,still:!!S.still,cycle:S.cycle,body:S.body,foods:S.foods,cover:S.cover,photos}),name='vision-board-backup.json';
+  for(const n of[S.cover,...S.poster.own,...S.goals.map(g=>g.photo)])if(n){const b=N?N.readPhoto(n):'';const d=N?(b&&'data:image/jpeg;base64,'+b):photoUrl(n);if(d)photos[n]=d}
+  const text=JSON.stringify({app:'vision-board',goals:S.goals,rem:S.rem,days,alarms:S.alarms,targets:S.targets,look:S.look,still:!!S.still,cycle:S.cycle,body:S.body,foods:S.foods,cover:S.cover,poster:S.poster,photos}),name='vision-board-backup.json';
   if(N)return N.export(name,text);
   const a=h('a',{href:URL.createObjectURL(new Blob([text],{type:'application/json'})),download:name});a.click();
 }
@@ -1423,8 +1468,9 @@ $('restore').onchange=async e=>{
     S.alarms=cleanAlarms(d.alarms);S.targets=cleanTargets(d.targets);if(d.look==='season'||LOOKS[d.look])S.look=d.look;S.still=!!d.still;S.cycle=cleanCycle(d.cycle);S.body=cleanBody(d.body);
     if(d.rem&&['daily','weekly','monthly','off'].includes(d.rem.freq)&&TIME.test(d.rem.time))S.rem={freq:d.rem.freq,day:int(d.rem.day,1,7,1),time:d.rem.time};
     const c=d.photos&&d.photos[d.cover];if(okPhoto(c))S.cover=putPhoto(c);
+    S.poster=cleanPoster(d.poster);S.poster.own=S.poster.own.map(n=>okPhoto(d.photos&&d.photos[n])?putPhoto(d.photos[n]):'').filter(Boolean);
   }
-  if(save()){dress();openTab('Board');toast(n||m?`Restored ${pl(n,'goal')} and ${pl(m,'day')} of tracking`:'Everything in that backup is already here.')}
+  knowProtein();if(save()){dress();openTab('Board');toast(n||m?`Restored ${pl(n,'goal')} and ${pl(m,'day')} of tracking`:'Everything in that backup is already here.')}
 };
 
 /* ---------- called by the phone ---------- */
@@ -1447,8 +1493,8 @@ let w=innerWidth,tall=innerHeight;addEventListener('resize',()=>{
   if(typing&&document.activeElement.classList.contains('journal'))document.activeElement.scrollIntoView({block:'center'});
   if(innerWidth!==w){w=innerWidth;if(!view)draw()}});
 $('fab').onclick=()=>form();
-S.days=cleanDays(S.days);S.cycle=cleanCycle(S.cycle);refreshCycle();
-dress();takeWater();readSteps();draw();if(N){N.checkUpdate(true);N.pullWeather();scanDone()}
+S.days=cleanDays(S.days);if(knowProtein())save();S.cycle=cleanCycle(S.cycle);refreshCycle();
+dress();takeWater();readSteps();draw();if(N){N.checkUpdate(true);N.pullWeather();scanDone();if(N.startTab()==='Food')openFood()}
 </script>
 </body>
 </html>

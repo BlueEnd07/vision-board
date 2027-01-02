@@ -17,6 +17,10 @@ All from StockSnap under CC0 (free to use, no credit required). Thank you anyway
 - 11.webp: "Autumn Forest" by Tricia Gray, https://stocksnap.io/photo/autumn-forest-SD7NLE1ISK
 - 12.webp: "Trees Field" by Pawel Kadysz, https://stocksnap.io/photo/trees-field-VRP0UC06PL
 
+## Posters
+
+Drawn for this app with `tools/make_posters.py`.
+
 ## Weather
 
 Temperature from [Open-Meteo](https://open-meteo.com/), CC BY 4.0.

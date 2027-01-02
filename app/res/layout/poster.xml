@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/root"
+  android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/poster_bg" android:clipToOutline="true" tools:targetApi="31">
+  <ImageView android:id="@+id/back" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/poster_bg" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+  <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:visibility="gone" android:importantForAccessibility="no"/>
+  <ImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="4dp" android:layout_marginBottom="36dp" android:scaleType="fitEnd" android:importantForAccessibility="no"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:layout_margin="7dp"
+    android:background="@drawable/poster_slip" android:orientation="vertical" android:paddingLeft="11dp" android:paddingRight="11dp" android:paddingTop="6dp" android:paddingBottom="8dp">
+    <TextView android:id="@+id/t0" style="@style/Slip"/>
+    <ProgressBar android:id="@+id/b0" style="@style/SlipBar" android:progressTint="#B3452A"/>
+  </LinearLayout>
+</FrameLayout>

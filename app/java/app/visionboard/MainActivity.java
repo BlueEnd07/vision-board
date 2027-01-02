@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
                     return new WebResourceResponse("image/jpeg", null, new FileInputStream(new File(Store.photos(this), p.substring(7))));
                 if (p.equals("/index.html")) return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
                 if (p.matches("/season/(1[0-2]|[1-9])\\.webp")) return new WebResourceResponse("image/webp", null, getAssets().open(p.substring(1)));
+                if (p.startsWith("/poster/") && PosterWidget.ART.contains(p.substring(8).replace(".webp", ""))) return new WebResourceResponse("image/webp", null, getAssets().open(p.substring(1)));
                 if (p.equals("/bricolage.woff2")) return new WebResourceResponse("font/woff2", null, getAssets().open("bricolage.woff2"));
             }
         } catch (IOException e) { /* falls through to 404 */ }
@@ -70,11 +71,12 @@ public class MainActivity extends Activity {
     private static String tabOf(Intent i) {
         String t = i == null ? null : i.getStringExtra("tab");
         if (i != null && "android.intent.action.VIEW_PERMISSION_USAGE".equals(i.getAction())) return "Settings";
-        return "Board".equals(t) || "Cycle".equals(t) ? t : "Today";
+        return "Board".equals(t) || "Cycle".equals(t) || "Food".equals(t) ? t : "Today";
     }
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        startTab = tabOf(i); // for when Android had closed the app and the page is still loading
         if (i.hasExtra("tab") || "Settings".equals(tabOf(i))) js("window.openTab && openTab('" + tabOf(i) + "')");
     }
 
@@ -98,7 +100,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() { super.onResume(); web.onResume(); js("window.resumed && resumed()"); pullSteps(); }
 
     /** Stops the moving pictures while the app is out of sight, to save battery. */
-    @Override protected void onPause() { super.onPause(); js("window.flush && flush()"); web.postDelayed(() -> { if (!hasWindowFocus()) web.onPause(); }, 400); }
+    @Override protected void onPause() { super.onPause(); js("window.flush && flush()"); new Thread(() -> BoardWidget.refresh(getApplicationContext())).start(); web.postDelayed(() -> { if (!hasWindowFocus()) web.onPause(); }, 400); }
 
     private void pullSteps() {
         if (!Health.isOn(this)) return;
@@ -296,12 +298,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void checkUpdate(boolean quiet) { Updater.check(getApplicationContext(), quiet); }
         @JavascriptInterface public void installUpdate() { runOnUiThread(() -> Updater.install(MainActivity.this)); }
 
-        @JavascriptInterface public void addWidget() {
+        @JavascriptInterface public String poster() { return PosterWidget.now(MainActivity.this).toString(); }
+        @JavascriptInterface public boolean hasPoster() { return PosterWidget.ids(MainActivity.this).length > 0; }
+        @JavascriptInterface public void addPoster() { pin(PosterWidget.class, "Picture for today"); }
+        @JavascriptInterface public void addWidget() { pin(BoardWidget.class, "This month\u2019s goals"); }
+
+        private void pin(Class<?> widget, String name) {
             runOnUiThread(() -> {
                 android.appwidget.AppWidgetManager m = android.appwidget.AppWidgetManager.getInstance(MainActivity.this);
                 if (!m.isRequestPinAppWidgetSupported()
-                    || !m.requestPinAppWidget(new ComponentName(MainActivity.this, BoardWidget.class), null, null))
-                    js("toast('Press and hold your home screen, choose Widgets, then Vision board.')");
+                    || !m.requestPinAppWidget(new ComponentName(MainActivity.this, widget), null, null))
+                    js("toast('Press and hold your home screen, choose Widgets, then Vision board, then " + name + ".')");
             });
         }
 
